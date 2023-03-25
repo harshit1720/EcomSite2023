@@ -1,5 +1,5 @@
 import Cart from "./pages/Cart";
-import Home from "./pages/Homepage"
+import Home from "./pages/Homepage";
 import Login from "./pages/Login";
 import Product from "./pages/Product";
 import ProductList from "./pages/ProductList";
