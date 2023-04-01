@@ -128,8 +128,8 @@ const Footer = () => {
       <Right>
         <Title>Contact</Title>
         <ContactItem>
-          <Room style={{ marginRight: "10px" }} /> Dudh wle ki gaali k samne
-          phone kr dena
+          <Room style={{ marginRight: "10px" }} /> Whizoid Indore, Madhya
+          Pradesh
         </ContactItem>
         <ContactItem>
           <Phone style={{ marginRight: "10px" }} /> +99998888777
