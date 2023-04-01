@@ -1,12 +1,11 @@
-import React from 'react'
+import React from "react";
 import styled from "styled-components";
-import Announcement from '../components/Announcment';
-import Footer from '../components/Footer';
-import { Navbar } from '../components/Navbar';
-import Newsletter from '../components/Newsletter';
-import Products from '../components/Products';
-import { mobile } from '../responsive';
-
+import Announcement from "../components/Announcment";
+import Footer from "../components/Footer";
+import { Navbar } from "../components/Navbar";
+import Newsletter from "../components/Newsletter";
+import Products from "../components/Products";
+import { mobile } from "../responsive";
 
 const Container = styled.div``;
 
@@ -21,7 +20,7 @@ const FilterContainer = styled.div`
 
 const Filter = styled.div`
   margin: 20px;
-  ${mobile({ width: "0px 19px", display : "flex", flexDirection: "column" })}
+  ${mobile({ width: "0px 19px", display: "flex", flexDirection: "column" })}
 `;
 
 const FilterText = styled.span`
@@ -34,15 +33,15 @@ const FilterText = styled.span`
 const Select = styled.select`
   padding: 10px;
   margin-right: 15px;
-  
 `;
 const Option = styled.option``;
 
 const ProductList = () => {
   return (
     <Container>
-      <Navbar />
       <Announcement />
+      <Navbar />
+
       <Title>Dresses</Title>
       <FilterContainer>
         <Filter>

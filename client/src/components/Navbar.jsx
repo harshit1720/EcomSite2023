@@ -10,6 +10,7 @@ import { IconButton } from "@material-ui/core";
 import MenuIcon from "@material-ui/icons/Menu";
 import CloseIcon from "@material-ui/icons/Close";
 import { useState } from "react";
+import Categories from "./Categories";
 
 const Container = styled.div`
   height: 70px;
@@ -174,16 +175,19 @@ export const Navbar = () => {
                 </StyleCloseIcon>
               </IconButtonWrapper>
               <NavMenuItem>
-                <NavLink to="/">Home</NavLink>
+                <NavLink href="/">Home</NavLink>
               </NavMenuItem>
               <NavMenuItem>
-                <NavLink to="/products">Products</NavLink>
+                <NavLink href="/products">Products</NavLink>
               </NavMenuItem>
               <NavMenuItem>
-                <NavLink to="/about">About Us</NavLink>
+                <NavLink href="/categories">Categories</NavLink>
               </NavMenuItem>
               <NavMenuItem>
-                <NavLink to="/contact">Contact Us</NavLink>
+                <NavLink href="/about">About Us</NavLink>
+              </NavMenuItem>
+              <NavMenuItem>
+                <NavLink href="/contact">Contact Us</NavLink>
               </NavMenuItem>
             </NavMenu>
           </Nav>
@@ -199,6 +203,7 @@ export const Navbar = () => {
 
         <Right>
           <AccountIcon />
+
           <MenuItem>Register </MenuItem>
 
           <MenuItem>Sign </MenuItem>
