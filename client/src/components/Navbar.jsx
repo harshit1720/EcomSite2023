@@ -83,7 +83,7 @@ const MenuItem = styled.div`
     transform: scale(1.1);
   }
   &:hover {
-    color: teal;
+    color: black;
   }
   ${mobile({ fontSize: "12px", marginLeft: "10px" })}
 `;
@@ -96,7 +96,7 @@ const NavLink = styled.a`
   transition: all 0.3s ease;
   cursor: pointer;
   &:hover {
-    color: white;
+    color: teal;
   }
 `;
 const AccountIcon = styled(AccountCircle)`
