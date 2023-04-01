@@ -10,7 +10,6 @@ import { IconButton } from "@material-ui/core";
 import MenuIcon from "@material-ui/icons/Menu";
 import CloseIcon from "@material-ui/icons/Close";
 import { useState } from "react";
-import Categories from "./Categories";
 
 const Container = styled.div`
   height: 70px;
