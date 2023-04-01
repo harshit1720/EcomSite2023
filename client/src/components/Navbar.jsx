@@ -203,9 +203,13 @@ export const Navbar = () => {
         <Right>
           <AccountIcon />
 
-          <MenuItem>Register </MenuItem>
+          <MenuItem>
+            <NavLink href="/register">Register</NavLink>
+          </MenuItem>
 
-          <MenuItem>Sign </MenuItem>
+          <MenuItem>
+            <NavLink>Sign</NavLink>
+          </MenuItem>
           <MenuItem>
             <Badge badgeContent={4} color="primary">
               <ShoppingCart></ShoppingCart>

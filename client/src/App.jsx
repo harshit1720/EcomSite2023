@@ -9,6 +9,7 @@ import ProductList from "./pages/ProductList";
 import Register from "./pages/Register";
 import Categories from "./components/Categories";
 import About from "./pages/About";
+import Contactus from "./pages/Contactus";
 
 const router = createBrowserRouter([
   {
@@ -45,6 +46,7 @@ const router = createBrowserRouter([
   },
   {
     path: "/contact",
+    element: <Contactus />,
   },
 ]);
 
