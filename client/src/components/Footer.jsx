@@ -1,13 +1,12 @@
-import Facebook from '@material-ui/icons/Facebook';
-import Instagram from '@material-ui/icons/Instagram';
-import Mail from '@material-ui/icons/MailOutline';
-import Phone from '@material-ui/icons/Phone';
-import Pinterest from '@material-ui/icons/Pinterest';
-import Room from '@material-ui/icons/Room';
-import Twitter from '@material-ui/icons/Twitter';
+import Facebook from "@material-ui/icons/Facebook";
+import Instagram from "@material-ui/icons/Instagram";
+import Mail from "@material-ui/icons/MailOutline";
+import Phone from "@material-ui/icons/Phone";
+import Pinterest from "@material-ui/icons/Pinterest";
+import Room from "@material-ui/icons/Room";
+import Twitter from "@material-ui/icons/Twitter";
 import styled from "styled-components";
-import { mobile } from '../responsive';
-
+import { mobile } from "../responsive";
 
 const Container = styled.div`
   display: flex;
@@ -41,12 +40,16 @@ const SocialIcon = styled.div`
   align-items: center;
   justify-content: center;
   margin-right: 20px;
+  cursor: pointer;
+  &:hover {
+    transform: scale(1.1);
+  }
 `;
 
 const Center = styled.div`
   flex: 1;
   padding: 20px;
-  ${mobile({ display:"none" })}
+  ${mobile({ display: "none" })}
 `;
 
 const Title = styled.h3`
@@ -70,7 +73,6 @@ const Right = styled.div`
   flex: 1;
   padding: 20px;
   ${mobile({ backgroundColor: "#AACDBE" })}
-
 `;
 
 const ContactItem = styled.div`
@@ -80,7 +82,7 @@ const ContactItem = styled.div`
 `;
 
 const Payment = styled.img`
-    width: 50%;
+  width: 50%;
 `;
 
 const Footer = () => {
@@ -126,13 +128,14 @@ const Footer = () => {
       <Right>
         <Title>Contact</Title>
         <ContactItem>
-          <Room style={{marginRight:"10px"}}/> Dudh wle ki gaali k samne phone kr dena 
+          <Room style={{ marginRight: "10px" }} /> Dudh wle ki gaali k samne
+          phone kr dena
         </ContactItem>
         <ContactItem>
-          <Phone style={{marginRight:"10px"}}/> +99998888777
+          <Phone style={{ marginRight: "10px" }} /> +99998888777
         </ContactItem>
         <ContactItem>
-          <Mail style={{marginRight:"10px"}} /> contact@shopside.com
+          <Mail style={{ marginRight: "10px" }} /> contact@shopside.com
         </ContactItem>
         <Payment src="https://i.ibb.co/Qfvn4z6/payment.png" />
       </Right>
