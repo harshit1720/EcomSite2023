@@ -91,12 +91,12 @@ const MenuItem = styled.div`
 const NavLink = styled.a`
   font-size: 16px;
   font-weight: bold;
-  color: white;
+  color: black;
   text-decoration: none;
   transition: all 0.3s ease;
   cursor: pointer;
   &:hover {
-    color: black;
+    color: white;
   }
 `;
 const AccountIcon = styled(AccountCircle)`
@@ -122,7 +122,7 @@ const Nav = styled.nav`
   bottom: 0;
   width: 250px;
   background-color: teal;
-  color: white;
+  color: black;
   box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
   padding: 20px;
   z-index: 999;
@@ -143,7 +143,7 @@ const IconButtonWrapper = styled.div``;
 const StyleCloseIcon = styled(CloseIcon)`
   cursor: pointer;
   &:hover {
-    color: black;
+    color: white;
   }
 `;
 
@@ -208,7 +208,7 @@ export const Navbar = () => {
           </MenuItem>
 
           <MenuItem>
-            <NavLink>Sign</NavLink>
+            <NavLink href="/login">Sign</NavLink>
           </MenuItem>
           <MenuItem>
             <Badge badgeContent={4} color="primary">
