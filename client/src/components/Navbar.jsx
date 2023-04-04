@@ -32,9 +32,10 @@ const Left = styled.div`
 `;
 const SearchContainer = styled.div`
   display: flex;
+  width: 400px;
   align-items: center;
   background-color: #f2f2f2;
-  border-radius: 5px;
+  border-radius: 20px;
   margin: 0 20px;
   padding: 5px;
   border: 0.5px solid lightgray;
@@ -48,6 +49,7 @@ const SearchContainer = styled.div`
 
 const SearchInput = styled(InputBase)`
   border: none;
+  width: 400px;
   margin-left: 5px;
   flex: 1;
   ${mobile({ width: "50px" })}
@@ -86,12 +88,12 @@ const MenuItem = styled.div`
 const NavLink = styled.a`
   font-size: 16px;
   font-weight: bold;
-  color: white;
+  color: black;
   text-decoration: none;
   transition: all 0.3s ease;
   cursor: pointer;
   &:hover {
-    color: black;
+    color: teal;
   }
 `;
 const AccountIcon = styled(AccountCircle)`
@@ -169,16 +171,16 @@ const Navbar = () => {
                 </StyleCloseIcon>
               </IconButtonWrapper>
               <NavMenuItem>
-                <NavLink to="/">Home</NavLink>
+                <NavLink href="/">Home</NavLink>
               </NavMenuItem>
               <NavMenuItem>
-                <NavLink to="/products">Products</NavLink>
+                <NavLink href="/products">Products</NavLink>
               </NavMenuItem>
               <NavMenuItem>
-                <NavLink to="/about">About Us</NavLink>
+                <NavLink href="/about">About Us</NavLink>
               </NavMenuItem>
               <NavMenuItem>
-                <NavLink to="/contact">Contact Us</NavLink>
+                <NavLink href="/contact">Contact Us</NavLink>
               </NavMenuItem>
             </NavMenu>
           </Nav>
@@ -194,9 +196,13 @@ const Navbar = () => {
 
         <Right>
           <AccountIcon />
-          <MenuItem>Register </MenuItem>
+          <MenuItem>
+            <NavLink href="/regeister">Register</NavLink>
+          </MenuItem>
 
-          <MenuItem>Sign </MenuItem>
+          <MenuItem>
+            <NavLink href="/login">Sign</NavLink>
+          </MenuItem>
           <MenuItem>
             <Badge badgeContent={4} color="primary">
               <ShoppingCart></ShoppingCart>

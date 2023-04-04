@@ -1,19 +1,22 @@
 import React from "react";
-import ReactDOM from "react-dom";
-import { createBrowserRouter, RouterProvider,  Navigate  } from "react-router-dom";
+
+import {
+  createBrowserRouter,
+  RouterProvider,
+  Navigate,
+} from "react-router-dom";
 import Cart from "./pages/Cart";
 import Home from "./pages/Homepage";
 import Login from "./pages/Login";
 import Product from "./pages/Product";
 import ProductList from "./pages/ProductList";
 import Register from "./pages/Register";
-import Cards from "./components/Cards"
-
+import Cards from "./components/Cards";
 
 const user = true;
 const router = createBrowserRouter([
   {
-    path:"/cards",
+    path: "/cards",
     element: <Cards />,
   },
   {
@@ -34,8 +37,8 @@ const router = createBrowserRouter([
   },
   {
     path: "/login",
-    
-    element:  user ? <Navigate to="/" /> : <Login />,
+
+    element: user ? <Navigate to="/" /> : <Login />,
   },
   {
     path: "/register",
@@ -44,14 +47,11 @@ const router = createBrowserRouter([
 ]);
 
 const App = () => {
-  return(
-
+  return (
     <React.StrictMode>
       <RouterProvider router={router} />
-  </React.StrictMode>
-
-  )
-  
+    </React.StrictMode>
+  );
 };
 
 export default App;
