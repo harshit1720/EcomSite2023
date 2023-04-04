@@ -2,11 +2,7 @@ import { Add, Remove } from "@material-ui/icons";
 import styled from "styled-components";
 import Announcement from "../components/Announcment";
 import Footer from "../components/Footer";
-<<<<<<< HEAD:client/src/pages/Product.jsx
 import Navbar  from "../components/Navbar";
-=======
-import { Navbar } from "../components/Navbar";
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc:src/pages/Product.jsx
 import Newsletter from "../components/Newsletter";
 import { mobile } from "../responsive";
 
@@ -120,10 +116,7 @@ const Button = styled.button`
 `;
 
 const Product = () => {
-<<<<<<< HEAD:client/src/pages/Product.jsx
   
-=======
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc:src/pages/Product.jsx
   return (
     <Container>
       <Announcement />
