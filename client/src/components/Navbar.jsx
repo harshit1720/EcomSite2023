@@ -13,11 +13,7 @@ import { useState } from "react";
 
 const Container = styled.div`
   height: 70px;
-<<<<<<< HEAD
   
-=======
-
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc
   ${mobile({ height: "50px" })}
 `;
 
@@ -56,15 +52,6 @@ const SearchInput = styled(InputBase)`
   flex: 1;
   ${mobile({ width: "50px" })}
 `;
-<<<<<<< HEAD
-
-=======
-// const Language = styled.div`
-//   margin-left: 25px;
-//   font-size: 14px;
-//   ${mobile({ display: "none" })}
-// `;
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc
 const Center = styled.div`
   flex: 1;
   text-align: center;
@@ -91,11 +78,7 @@ const MenuItem = styled.div`
     transform: scale(1.1);
   }
   &:hover {
-<<<<<<< HEAD
     color: teal;
-=======
-    color: black;
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc
   }
   ${mobile({ fontSize: "12px", marginLeft: "10px" })}
 `;
@@ -103,31 +86,19 @@ const MenuItem = styled.div`
 const NavLink = styled.a`
   font-size: 16px;
   font-weight: bold;
-<<<<<<< HEAD
   color: white;
-=======
-  color: black;
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc
   text-decoration: none;
   transition: all 0.3s ease;
   cursor: pointer;
   &:hover {
-<<<<<<< HEAD
     color: black;
-=======
-    color: teal;
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc
   }
 `;
 const AccountIcon = styled(AccountCircle)`
   font-size: 35px;
   font-weight: bold;
   color: #000000;
-<<<<<<< HEAD
   margin-Right: 20px;
-=======
-  margin-right: 20px;
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc
 
   cursor: pointer;
   transition: all 0.3s ease;
@@ -146,35 +117,23 @@ const Nav = styled.nav`
   bottom: 0;
   width: 250px;
   background-color: teal;
-<<<<<<< HEAD
   color: white;
-=======
-  color: black;
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc
   box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
   padding: 20px;
   z-index: 999;
   transition: transform 0.3s ease-in-out;
   transform: ${({ open }) => (open ? "translateX(0)" : "translateX(-100%)")};
-<<<<<<< HEAD
-
-=======
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc
 `;
 const NavMenu = styled.ul`
   list-style: none;
   margin: 0;
   padding: 0;
   font-size: 40px;
-<<<<<<< HEAD
   
-=======
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc
 `;
 const NavMenuItem = styled.li`
   margin: 10px 0;
 `;
-<<<<<<< HEAD
 const IconButtonWrapper = styled.div`
   
 `;
@@ -189,18 +148,6 @@ const StyleCloseIcon = styled(CloseIcon)`
 
 
 const Navbar = () => {
-=======
-const IconButtonWrapper = styled.div``;
-
-const StyleCloseIcon = styled(CloseIcon)`
-  cursor: pointer;
-  &:hover {
-    color: white;
-  }
-`;
-
-export const Navbar = () => {
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc
   const [open, setOpen] = useState(false);
 
   const toggleNav = () => {
@@ -217,7 +164,6 @@ export const Navbar = () => {
           </IconButtonWrapper>
           <Nav open={open}>
             <NavMenu>
-<<<<<<< HEAD
             <IconButtonWrapper>
               <StyleCloseIcon
                 
@@ -244,66 +190,22 @@ export const Navbar = () => {
             
           </Nav>
           
-=======
-              <IconButtonWrapper>
-                <StyleCloseIcon
-                  onClick={() => {
-                    setOpen(false);
-                  }}
-                >
-                  <MenuIcon />
-                </StyleCloseIcon>
-              </IconButtonWrapper>
-              <NavMenuItem>
-                <NavLink href="/">Home</NavLink>
-              </NavMenuItem>
-              <NavMenuItem>
-                <NavLink href="/products">Products</NavLink>
-              </NavMenuItem>
-              <NavMenuItem>
-                <NavLink href="/categories">Categories</NavLink>
-              </NavMenuItem>
-              <NavMenuItem>
-                <NavLink href="/about">About Us</NavLink>
-              </NavMenuItem>
-              <NavMenuItem>
-                <NavLink href="/contact">Contact Us</NavLink>
-              </NavMenuItem>
-            </NavMenu>
-          </Nav>
-
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc
           <SearchContainer>
             <SearchInput placeholder="Search..." />
             <SearchIcon />
           </SearchContainer>
         </Left>
         <Center>
-<<<<<<< HEAD
           
             <Logo>ShopSide</Logo>
           
-=======
-          <Logo>ShopSide</Logo>
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc
         </Center>
 
         <Right>
           <AccountIcon />
-<<<<<<< HEAD
           <MenuItem>Register </MenuItem>
 
           <MenuItem>Sign </MenuItem>
-=======
-
-          <MenuItem>
-            <NavLink href="/register">Register</NavLink>
-          </MenuItem>
-
-          <MenuItem>
-            <NavLink href="/login">Sign</NavLink>
-          </MenuItem>
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc
           <MenuItem>
             <Badge badgeContent={4} color="primary">
               <ShoppingCart></ShoppingCart>
@@ -314,8 +216,5 @@ export const Navbar = () => {
     </Container>
   );
 };
-<<<<<<< HEAD
 
 export default Navbar;
-=======
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc

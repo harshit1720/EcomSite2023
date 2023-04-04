@@ -1,10 +1,6 @@
 import styled from "styled-components";
 import { mobile } from "../responsive";
 
-<<<<<<< HEAD:client/src/pages/Register.jsx
-
-=======
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc:src/pages/Register.jsx
 const Container = styled.div`
   width: 100vw;
   height: 100vh;
@@ -12,12 +8,8 @@ const Container = styled.div`
       rgba(255, 255, 255, 0.5),
       rgba(255, 255, 255, 0.5)
     ),
-<<<<<<< HEAD:client/src/pages/Register.jsx
     url("https://wallpaperaccess.com/full/333805.jpg")
       center;
-=======
-    url("https://wallpaperaccess.com/full/333805.jpg") center;
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc:src/pages/Register.jsx
   background-size: cover;
   display: flex;
   align-items: center;

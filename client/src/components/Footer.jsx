@@ -1,4 +1,3 @@
-<<<<<<< HEAD:client/src/components/Footer.jsx
 import Facebook from '@material-ui/icons/Facebook';
 import Instagram from '@material-ui/icons/Instagram';
 import Mail from '@material-ui/icons/MailOutline';
@@ -9,17 +8,6 @@ import Twitter from '@material-ui/icons/Twitter';
 import styled from "styled-components";
 import { mobile } from '../responsive';
 
-=======
-import Facebook from "@material-ui/icons/Facebook";
-import Instagram from "@material-ui/icons/Instagram";
-import Mail from "@material-ui/icons/MailOutline";
-import Phone from "@material-ui/icons/Phone";
-import Pinterest from "@material-ui/icons/Pinterest";
-import Room from "@material-ui/icons/Room";
-import Twitter from "@material-ui/icons/Twitter";
-import styled from "styled-components";
-import { mobile } from "../responsive";
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc:src/components/Footer.jsx
 
 const Container = styled.div`
   display: flex;
@@ -53,23 +41,12 @@ const SocialIcon = styled.div`
   align-items: center;
   justify-content: center;
   margin-right: 20px;
-<<<<<<< HEAD:client/src/components/Footer.jsx
-=======
-  cursor: pointer;
-  &:hover {
-    transform: scale(1.1);
-  }
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc:src/components/Footer.jsx
 `;
 
 const Center = styled.div`
   flex: 1;
   padding: 20px;
-<<<<<<< HEAD:client/src/components/Footer.jsx
   ${mobile({ display:"none" })}
-=======
-  ${mobile({ display: "none" })}
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc:src/components/Footer.jsx
 `;
 
 const Title = styled.h3`
@@ -93,10 +70,6 @@ const Right = styled.div`
   flex: 1;
   padding: 20px;
   ${mobile({ backgroundColor: "#AACDBE" })}
-<<<<<<< HEAD:client/src/components/Footer.jsx
-
-=======
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc:src/components/Footer.jsx
 `;
 
 const ContactItem = styled.div`
@@ -106,11 +79,7 @@ const ContactItem = styled.div`
 `;
 
 const Payment = styled.img`
-<<<<<<< HEAD:client/src/components/Footer.jsx
     width: 50%;
-=======
-  width: 50%;
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc:src/components/Footer.jsx
 `;
 
 const Footer = () => {
@@ -156,7 +125,6 @@ const Footer = () => {
       <Right>
         <Title>Contact</Title>
         <ContactItem>
-<<<<<<< HEAD:client/src/components/Footer.jsx
           <Room style={{marginRight:"10px"}}/> Dudh wle ki gaali k samne phone kr dena 
         </ContactItem>
         <ContactItem>
@@ -164,16 +132,6 @@ const Footer = () => {
         </ContactItem>
         <ContactItem>
           <Mail style={{marginRight:"10px"}} /> contact@shopside.com
-=======
-          <Room style={{ marginRight: "10px" }} /> Whizoid Indore, Madhya
-          Pradesh
-        </ContactItem>
-        <ContactItem>
-          <Phone style={{ marginRight: "10px" }} /> +99998888777
-        </ContactItem>
-        <ContactItem>
-          <Mail style={{ marginRight: "10px" }} /> contact@shopside.com
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc:src/components/Footer.jsx
         </ContactItem>
         <Payment src="https://i.ibb.co/Qfvn4z6/payment.png" />
       </Right>
@@ -181,8 +139,4 @@ const Footer = () => {
   );
 };
 
-<<<<<<< HEAD:client/src/components/Footer.jsx
 export default Footer;
-=======
-export default Footer;
->>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc:src/components/Footer.jsx
