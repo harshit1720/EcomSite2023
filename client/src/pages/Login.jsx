@@ -1,5 +1,9 @@
 import styled from "styled-components";
+<<<<<<< HEAD:client/src/pages/Login.jsx
 import { mobile } from "../responsive";
+=======
+import {mobile} from "../responsive"
+>>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc:src/pages/Login.jsx
 
 const Container = styled.div`
   width: 100vw;

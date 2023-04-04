@@ -2,9 +2,17 @@ import { Add, Remove } from "@material-ui/icons";
 import styled from "styled-components";
 import Announcement from "../components/Announcment";
 import Footer from "../components/Footer";
+<<<<<<< HEAD:client/src/pages/Cart.jsx
 import Navbar from "../components/Navbar";
 import { mobile } from "../responsive";
 
+=======
+import { Navbar } from "../components/Navbar";
+import { mobile } from "../responsive";
+
+
+
+>>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc:src/pages/Cart.jsx
 const Container = styled.div``;
 
 const Wrapper = styled.div`
@@ -35,7 +43,11 @@ const TopButton = styled.button`
 `;
 
 const TopTexts = styled.div`
+<<<<<<< HEAD:client/src/pages/Cart.jsx
   ${mobile({ display: "none" })}
+=======
+ ${mobile({ display: "none" })}
+>>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc:src/pages/Cart.jsx
 `;
 const TopText = styled.span`
   text-decoration: underline;
@@ -47,6 +59,10 @@ const Bottom = styled.div`
   display: flex;
   justify-content: space-between;
   ${mobile({ flexDirection: "column" })}
+<<<<<<< HEAD:client/src/pages/Cart.jsx
+=======
+
+>>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc:src/pages/Cart.jsx
 `;
 
 const Info = styled.div`
@@ -155,9 +171,14 @@ const Button = styled.button`
 const Cart = () => {
   return (
     <Container>
+<<<<<<< HEAD:client/src/pages/Cart.jsx
       <Announcement />
       <Navbar />
 
+=======
+      <Navbar />
+      <Announcement />
+>>>>>>> 203fb06f475a087a28b8777b2af46508f57858bc:src/pages/Cart.jsx
       <Wrapper>
         <Title>YOUR BAG</Title>
         <Top>
