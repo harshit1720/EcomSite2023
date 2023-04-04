@@ -13,7 +13,7 @@ import { useState } from "react";
 
 const Container = styled.div`
   height: 70px;
-  
+
   ${mobile({ height: "50px" })}
 `;
 
@@ -52,10 +52,6 @@ const SearchInput = styled(InputBase)`
   flex: 1;
   ${mobile({ width: "50px" })}
 `;
-<<<<<<< HEAD
-=======
-
->>>>>>> 8624bf15ae6b2f9f953b9eb3f6631b27550e8e48
 const Center = styled.div`
   flex: 1;
   text-align: center;
@@ -102,7 +98,7 @@ const AccountIcon = styled(AccountCircle)`
   font-size: 35px;
   font-weight: bold;
   color: #000000;
-  margin-Right: 20px;
+  margin-right: 20px;
 
   cursor: pointer;
   transition: all 0.3s ease;
@@ -127,33 +123,24 @@ const Nav = styled.nav`
   z-index: 999;
   transition: transform 0.3s ease-in-out;
   transform: ${({ open }) => (open ? "translateX(0)" : "translateX(-100%)")};
-<<<<<<< HEAD
-=======
-
->>>>>>> 8624bf15ae6b2f9f953b9eb3f6631b27550e8e48
 `;
 const NavMenu = styled.ul`
   list-style: none;
   margin: 0;
   padding: 0;
   font-size: 40px;
-  
 `;
 const NavMenuItem = styled.li`
   margin: 10px 0;
 `;
-const IconButtonWrapper = styled.div`
-  
-`;
+const IconButtonWrapper = styled.div``;
 
 const StyleCloseIcon = styled(CloseIcon)`
-  cursor : pointer;
+  cursor: pointer;
   &:hover {
     color: black;
   }
-`
-
-
+`;
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -172,16 +159,15 @@ const Navbar = () => {
           </IconButtonWrapper>
           <Nav open={open}>
             <NavMenu>
-            <IconButtonWrapper>
-              <StyleCloseIcon
-                
-                onClick={() => {
-                  setOpen(false);
-                }}
-              >
-                <MenuIcon />
-              </StyleCloseIcon>
-            </IconButtonWrapper>
+              <IconButtonWrapper>
+                <StyleCloseIcon
+                  onClick={() => {
+                    setOpen(false);
+                  }}
+                >
+                  <MenuIcon />
+                </StyleCloseIcon>
+              </IconButtonWrapper>
               <NavMenuItem>
                 <NavLink to="/">Home</NavLink>
               </NavMenuItem>
@@ -195,18 +181,15 @@ const Navbar = () => {
                 <NavLink to="/contact">Contact Us</NavLink>
               </NavMenuItem>
             </NavMenu>
-            
           </Nav>
-          
+
           <SearchContainer>
             <SearchInput placeholder="Search..." />
             <SearchIcon />
           </SearchContainer>
         </Left>
         <Center>
-          
-            <Logo>ShopSide</Logo>
-          
+          <Logo>ShopSide</Logo>
         </Center>
 
         <Right>
@@ -225,8 +208,4 @@ const Navbar = () => {
   );
 };
 
-<<<<<<< HEAD
 export default Navbar;
-=======
-export default Navbar;
->>>>>>> 8624bf15ae6b2f9f953b9eb3f6631b27550e8e48
