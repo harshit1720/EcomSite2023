@@ -25,11 +25,11 @@ const Image = styled.img`
   height: 200px;
 `;
 const Card_body = styled.div`
-  margin-right: 1rem;
+  margin-right: 2rem;
   padding: 20px;
   margin-top: 0.5rem;
 `;
-const Title = styled.h2`
+const Title = styled.h3`
   margin-bottom: 5px;
   color: teal;
 `;

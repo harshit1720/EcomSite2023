@@ -1,9 +1,9 @@
-import React, { useState } from 'react'
-import ArrowLeft from '@material-ui/icons/ArrowLeftOutlined';
-import ArrowRight from '@material-ui/icons/ArrowRightOutlined';
+import React, { useState } from "react";
+import ArrowLeft from "@material-ui/icons/ArrowLeftOutlined";
+import ArrowRight from "@material-ui/icons/ArrowRightOutlined";
 import styled from "styled-components";
-import { sliderItems } from '../data';
-import { mobile } from '../responsive';
+import { sliderItems } from "../data";
+import { mobile } from "../responsive";
 
 const Container = styled.div`
   width: 100%;
@@ -45,8 +45,6 @@ const ImgContainer = styled.div`
   flex: 1;
 `;
 
-
-
 const Image = styled.img`
   height: 90%;
 `;
@@ -72,7 +70,10 @@ const Button = styled.button`
   font-size: 20px;
   background-color: transparent;
   cursor: pointer;
-`
+  &:hover {
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.9);
+  }
+`;
 const Slide = styled.div`
   width: 100vw;
   height: 100vh;
@@ -82,41 +83,37 @@ const Slide = styled.div`
 `;
 
 export const Slider = () => {
-
   const [slideIndex, setSlideIndex] = useState(0);
-  const handleClick = (direction) =>{
-    if(direction === "left"){
-      setSlideIndex(slideIndex > 0 ? slideIndex-1 : 3)
-    }
-    else{
-      setSlideIndex(slideIndex < 3 ? slideIndex+1 : 0)
+  const handleClick = (direction) => {
+    if (direction === "left") {
+      setSlideIndex(slideIndex > 0 ? slideIndex - 1 : 3);
+    } else {
+      setSlideIndex(slideIndex < 3 ? slideIndex + 1 : 0);
     }
   };
 
   return (
     <Container>
-        <Arrow direction="left" onClick={()=>handleClick("left")}>
+      <Arrow direction="left" onClick={() => handleClick("left")}>
         <ArrowLeft></ArrowLeft>
-        
-        </Arrow>
-        <Wrapper slideIndex = {slideIndex}>
-        {sliderItems.map(item=>(
+      </Arrow>
+      <Wrapper slideIndex={slideIndex}>
+        {sliderItems.map((item) => (
           <Slide bg={item.bg}>
             <ImgContainer>
-              <Image src={item.img}/>
+              <Image src={item.img} />
             </ImgContainer>
             <InfoContainer>
-             <Title>{item.title}</Title>
-             <Desc>{item.desc}</Desc>
+              <Title>{item.title}</Title>
+              <Desc>{item.desc}</Desc>
               <Button>SHOW NOW</Button>
             </InfoContainer>
           </Slide>
-          ))}
+        ))}
       </Wrapper>
-        <Arrow direction="right" onClick={()=>handleClick("right")}>
+      <Arrow direction="right" onClick={() => handleClick("right")}>
         <ArrowRight></ArrowRight>
-        
-        </Arrow>
+      </Arrow>
     </Container>
-  )
-}
+  );
+};

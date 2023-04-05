@@ -1,14 +1,17 @@
-import React from 'react'
+import React from "react";
 import styled from "styled-components";
-import { mobile } from '../responsive';
-import { Link } from 'react-router-dom';
-
+import { mobile } from "../responsive";
+import { Link } from "react-router-dom";
 
 const Container = styled.div`
   flex: 1;
   margin: 3px;
   height: 70vh;
+  margin-left: 1rem;
   position: relative;
+  &:hover {
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.9);
+  }
 `;
 
 const Image = styled.img`
@@ -16,7 +19,6 @@ const Image = styled.img`
   height: 100%;
   object-fit: cover;
   ${mobile({ height: "20vh" })}
-
 `;
 
 const Info = styled.div`
@@ -32,34 +34,37 @@ const Info = styled.div`
 `;
 
 const Title = styled.h1`
-    color:white;
-    margin-bottom: 20px;
+  color: white;
+  margin-bottom: 20px;
 `;
 
 const Button = styled.button`
-    border:none;
-    padding: 10px;
-    background-color: white;
-    color:gray;
-    cursor: pointer;
-    font-weight: 600;
+  cursor: pointer;
+  border: none;
+  padding: 10px;
+  background-color: #030303;
+  color: #ffffff;
+  font-weight: 600;
+  width: 130px;
+  border-radius: 30px;
+  &:hover {
+    color: #000000;
+    background-color: #f7f5f5;
+  }
 `;
 
-
-
-    const CategoryItem = ({ item }) => {
-        return (
-          <Container>
-          <Link to={`/products/${item.cat}`}>
-            <Image src={item.img} />
-            <Info>
-              <Title>{item.title}</Title>
-              <Button>SHOP NOW</Button>
-            </Info>
-            </Link>
-          </Container>
-        );
-      };
-  
+const CategoryItem = ({ item }) => {
+  return (
+    <Container>
+      <Link to={`/products/${item.cat}`}>
+        <Image src={item.img} />
+        <Info>
+          <Title>{item.title}</Title>
+          <Button>SHOP NOW</Button>
+        </Info>
+      </Link>
+    </Container>
+  );
+};
 
 export default CategoryItem;

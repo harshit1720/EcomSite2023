@@ -13,7 +13,7 @@ import { useState } from "react";
 
 const Container = styled.div`
   height: 70px;
-  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.4);
   border: 0.5px solid lightgray ${mobile({ height: "50px" })};
 `;
 
@@ -188,6 +188,9 @@ const Navbar = () => {
               </NavMenuItem>
               <NavMenuItem>
                 <NavLink href="/products">Products</NavLink>
+              </NavMenuItem>
+              <NavMenuItem>
+                <NavLink href="/categories">Categorie</NavLink>
               </NavMenuItem>
               <NavMenuItem>
                 <NavLink href="/about">About Us</NavLink>

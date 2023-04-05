@@ -66,7 +66,12 @@ const List = styled.ul`
 
 const ListItem = styled.li`
   width: 50%;
+  font-weight: bolder;
   margin-bottom: 10px;
+  cursor: pointer;
+  &:hover {
+    color: teal;
+  }
 `;
 
 const Right = styled.div`
