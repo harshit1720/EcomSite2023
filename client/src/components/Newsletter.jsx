@@ -1,10 +1,10 @@
-import Send from '@material-ui/icons/Send';import styled from "styled-components";
-import { mobile } from '../responsive';
-
+import Send from "@material-ui/icons/Send";
+import styled from "styled-components";
+import { mobile } from "../responsive";
 
 const Container = styled.div`
   height: 60vh;
-  background-color: #AACDBE;
+  background-color: #aacdbe;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -20,8 +20,6 @@ const Desc = styled.div`
   font-weight: 300;
   margin-bottom: 20px;
   ${mobile({ textAlign: "center" })}
- 
-
 `;
 
 const InputContainer = styled.div`

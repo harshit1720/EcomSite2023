@@ -1,10 +1,6 @@
 import React from "react";
 
-import {
-  createBrowserRouter,
-  RouterProvider,
-  Navigate,
-} from "react-router-dom";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Cart from "./pages/Cart";
 import Home from "./pages/Homepage";
 import Login from "./pages/Login";
@@ -13,7 +9,6 @@ import ProductList from "./pages/ProductList";
 import Register from "./pages/Register";
 import Cards from "./components/Cards";
 
-const user = true;
 const router = createBrowserRouter([
   {
     path: "/cards",
@@ -24,7 +19,7 @@ const router = createBrowserRouter([
     element: <Home />,
   },
   {
-    path: "/products/:category",
+    path: "/products",
     element: <ProductList />,
   },
   {
@@ -38,11 +33,11 @@ const router = createBrowserRouter([
   {
     path: "/login",
 
-    element: user ? <Navigate to="/" /> : <Login />,
+    element: <Login />,
   },
   {
     path: "/register",
-    element: user ? <Navigate to="/" /> : <Register />,
+    element: <Register />,
   },
 ]);
 

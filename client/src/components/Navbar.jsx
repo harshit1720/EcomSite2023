@@ -1,8 +1,8 @@
 import SearchIcon from "@material-ui/icons/Search";
 import Badge from "@material-ui/core/Badge";
 import ShoppingCart from "@material-ui/icons/ShoppingCartOutlined";
-import React from "react";
 import styled from "styled-components";
+import React from "react";
 import { mobile } from "../responsive";
 import { InputBase } from "@material-ui/core";
 import { AccountCircle } from "@material-ui/icons";
@@ -13,8 +13,8 @@ import { useState } from "react";
 
 const Container = styled.div`
   height: 70px;
-
-  ${mobile({ height: "50px" })}
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
+  border: 0.5px solid lightgray ${mobile({ height: "50px" })};
 `;
 
 const Wrapper = styled.div`
@@ -32,26 +32,24 @@ const Left = styled.div`
 `;
 const SearchContainer = styled.div`
   display: flex;
-  width: 400px;
+  width: 300px;
   align-items: center;
-  background-color: #f2f2f2;
+  background-color: #eaeaea;
   border-radius: 20px;
   margin: 0 20px;
-  padding: 5px;
+  padding: 0px;
   border: 0.5px solid lightgray;
   &:hover {
-    transform: scale(1.1);
-  }
-  &:hover {
-    color: teal;
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
   }
 `;
 
 const SearchInput = styled(InputBase)`
   border: none;
-  width: 400px;
+  width: 300px;
   margin-left: 5px;
   flex: 1;
+
   ${mobile({ width: "50px" })}
 `;
 const Center = styled.div`
@@ -75,6 +73,7 @@ const MenuItem = styled.div`
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
+
   margin-left: 25px;
   &:hover {
     transform: scale(1.1);
@@ -91,7 +90,7 @@ const NavLink = styled.a`
   color: black;
   text-decoration: none;
   transition: all 0.3s ease;
-  cursor: pointer;
+
   &:hover {
     color: teal;
   }
@@ -117,12 +116,15 @@ const Nav = styled.nav`
   top: 0;
   left: 0;
   bottom: 0;
-  width: 250px;
-  background-color: teal;
-  color: white;
+  justify-content: space-around;
+  text-align: center;
+  width: 300px;
+  background-color: #f5f2f2e0;
+  color: black;
   box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
-  padding: 20px;
+  padding: 0px;
   z-index: 999;
+
   transition: transform 0.3s ease-in-out;
   transform: ${({ open }) => (open ? "translateX(0)" : "translateX(-100%)")};
 `;
@@ -130,18 +132,29 @@ const NavMenu = styled.ul`
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 40px;
+  font-size: 45px;
 `;
 const NavMenuItem = styled.li`
   margin: 10px 0;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+  &:hover {
+    color: teal;
+  }
 `;
-const IconButtonWrapper = styled.div``;
+const IconButtonWrapper = styled.div`
+  color: black;
+  justify-content: right;
+
+  &:hover {
+    color: teal;
+  }
+`;
 
 const StyleCloseIcon = styled(CloseIcon)`
   cursor: pointer;
-  &:hover {
-    color: black;
-  }
 `;
 
 const Navbar = () => {
@@ -197,7 +210,7 @@ const Navbar = () => {
         <Right>
           <AccountIcon />
           <MenuItem>
-            <NavLink href="/regeister">Register</NavLink>
+            <NavLink href="/register">Register</NavLink>
           </MenuItem>
 
           <MenuItem>
