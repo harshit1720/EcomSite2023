@@ -8,11 +8,12 @@ import { mobile } from "../responsive";
 import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 
-import axios, { publicRequest } from "../axios.js";
+import { publicRequest } from "../axios.js";
 import { addProduct } from "../redux/cartRedux";
 import { useDispatch } from "react-redux";
 
 // import { publicRequest } from "../axios.js";
+import { ShoppingCart } from "@material-ui/icons/ShoppingCartOutlined";
 
 const Container = styled.div``;
 
@@ -128,9 +129,9 @@ const Product = () => {
   const [quantity, setQuantity] = useState(1);
   const Dispatch = useDispatch();
 
-  console.log(id);
-  const [product, setProduct] = useState({});
-  const [quantity, setQuantity] = useState(1);
+  // console.log(id);
+  // const [product, setProduct] = useState({});
+  // const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
     const getProduct = async () => {
