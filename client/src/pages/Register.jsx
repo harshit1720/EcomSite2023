@@ -1,7 +1,10 @@
 import styled from "styled-components";
 import { mobile } from "../responsive";
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> b198bb7167cfc04283e5489649ddabb3b67b7bd1
 const Container = styled.div`
   width: 100vw;
   height: 100vh;
@@ -9,8 +12,7 @@ const Container = styled.div`
       rgba(255, 255, 255, 0.5),
       rgba(255, 255, 255, 0.5)
     ),
-    url("https://wallpaperaccess.com/full/333805.jpg")
-      center;
+    url("https://wallpaperaccess.com/full/333805.jpg") center;
   background-size: cover;
   display: flex;
   align-items: center;

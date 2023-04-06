@@ -1,20 +1,24 @@
 import React from "react";
-import ReactDOM from "react-dom";
-import { createBrowserRouter, RouterProvider,  Navigate  } from "react-router-dom";
+
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Cart from "./pages/Cart";
 import Home from "./pages/Homepage";
 import Login from "./pages/Login";
 import Product from "./pages/Product";
 import ProductList from "./pages/ProductList";
 import Register from "./pages/Register";
+<<<<<<< HEAD
 import AddProduct from "./components/AddProduct"
 import Cards from "./components/Cards"
 
+=======
+import Cards from "./components/Cards";
+import Categories from "./components/Categories";
+>>>>>>> b198bb7167cfc04283e5489649ddabb3b67b7bd1
 
-const user = true;
 const router = createBrowserRouter([
   {
-    path:"/cards",
+    path: "/cards",
     element: <Cards />,
   },
   {
@@ -26,7 +30,7 @@ const router = createBrowserRouter([
     element: <Home />,
   },
   {
-    path: "/products/:category",
+    path: "/products",
     element: <ProductList />,
   },
   {
@@ -39,24 +43,25 @@ const router = createBrowserRouter([
   },
   {
     path: "/login",
-    
-    element:  user ? <Navigate to="/" /> : <Login />,
+
+    element: <Login />,
   },
   {
     path: "/register",
-    element: user ? <Navigate to="/" /> : <Register />,
+    element: <Register />,
+  },
+  {
+    path: "categories",
+    element: <Categories />,
   },
 ]);
 
 const App = () => {
-  return(
-
+  return (
     <React.StrictMode>
       <RouterProvider router={router} />
-  </React.StrictMode>
-
-  )
-  
+    </React.StrictMode>
+  );
 };
 
 export default App;

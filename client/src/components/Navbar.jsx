@@ -1,8 +1,8 @@
 import SearchIcon from "@material-ui/icons/Search";
 import Badge from "@material-ui/core/Badge";
 import ShoppingCart from "@material-ui/icons/ShoppingCartOutlined";
-import React from "react";
 import styled from "styled-components";
+import React from "react";
 import { mobile } from "../responsive";
 import { InputBase } from "@material-ui/core";
 import { AccountCircle } from "@material-ui/icons";
@@ -13,8 +13,8 @@ import { useState } from "react";
 
 const Container = styled.div`
   height: 70px;
-  
-  ${mobile({ height: "50px" })}
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.4);
+  border: 0.5px solid lightgray ${mobile({ height: "50px" })};
 `;
 
 const Wrapper = styled.div`
@@ -32,27 +32,30 @@ const Left = styled.div`
 `;
 const SearchContainer = styled.div`
   display: flex;
+  width: 300px;
   align-items: center;
-  background-color: #f2f2f2;
-  border-radius: 5px;
+  background-color: #eaeaea;
+  border-radius: 20px;
   margin: 0 20px;
-  padding: 5px;
+  padding: 0px;
   border: 0.5px solid lightgray;
   &:hover {
-    transform: scale(1.1);
-  }
-  &:hover {
-    color: teal;
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
   }
 `;
 
 const SearchInput = styled(InputBase)`
   border: none;
+  width: 300px;
   margin-left: 5px;
   flex: 1;
+
   ${mobile({ width: "50px" })}
 `;
+<<<<<<< HEAD
 
+=======
+>>>>>>> b198bb7167cfc04283e5489649ddabb3b67b7bd1
 const Center = styled.div`
   flex: 1;
   text-align: center;
@@ -74,6 +77,7 @@ const MenuItem = styled.div`
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
+
   margin-left: 25px;
   &:hover {
     transform: scale(1.1);
@@ -87,19 +91,19 @@ const MenuItem = styled.div`
 const NavLink = styled.a`
   font-size: 16px;
   font-weight: bold;
-  color: white;
+  color: black;
   text-decoration: none;
   transition: all 0.3s ease;
-  cursor: pointer;
+
   &:hover {
-    color: black;
+    color: teal;
   }
 `;
 const AccountIcon = styled(AccountCircle)`
   font-size: 35px;
   font-weight: bold;
   color: #000000;
-  margin-Right: 20px;
+  margin-right: 20px;
 
   cursor: pointer;
   transition: all 0.3s ease;
@@ -116,38 +120,50 @@ const Nav = styled.nav`
   top: 0;
   left: 0;
   bottom: 0;
-  width: 250px;
-  background-color: teal;
-  color: white;
+  justify-content: space-around;
+  text-align: center;
+  width: 300px;
+  background-color: #f5f2f2e0;
+  color: black;
   box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
-  padding: 20px;
+  padding: 0px;
   z-index: 999;
+
   transition: transform 0.3s ease-in-out;
   transform: ${({ open }) => (open ? "translateX(0)" : "translateX(-100%)")};
+<<<<<<< HEAD
 
+=======
+>>>>>>> b198bb7167cfc04283e5489649ddabb3b67b7bd1
 `;
 const NavMenu = styled.ul`
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 40px;
-  
+  font-size: 45px;
 `;
 const NavMenuItem = styled.li`
   margin: 10px 0;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+  &:hover {
+    color: teal;
+  }
 `;
 const IconButtonWrapper = styled.div`
-  
+  color: black;
+  justify-content: right;
+
+  &:hover {
+    color: teal;
+  }
 `;
 
 const StyleCloseIcon = styled(CloseIcon)`
-  cursor : pointer;
-  &:hover {
-    color: black;
-  }
-`
-
-
+  cursor: pointer;
+`;
 
 export const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -166,48 +182,51 @@ export const Navbar = () => {
           </IconButtonWrapper>
           <Nav open={open}>
             <NavMenu>
-            <IconButtonWrapper>
-              <StyleCloseIcon
-                
-                onClick={() => {
-                  setOpen(false);
-                }}
-              >
-                <MenuIcon />
-              </StyleCloseIcon>
-            </IconButtonWrapper>
+              <IconButtonWrapper>
+                <StyleCloseIcon
+                  onClick={() => {
+                    setOpen(false);
+                  }}
+                >
+                  <MenuIcon />
+                </StyleCloseIcon>
+              </IconButtonWrapper>
               <NavMenuItem>
-                <NavLink to="/">Home</NavLink>
+                <NavLink href="/">Home</NavLink>
               </NavMenuItem>
               <NavMenuItem>
-                <NavLink to="/products">Products</NavLink>
+                <NavLink href="/products">Products</NavLink>
               </NavMenuItem>
               <NavMenuItem>
-                <NavLink to="/about">About Us</NavLink>
+                <NavLink href="/categories">Categorie</NavLink>
               </NavMenuItem>
               <NavMenuItem>
-                <NavLink to="/contact">Contact Us</NavLink>
+                <NavLink href="/about">About Us</NavLink>
+              </NavMenuItem>
+              <NavMenuItem>
+                <NavLink href="/contact">Contact Us</NavLink>
               </NavMenuItem>
             </NavMenu>
-            
           </Nav>
-          
+
           <SearchContainer>
             <SearchInput placeholder="Search..." />
             <SearchIcon />
           </SearchContainer>
         </Left>
         <Center>
-          
-            <Logo>ShopSide</Logo>
-          
+          <Logo>ShopSide</Logo>
         </Center>
 
         <Right>
           <AccountIcon />
-          <MenuItem>Register </MenuItem>
+          <MenuItem>
+            <NavLink href="/register">Register</NavLink>
+          </MenuItem>
 
-          <MenuItem>Sign </MenuItem>
+          <MenuItem>
+            <NavLink href="/login">Sign</NavLink>
+          </MenuItem>
           <MenuItem>
             <Badge badgeContent={4} color="primary">
               <ShoppingCart></ShoppingCart>
@@ -218,3 +237,8 @@ export const Navbar = () => {
     </Container>
   );
 };
+<<<<<<< HEAD
+=======
+
+export default Navbar;
+>>>>>>> b198bb7167cfc04283e5489649ddabb3b67b7bd1
