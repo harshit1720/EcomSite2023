@@ -7,7 +7,7 @@ import Newsletter from "../components/Newsletter";
 import { mobile } from "../responsive";
 import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
-import axios, { publicRequest } from "../axios.js";
+import { publicRequest } from "../axios.js";
 
 const Container = styled.div``;
 
@@ -37,10 +37,6 @@ const InfoContainer = styled.div`
 
 const Title = styled.h1`
   font-weight: 200;
-`;
-
-const Desc = styled.p`
-  margin: 20px 0px;
 `;
 
 const Price = styled.span`
@@ -122,34 +118,32 @@ const Button = styled.button`
 const Product = () => {
   const location = useLocation();
   const id = location.pathname.split("/")[2];
-  console.log(id)
-  const [product , setProduct] = useState({});
-  const [quantity , setQuantity] = useState(1);
+  console.log(id);
+  const [product, setProduct] = useState({});
+  const [quantity, setQuantity] = useState(1);
 
-  useEffect(()=>{
-    const getProduct = async ()=>{
-      try{
-        const res = await publicRequest.get("/products/find/"+id);
+  useEffect(() => {
+    const getProduct = async () => {
+      try {
+        const res = await publicRequest.get("/products/find/" + id);
         setProduct(res.data.product);
-        console.log(res.data.product)
-      }catch(err){}
-    
+        console.log(res.data.product);
+      } catch (err) {}
     };
     getProduct();
-  },[id])
-  
-  const handleQuantity = (type) =>{
-    if(type === "des"){
-      quantity > 1 && setQuantity(quantity-1)
-    }else{
-      setQuantity(quantity + 1)
-    }
-  }
+  }, [id]);
 
-  const handleClick =()=>{
-      //update cart
-      
-  }
+  const handleQuantity = (type) => {
+    if (type === "des") {
+      quantity > 1 && setQuantity(quantity - 1);
+    } else {
+      setQuantity(quantity + 1);
+    }
+  };
+
+  const handleClick = () => {
+    //update cart
+  };
   return (
     <Container>
       <Announcement />
@@ -161,7 +155,7 @@ const Product = () => {
         </ImgContainer>
         <InfoContainer>
           <Title>{product.title}</Title>
-          
+
           <Price>Rs. {product.price}</Price>
           <FilterContainer>
             <Filter>
@@ -183,9 +177,15 @@ const Product = () => {
           </FilterContainer>
           <AddContainer>
             <AmountContainer>
-              <Remove onClick={()=>handleQuantity("des")} style={{ cursor: "pointer" }} />
-              <Amount >{quantity}</Amount>
-              <Add onClick={()=>handleQuantity("inc")} style={{ cursor: "pointer" }}/>
+              <Remove
+                onClick={() => handleQuantity("des")}
+                style={{ cursor: "pointer" }}
+              />
+              <Amount>{quantity}</Amount>
+              <Add
+                onClick={() => handleQuantity("inc")}
+                style={{ cursor: "pointer" }}
+              />
             </AmountContainer>
             <Button onClick={handleClick}>ADD TO CART</Button>
           </AddContainer>
