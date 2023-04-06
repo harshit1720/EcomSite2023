@@ -129,10 +129,6 @@ const Product = () => {
   const [quantity, setQuantity] = useState(1);
   const Dispatch = useDispatch();
 
-  // console.log(id);
-  // const [product, setProduct] = useState({});
-  // const [quantity, setQuantity] = useState(1);
-
   useEffect(() => {
     const getProduct = async () => {
       try {

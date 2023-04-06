@@ -2,7 +2,7 @@ import styled from "styled-components";
 import { popularProducts } from "../data";
 import Card from "./Card";
 import { useEffect, useState } from "react";
-import axios, { publicRequest } from "../axios.js";
+import { publicRequest } from "../axios.js";
 import { Link } from "react-router-dom";
 
 const Container = styled.div`
@@ -12,10 +12,14 @@ const Container = styled.div`
   justify-content: space-between;
   outline: none;
 `;
+const Title = styled.h2`
+  text-align: center;
+  margin-top: 20px;
+  color: black;
+`;
 
 const Cards = () => {
-
-  const [products , setProducts] = useState("");
+  const [products, setProducts] = useState("");
   useEffect(() => {
     const fetchdata = async () => {
       const data = await publicRequest.get("/products/get");
@@ -25,28 +29,31 @@ const Cards = () => {
   }, []);
 
   return (
-    <Container>
-    
-
+    <>
+      <Title>Products</Title>
       <Container>
-       {
-        products && products?.data.map((product)=>(
-          <Link to={`/product/${product._id}`} style={{ textDecoration: 'none', outline: 'none', color: 'black' }}>
-
-          <Card 
-            id={product._id}
-            title={product.title}
-            imgURL={product.imgURL}
-            price={`Rs ${product.price}`}
-          />
-          </Link>
-        ))
-       }
-          
-        
+        <Container>
+          {products &&
+            products?.data.map((product) => (
+              <Link
+                to={`/product/${product._id}`}
+                style={{
+                  textDecoration: "none",
+                  outline: "none",
+                  color: "black",
+                }}
+              >
+                <Card
+                  id={product._id}
+                  title={product.title}
+                  imgURL={product.imgURL}
+                  price={`Rs ${product.price}`}
+                />
+              </Link>
+            ))}
+        </Container>
       </Container>
-    
-    </Container>
+    </>
   );
 };
 

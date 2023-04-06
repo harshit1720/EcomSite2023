@@ -10,7 +10,7 @@ const Container = styled.div`
   justify-content: space-between;
   ${mobile({ padding: "0px", flexDirection: "column" })}
 `;
-const Title = styled.h1`
+const Title = styled.h2`
   text-align: center;
   margin-top: 20px;
   color: black;
