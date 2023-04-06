@@ -2,6 +2,7 @@ import ShoppingCart from "@material-ui/icons/ShoppingCartOutlined";
 import Search from "@material-ui/icons/SearchOutlined";
 import Favorite from "@material-ui/icons/FavoriteBorderOutlined";
 import styled from "styled-components";
+import { Link } from "react-router-dom";
 
 const Info = styled.div`
   opacity: 0;
@@ -74,7 +75,10 @@ const Product = ({ item }) => {
           <ShoppingCart />
         </Icon>
         <Icon>
+        
           <Search />
+
+        
         </Icon>
         <Icon>
           <Favorite />

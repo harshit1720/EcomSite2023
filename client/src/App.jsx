@@ -7,6 +7,7 @@ import Login from "./pages/Login";
 import Product from "./pages/Product";
 import ProductList from "./pages/ProductList";
 import Register from "./pages/Register";
+import AddProduct from "./components/AddProduct"
 import Cards from "./components/Cards"
 
 
@@ -15,6 +16,10 @@ const router = createBrowserRouter([
   {
     path:"/cards",
     element: <Cards />,
+  },
+  {
+    path:"/addproduct",
+    element: <AddProduct />,
   },
   {
     path: "/",

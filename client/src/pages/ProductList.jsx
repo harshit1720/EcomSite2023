@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import styled from "styled-components";
 import Announcement from "../components/Announcment";
 import Footer from "../components/Footer";
-import  Navbar  from "../components/Navbar";
+import { Navbar } from "../components/Navbar";
 import Newsletter from "../components/Newsletter";
 import Products from "../components/Products";
 import { mobile } from "../responsive";
@@ -40,12 +40,12 @@ const Option = styled.option``;
 const ProductList = () => {
   const location = useLocation();
   const cat = location.pathname.split("/")[2];
-  const [filters, setFilters] = useState({});
+  const [filters, setFilteredProducts] = useState({});
   const [sort, setSort] = useState("newest");
 
   const handleFilter = (e) => {
     const value = e.target.value;
-    setFilters({
+    setFilteredProducts({
       ...filters,
       [e.target.name]: value,
     });

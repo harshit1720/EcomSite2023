@@ -49,7 +49,7 @@ export const categories = [
       cat: "men",
     },
     {
-      id: 4,
+      id: 3,
       img: "https://img.freepik.com/free-photo/confident-young-businessman-suit-standing-with-arms-folded_171337-18599.jpg?w=996&t=st=1679564153~exp=1679564753~hmac=cbbfb5fb89803835ffea070661a3a02ebeb267c64f545a3e5b0c0a972a993c96",
       title: "BUSINESSMAN SUIT",
       cat: "jeans",
@@ -61,65 +61,65 @@ export const categories = [
     {
       id:1,
       img:"https://d3o2e4jr3mxnm3.cloudfront.net/Mens-Jake-Guitar-Vintage-Crusher-Tee_68382_1_lg.png",
-      title:"alloy ",
-      price:"999",
-      desc:"mens cloths and more ",
-      size:"M"
+      title:"Allen Solly",
+      size:"M",
+      price:"Rs. 999",
+      desc:"Men Black Solid Single-Breaste"
     },
     {
       id:2,
       img:"https://img.freepik.com/free-photo/blue-jeans-fabric-details_150588-42.jpg?w=360&t=st=1679564827~exp=1679565427~hmac=fc01cce05725ae5efdc147b9f6abe37ad286dfac98022ec2cc858f20dfc66a28",
-      title:"alloy ",
-      price:"999",
-      desc:"mens cloths and more ",
-      size:"M"
+      title:"Allen Solly",
+      size:"M",
+      price:"Rs. 999",
+      desc:"Men Black Solid Single-Breaste"
     },
     {
       id:3,
       img:"https://www.prada.com/content/dam/pradanux_products/U/UCS/UCS319/1YOTF010O/UCS319_1YOT_F010O_S_182_SLF.png",
-      title:"alloy ",
-      price:"999",
-      desc:"mens cloths and more ",
-      size:"M"
+      title:"Allen Solly",
+      size:"M",
+      price:"Rs. 999",
+      desc:"Men Black Solid Single-Breaste"
     },
     {
       id:4,
       img:"https://img.freepik.com/free-vector/sunglasses-summer-poster_1284-10802.jpg?w=740&t=st=1679565073~exp=1679565673~hmac=c25eeea8ea727d6fbb2162c9d57b6f72783d438778a609d4d15af71a0477ad63",
-      title:"alloy ",
-      price:"999",
-      desc:"mens cloths and more ",
-      size:"M"
+      title:"Allen Solly",
+      size:"M",
+      price:"Rs. 999",
+      desc:"Men Black Solid Single-Breaste"
     },
     {
       id:5,
       img:"https://images.ctfassets.net/5gvckmvm9289/3BlDoZxSSjqAvv1jBJP7TH/65f9a95484117730ace42abf64e89572/Noissue-x-Creatsy-Tote-Bag-Mockup-Bundle-_4_-2.png",
-      title:"alloy ",
-      price:"999",
-      desc:"mens cloths and more ",
-      size:"M"
+      title:"Allen Solly",
+      size:"M",
+      price:"Rs. 999",
+      desc:"Men Black Solid Single-Breaste"
     },
     {
       id:6,
       img:"https://d3o2e4jr3mxnm3.cloudfront.net/Rocket-Vintage-Chill-Cap_66374_1_lg.png",
-      title:"alloy ",
-      price:"999",
-      desc:"mens cloths and more ",
-      size:"M"
+      title:"Allen Solly",
+      size:"M",
+      price:"Rs. 999",
+      desc:"Men Black Solid Single-Breaste"
     },
     {
       id:7,
       img:"https://img.freepik.com/free-photo/fashion-shoes-sneakers_1203-7529.jpg?w=996&t=st=1679565136~exp=1679565736~hmac=29d57a46bcb7d86a8593805369a78c52a1b1e851c3072ea3047a529408c27580",
-      title:"alloy ",
-      price:"999",
-      desc:"mens cloths and more ",
-      size:"M"
+      title:"Allen Solly",
+      size:"M",
+      price:"Rs. 999",
+      desc:"Men Black Solid Single-Breaste"
     },
     {
       id:8,
       img:"https://www.pngarts.com/files/3/Women-Jacket-PNG-High-Quality-Image.png",
-      title:"alloy ",
-      price:"999",
-      desc:"mens cloths and more ",
-      size:"M"
+      title:"Allen Solly",
+      size:"M",
+      price:"Rs. 999",
+      desc:"Men Black Solid Single-Breaste"
     },
   ]

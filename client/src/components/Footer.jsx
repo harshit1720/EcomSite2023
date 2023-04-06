@@ -70,10 +70,7 @@ const Right = styled.div`
   flex: 1;
   padding: 20px;
   ${mobile({ backgroundColor: "#AACDBE" })}
-<<<<<<< HEAD
-=======
 
->>>>>>> 8624bf15ae6b2f9f953b9eb3f6631b27550e8e48
 `;
 
 const ContactItem = styled.div`
@@ -143,8 +140,4 @@ const Footer = () => {
   );
 };
 
-<<<<<<< HEAD
 export default Footer;
-=======
-export default Footer;
->>>>>>> 8624bf15ae6b2f9f953b9eb3f6631b27550e8e48

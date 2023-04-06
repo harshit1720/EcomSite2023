@@ -2,9 +2,12 @@ import { Add, Remove } from "@material-ui/icons";
 import styled from "styled-components";
 import Announcement from "../components/Announcment";
 import Footer from "../components/Footer";
-import Navbar  from "../components/Navbar";
+import { Navbar } from "../components/Navbar";
 import Newsletter from "../components/Newsletter";
 import { mobile } from "../responsive";
+import { useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+import axios, { publicRequest } from "../axios.js";
 
 const Container = styled.div``;
 
@@ -16,12 +19,13 @@ const Wrapper = styled.div`
 
 const ImgContainer = styled.div`
   flex: 1;
+  height: 600px;
 `;
 
 const Image = styled.img`
   width: 100%;
-  height: 90vh;
-  object-fit: cover;
+  height: 100%;
+  object-fit: contain;
   ${mobile({ height: "40vh" })}
 `;
 
@@ -116,7 +120,36 @@ const Button = styled.button`
 `;
 
 const Product = () => {
+  const location = useLocation();
+  const id = location.pathname.split("/")[2];
+  console.log(id)
+  const [product , setProduct] = useState({});
+  const [quantity , setQuantity] = useState(1);
+
+  useEffect(()=>{
+    const getProduct = async ()=>{
+      try{
+        const res = await publicRequest.get("/products/find/"+id);
+        setProduct(res.data.product);
+        console.log(res.data.product)
+      }catch(err){}
+    
+    };
+    getProduct();
+  },[id])
   
+  const handleQuantity = (type) =>{
+    if(type === "des"){
+      quantity > 1 && setQuantity(quantity-1)
+    }else{
+      setQuantity(quantity + 1)
+    }
+  }
+
+  const handleClick =()=>{
+      //update cart
+      
+  }
   return (
     <Container>
       <Announcement />
@@ -124,18 +157,12 @@ const Product = () => {
 
       <Wrapper>
         <ImgContainer>
-          <Image src="https://i.ibb.co/S6qMxwr/jean.jpg" />
+          <Image src={product.imgURL} />
         </ImgContainer>
         <InfoContainer>
-          <Title>Denim Jumpsuit</Title>
-          <Desc>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec
-            venenatis, dolor in finibus malesuada, lectus ipsum porta nunc, at
-            iaculis arcu nisi sed mauris. Nulla fermentum vestibulum ex, eget
-            tristique tortor pretium ut. Curabitur elit justo, consequat id
-            condimentum ac, volutpat ornare.
-          </Desc>
-          <Price>Rs 200</Price>
+          <Title>{product.title}</Title>
+          
+          <Price>Rs. {product.price}</Price>
           <FilterContainer>
             <Filter>
               <FilterTitle>Color</FilterTitle>
@@ -156,11 +183,11 @@ const Product = () => {
           </FilterContainer>
           <AddContainer>
             <AmountContainer>
-              <Remove />
-              <Amount>1</Amount>
-              <Add />
+              <Remove onClick={()=>handleQuantity("des")} style={{ cursor: "pointer" }} />
+              <Amount >{quantity}</Amount>
+              <Add onClick={()=>handleQuantity("inc")} style={{ cursor: "pointer" }}/>
             </AmountContainer>
-            <Button>ADD TO CART</Button>
+            <Button onClick={handleClick}>ADD TO CART</Button>
           </AddContainer>
         </InfoContainer>
       </Wrapper>

@@ -2,10 +2,12 @@ import * as React from "react";
 import Favorite from "@material-ui/icons/FavoriteBorderOutlined";
 import styled from "styled-components";
 import { popularProducts } from "../data";
+import { Link } from "react-router-dom";
 
 const Container = styled.div`
 
- width: 300px;
+ width: 380px;
+ 
  overflow: hidden;
  box-shadow: 0px 0px 15px -5px;
  border-radius: 5%;
@@ -17,30 +19,36 @@ const Container = styled.div`
  &:hover{
   transform: scale(1.1);
   box-shadow: 0px 0px 15px 0px;
+  
  }
 `;
 
+const ImageDiv = styled.div`
+  width: 300px;
+  height:300px
+`
 const Image = styled.img`
-        width:260px;
-        padding: 20px;
+        width:100%;
+        
       
-        height:200px;
+        height:100%;
         
 `;
 const Card_body = styled.div`
       margin-right:1rem;
      padding:20px;
       margin-top: 0.5rem;
+      cursor: pointer;
       
     
 `;
-const Title = styled.h2`
+const Title = styled.h5`
   margin-bottom: 5px;
   color: teal;
 `;
 
 const Descbody = styled.div`
- 
+ margin-top: 30px;
 `
 const Desc = styled.p`
  
@@ -48,6 +56,7 @@ const Desc = styled.p`
 const Price = styled.p`
     margin-top: 5px;
     margin-bottom: 10px;
+    
 `;
 const Icon = styled.div`
   margin-top: 5px;
@@ -61,6 +70,7 @@ const Button = styled.button`
     color: white;
     border-radius : 5px;
     cursor: pointer;
+    
 
     &:hover{
       background-color: white;
@@ -73,22 +83,28 @@ const Button = styled.button`
 const Card = (props) => {
   return (
     <Container>
-      <Image src={props.img} />
+    
 
       <Card_body>
-        <Title>{props.title}</Title>
-        <Descbody>
-        <Desc>{props.desc}</Desc>
-        <Desc>{props.size}</Desc>
+      <ImageDiv>
+      <Image src={props.imgURL} alt=""/>
 
-        </Descbody>
-        <Price>{props.Price}</Price>
+      </ImageDiv>
+        
+      <Descbody>
+      <Title>{props.title}</Title>
+        
+        <Price>{props.price}</Price>
         
         <Icon>
         <Button>Add to Cart</Button>
           <Favorite />
         </Icon>
+
+      </Descbody>
+        
         </Card_body>
+    
     </Container>
   );
 };

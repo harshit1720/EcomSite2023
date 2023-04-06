@@ -52,10 +52,7 @@ const SearchInput = styled(InputBase)`
   flex: 1;
   ${mobile({ width: "50px" })}
 `;
-<<<<<<< HEAD
-=======
 
->>>>>>> 8624bf15ae6b2f9f953b9eb3f6631b27550e8e48
 const Center = styled.div`
   flex: 1;
   text-align: center;
@@ -127,10 +124,7 @@ const Nav = styled.nav`
   z-index: 999;
   transition: transform 0.3s ease-in-out;
   transform: ${({ open }) => (open ? "translateX(0)" : "translateX(-100%)")};
-<<<<<<< HEAD
-=======
 
->>>>>>> 8624bf15ae6b2f9f953b9eb3f6631b27550e8e48
 `;
 const NavMenu = styled.ul`
   list-style: none;
@@ -155,7 +149,7 @@ const StyleCloseIcon = styled(CloseIcon)`
 
 
 
-const Navbar = () => {
+export const Navbar = () => {
   const [open, setOpen] = useState(false);
 
   const toggleNav = () => {
@@ -224,9 +218,3 @@ const Navbar = () => {
     </Container>
   );
 };
-
-<<<<<<< HEAD
-export default Navbar;
-=======
-export default Navbar;
->>>>>>> 8624bf15ae6b2f9f953b9eb3f6631b27550e8e48
