@@ -214,7 +214,10 @@ export const Navbar = () => {
           </SearchContainer>
         </Left>
         <Center>
+        <Link to="/" style={{ textDecoration: 'none', outline: 'none', color: 'black' }}>
+
           <Logo>ShopSide</Logo>
+        </Link>
         </Center>
 
         <Right>

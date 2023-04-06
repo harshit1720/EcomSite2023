@@ -133,7 +133,7 @@ const Footer = () => {
       <Right>
         <Title>Contact</Title>
         <ContactItem>
-          <Room style={{ marginRight: "10px" }} /> Dudh wle ki gaali k samne
+          <Room style={{ marginRight: "10px" }} /> LOCATION
           phone kr dena
         </ContactItem>
         <ContactItem>
