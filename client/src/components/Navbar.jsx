@@ -52,10 +52,6 @@ const SearchInput = styled(InputBase)`
 
   ${mobile({ width: "50px" })}
 `;
-<<<<<<< HEAD
-
-=======
->>>>>>> b198bb7167cfc04283e5489649ddabb3b67b7bd1
 const Center = styled.div`
   flex: 1;
   text-align: center;
@@ -131,10 +127,6 @@ const Nav = styled.nav`
 
   transition: transform 0.3s ease-in-out;
   transform: ${({ open }) => (open ? "translateX(0)" : "translateX(-100%)")};
-<<<<<<< HEAD
-
-=======
->>>>>>> b198bb7167cfc04283e5489649ddabb3b67b7bd1
 `;
 const NavMenu = styled.ul`
   list-style: none;
@@ -237,8 +229,3 @@ export const Navbar = () => {
     </Container>
   );
 };
-<<<<<<< HEAD
-=======
-
-export default Navbar;
->>>>>>> b198bb7167cfc04283e5489649ddabb3b67b7bd1
