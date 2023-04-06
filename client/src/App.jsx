@@ -7,15 +7,9 @@ import Login from "./pages/Login";
 import Product from "./pages/Product";
 import ProductList from "./pages/ProductList";
 import Register from "./pages/Register";
-<<<<<<< HEAD
 import AddProduct from "./components/AddProduct";
 import Cards from "./components/Cards";
 import Categories from "./components/Categories";
-=======
-import AddProduct from "./components/AddProduct"
-import Cards from "./components/Cards"
-
->>>>>>> c88a016612c44d89aa4aa344e56c7d3b3ae9011a
 
 const router = createBrowserRouter([
   {
