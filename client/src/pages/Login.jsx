@@ -21,11 +21,13 @@ const Wrapper = styled.div`
   padding: 20px;
   background-color: white;
   ${mobile({ width: "75%" })}
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.9);
 `;
 
 const Title = styled.h1`
   font-size: 24px;
-  font-weight: 300;
+  font-weight: 600;
+  text-align: center;
 `;
 
 const Form = styled.form`
@@ -35,26 +37,38 @@ const Form = styled.form`
 
 const Input = styled.input`
   flex: 1;
+  border: 0.5px solid lightgray;
+  border-radius: 20px;
   min-width: 40%;
   margin: 10px 0;
   padding: 10px;
+
+  &:hover {
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.8);
+  }
 `;
 
 const Button = styled.button`
-  width: 40%;
+  width: 30%;
   border: none;
   padding: 15px 20px;
   background-color: teal;
   color: white;
   cursor: pointer;
+  border-radius: 35px;
   margin-bottom: 10px;
+  &:hover {
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.8);
+  }
 `;
 
 const Link = styled.a`
   margin: 5px 0px;
   font-size: 12px;
+  font-weight: bold;
   text-decoration: underline;
   cursor: pointer;
+  color: black;
 `;
 
 const Login = () => {
@@ -63,8 +77,8 @@ const Login = () => {
       <Wrapper>
         <Title>SIGN IN</Title>
         <Form>
-          <Input placeholder="username" />
-          <Input placeholder="password" />
+          <Input placeholder="Username" />
+          <Input type="password" placeholder="Password" />
           <Button>LOGIN</Button>
           <Link>DO NOT YOU REMEMBER THE PASSWORD?</Link>
           <Link>CREATE A NEW ACCOUNT</Link>

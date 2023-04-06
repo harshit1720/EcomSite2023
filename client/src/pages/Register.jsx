@@ -20,11 +20,13 @@ const Wrapper = styled.div`
   padding: 20px;
   background-color: white;
   ${mobile({ width: "75%" })}
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.9);
 `;
 
 const Title = styled.h1`
   font-size: 24px;
-  font-weight: 300;
+  font-weight: 600;
+  text-align: center;
 `;
 
 const Form = styled.form`
@@ -37,6 +39,11 @@ const Input = styled.input`
   min-width: 40%;
   margin: 20px 10px 0px 0px;
   padding: 10px;
+  border: 0.5px solid lightgray;
+  border-radius: 20px;
+  &:hover {
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.8);
+  }
 `;
 
 const Agreement = styled.span`
@@ -45,12 +52,17 @@ const Agreement = styled.span`
 `;
 
 const Button = styled.button`
-  width: 40%;
+  width: 30%;
   border: none;
   padding: 15px 20px;
   background-color: teal;
   color: white;
   cursor: pointer;
+  border-radius: 35px;
+  margin-bottom: 10px;
+  &:hover {
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.8);
+  }
 `;
 
 const Register = () => {
@@ -59,15 +71,15 @@ const Register = () => {
       <Wrapper>
         <Title>CREATE AN ACCOUNT</Title>
         <Form>
-          <Input placeholder="name" />
-          <Input placeholder="last name" />
-          <Input placeholder="username" />
-          <Input placeholder="email" />
-          <Input placeholder="password" />
-          <Input placeholder="confirm password" />
+          <Input placeholder="First Name" />
+          <Input placeholder="Last Name" />
+          <Input type="username" placeholder="Username" />
+          <Input type="email" placeholder="E-mail" />
+          <Input type="password" placeholder="Password" />
+          <Input type="password" placeholder="Confirm Password" />
           <Agreement>
-            By creating an account, I consent to the processing of my personal
-            data in accordance with the <b>PRIVACY POLICY</b>
+            I consent to the processing of my personal data in accordance with
+            the <b>PRIVACY & POLICY</b>
           </Agreement>
           <Button>CREATE</Button>
         </Form>
