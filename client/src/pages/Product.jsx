@@ -7,8 +7,17 @@ import Newsletter from "../components/Newsletter";
 import { mobile } from "../responsive";
 import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
+<<<<<<< HEAD
+import axios, { publicRequest } from "../axios.js";
+import { addProduct } from "../redux/cartRedux";
+import { useDispatch } from "react-redux";
+=======
 import { publicRequest } from "../axios.js";
+<<<<<<< HEAD
 import { ShoppingCart } from "@material-ui/icons/ShoppingCartOutlined";
+=======
+>>>>>>> 3ac3e8d699031b798a6f10d996eea94d6a5634e1
+>>>>>>> ec0a782d6a26155ef54bc625d663e0dfc5946dd3
 
 const Container = styled.div``;
 
@@ -119,16 +128,26 @@ const Button = styled.button`
 const Product = () => {
   const location = useLocation();
   const id = location.pathname.split("/")[2];
+<<<<<<< HEAD
+
+  const [product, setProduct] = useState({});
+  const [quantity, setQuantity] = useState(1);
+  const Dispatch = useDispatch();
+=======
   console.log(id);
   const [product, setProduct] = useState({});
   const [quantity, setQuantity] = useState(1);
+>>>>>>> 3ac3e8d699031b798a6f10d996eea94d6a5634e1
 
   useEffect(() => {
     const getProduct = async () => {
       try {
         const res = await publicRequest.get("/products/find/" + id);
         setProduct(res.data.product);
+<<<<<<< HEAD
+=======
         console.log(res.data.product);
+>>>>>>> 3ac3e8d699031b798a6f10d996eea94d6a5634e1
       } catch (err) {}
     };
     getProduct();
@@ -144,6 +163,10 @@ const Product = () => {
 
   const handleClick = () => {
     //update cart
+<<<<<<< HEAD
+    Dispatch(addProduct({ ...product , quantity }));
+=======
+>>>>>>> 3ac3e8d699031b798a6f10d996eea94d6a5634e1
   };
   return (
     <Container>

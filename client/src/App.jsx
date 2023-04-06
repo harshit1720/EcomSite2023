@@ -1,5 +1,5 @@
 import React from "react";
-
+import Categories from "./components/Categories";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Cart from "./pages/Cart";
 import Home from "./pages/Homepage";
@@ -46,7 +46,7 @@ const router = createBrowserRouter([
     element: <Register />,
   },
   {
-    path: "categories",
+    path: "/categories",
     element: <Categories />,
   },
 ]);
