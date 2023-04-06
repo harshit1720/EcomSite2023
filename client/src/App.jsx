@@ -9,8 +9,6 @@ import ProductList from "./pages/ProductList";
 import Register from "./pages/Register";
 import AddProduct from "./components/AddProduct";
 import Cards from "./components/Cards";
-import Categories from "./components/Categories";
-
 const router = createBrowserRouter([
   {
     path: "/cards",
