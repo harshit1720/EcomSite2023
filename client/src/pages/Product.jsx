@@ -8,6 +8,7 @@ import { mobile } from "../responsive";
 import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { publicRequest } from "../axios.js";
+import { ShoppingCart } from "@material-ui/icons/ShoppingCartOutlined";
 
 const Container = styled.div``;
 
@@ -187,7 +188,9 @@ const Product = () => {
                 style={{ cursor: "pointer" }}
               />
             </AmountContainer>
-            <Button onClick={handleClick}>ADD TO CART</Button>
+            <Button onClick={handleClick}>
+              <ShoppingCart></ShoppingCart>
+            </Button>
           </AddContainer>
         </InfoContainer>
       </Wrapper>
