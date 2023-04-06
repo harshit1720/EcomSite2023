@@ -1,10 +1,6 @@
 import styled from "styled-components";
 import { mobile } from "../responsive";
 
-<<<<<<< HEAD
-
-=======
->>>>>>> b198bb7167cfc04283e5489649ddabb3b67b7bd1
 const Container = styled.div`
   width: 100vw;
   height: 100vh;
