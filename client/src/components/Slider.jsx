@@ -6,11 +6,9 @@ import { sliderItems } from "../data";
 import { mobile } from "../responsive";
 
 const Container = styled.div`
-  width: 100%;
-  height: 100vh;
-  display: flex;
-  position: relative;
-  overflow: hidden;
+  max-width: 1400px; 
+margin: auto;
+width: 100%;
   ${mobile({ display: "none" })}
 `;
 

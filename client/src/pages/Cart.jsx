@@ -5,6 +5,12 @@ import Footer from "../components/Footer";
 import { Navbar } from "../components/Navbar";
 import { mobile } from "../responsive";
 import { useSelector } from "react-redux";
+import StripeCheckout from "react-stripe-checkout"
+import logo from "../images/logo.png";
+import { useState } from "react";
+
+
+const KEY = process.env.REACT_APP_STRIPE;
 
 const Container = styled.div``;
 
@@ -155,6 +161,13 @@ const Button = styled.button`
 
 const Cart = () => {
   const cart = useSelector((state) => state.cart);
+  const [stripeToken, setStripeTopken] = useState(null)
+
+  const onToken = (token) => {
+    setStripeTopken(token);
+  }
+
+  console.log(stripeToken)
   return (
     <Container>
       <Announcement />
@@ -219,7 +232,16 @@ const Cart = () => {
               <SummaryItemText>Total</SummaryItemText>
               <SummaryItemPrice>₹ {cart.total}</SummaryItemPrice>
             </SummaryItem>
-            <Button>CHECKOUT NOW</Button>
+            <StripeCheckout
+              name="Shop Side"
+              image={logo}
+              billingAddress
+              shippingAddress
+              description={`Your total is ₹ ${cart.total}`}
+              amount={cart.total*100}
+              token={onToken}
+              stripeKey={KEY}
+            ></StripeCheckout>
           </Summary>
         </Bottom>
       </Wrapper>
