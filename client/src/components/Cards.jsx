@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { popularProducts } from "../data";
+
 import Card from "./Card";
 import { useEffect, useState } from "react";
 import { publicRequest } from "../axios.js";

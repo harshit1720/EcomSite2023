@@ -10,9 +10,8 @@ import { IconButton } from "@material-ui/core";
 import MenuIcon from "@material-ui/icons/Menu";
 import CloseIcon from "@material-ui/icons/Close";
 import { useState } from "react";
-import { useSelector } from "react-redux"
+import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
-
 
 const Container = styled.div`
   height: 70px;
@@ -167,8 +166,7 @@ export const Navbar = () => {
     setOpen(!open);
   };
 
-  const quantity = useSelector(state => state.cart.quantity)
-  
+  const quantity = useSelector((state) => state.cart.quantity);
 
   return (
     <Container>
@@ -214,10 +212,12 @@ export const Navbar = () => {
           </SearchContainer>
         </Left>
         <Center>
-        <Link to="/" style={{ textDecoration: 'none', outline: 'none', color: 'black' }}>
-
-          <Logo>ShopSide</Logo>
-        </Link>
+          <Link
+            to="/"
+            style={{ textDecoration: "none", outline: "none", color: "black" }}
+          >
+            <Logo>ShopSide</Logo>
+          </Link>
         </Center>
 
         <Right>
@@ -230,12 +230,11 @@ export const Navbar = () => {
             <NavLink href="/login">Sign</NavLink>
           </MenuItem>
           <Link to="/cart">
-          <MenuItem>
-            <Badge badgeContent={quantity} color="primary">
-              <ShoppingCart></ShoppingCart>
-            </Badge>
-
-          </MenuItem>
+            <MenuItem>
+              <Badge badgeContent={quantity} color="primary">
+                <ShoppingCart></ShoppingCart>
+              </Badge>
+            </MenuItem>
           </Link>
         </Right>
       </Wrapper>

@@ -7,10 +7,16 @@ import Newsletter from "../components/Newsletter";
 import { mobile } from "../responsive";
 import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
+<<<<<<< HEAD
 import axios, { publicRequest } from "../axios.js";
 import { addProduct } from "../redux/cartRedux";
 import { useDispatch } from "react-redux";
 import { ShoppingCart } from "@material-ui/icons";
+=======
+import { publicRequest } from "../axios.js";
+import { addProduct } from "../redux/cartRedux";
+import { useDispatch } from "react-redux";
+>>>>>>> 14c21224cf71405912887e6a22fa474d0439d114
 
 const Container = styled.div``;
 
@@ -146,7 +152,11 @@ const Product = () => {
 
   const handleClick = () => {
     //update cart
+<<<<<<< HEAD
     Dispatch(addProduct({ ...product , quantity}));
+=======
+    Dispatch(addProduct({ ...product, quantity }));
+>>>>>>> 14c21224cf71405912887e6a22fa474d0439d114
   };
   return (
     <Container>
@@ -191,8 +201,12 @@ const Product = () => {
                 style={{ cursor: "pointer" }}
               />
             </AmountContainer>
+<<<<<<< HEAD
             <Button onClick={handleClick}>Add to Cart          
             </Button>
+=======
+            <Button onClick={handleClick}>Add to Cart</Button>
+>>>>>>> 14c21224cf71405912887e6a22fa474d0439d114
           </AddContainer>
         </InfoContainer>
       </Wrapper>
