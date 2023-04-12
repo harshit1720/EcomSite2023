@@ -170,7 +170,7 @@ const Cart = () => {
   console.log(stripeToken)
   return (
     <Container>
-      <Announcement />
+      
       <Navbar />
 
       <Wrapper>

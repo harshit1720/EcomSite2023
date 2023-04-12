@@ -1,7 +1,6 @@
 import SearchIcon from "@material-ui/icons/Search";
 import Badge from "@material-ui/core/Badge";
 import ShoppingCart from "@material-ui/icons/ShoppingCartOutlined";
-import UserIcon from '@material-ui/icons/PersonOutlineOutlined';
 import styled from "styled-components";
 import React from "react";
 import { mobile } from "../responsive";
@@ -14,20 +13,10 @@ import { useState } from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 
-
 const Container = styled.div`
-  
- 
-  background: url("https://images.hdqwalls.com/download/kendall-jenner-ensaio-fotografico-4k-k4-1920x1080.jpg");
-height: 100vh;
-
-background-size: cover;
-background-position: center;
-overflow-x: hidden;
-overflow-y: hidden;
-border: none;
-  
- 
+  height: 70px;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.4);
+  border: 0.5px solid lightgray ${mobile({ height: "50px" })};
 `;
 
 const Wrapper = styled.div`
@@ -73,7 +62,6 @@ const Logo = styled.h1`
   font-weight: bold;
   cursor: pointer;
   ${mobile({ fontSize: "24px" })}
-  color: white;
 `;
 const Right = styled.div`
   flex: 1;
@@ -87,13 +75,13 @@ const MenuItem = styled.div`
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
-  color: white;
+
   margin-left: 25px;
   &:hover {
     transform: scale(1.1);
   }
   &:hover {
-    color:white;
+    color: teal;
   }
   ${mobile({ fontSize: "12px", marginLeft: "10px" })}
 `;
@@ -101,12 +89,12 @@ const MenuItem = styled.div`
 const NavLink = styled.a`
   font-size: 16px;
   font-weight: bold;
-  color: white;
+  color: black;
   text-decoration: none;
   transition: all 0.3s ease;
 
   &:hover {
-    color: white;
+    color: teal;
   }
 `;
 const AccountIcon = styled(AccountCircle)`
@@ -133,11 +121,12 @@ const Nav = styled.nav`
   justify-content: space-around;
   text-align: center;
   width: 300px;
-  color: white;
+  background-color: #f5f2f2e0;
+  color: black;
   box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
   padding: 0px;
   z-index: 999;
-  background-color: gray;
+
   transition: transform 0.3s ease-in-out;
   transform: ${({ open }) => (open ? "translateX(0)" : "translateX(-100%)")};
 `;
@@ -146,11 +135,9 @@ const NavMenu = styled.ul`
   margin: 0;
   padding: 0;
   font-size: 45px;
-  color: white;
 `;
 const NavMenuItem = styled.li`
   margin: 10px 0;
-  
 
   &:hover {
     transform: scale(1.1);
@@ -172,55 +159,6 @@ const StyleCloseIcon = styled(CloseIcon)`
   cursor: pointer;
 `;
 
-const LoginIcon = styled.div`
- display: flex;
-`
-
-const Image_1 = styled.div`
-
-height: 70%;
-width: 30%;
-display:flex;
-flex-direction: column;
-align-content: center;
-justify-content: center;
-margin-left: 70px;
-`
-const Headings = styled.div`
-display: flex;
-flex-direction: column;
-justify-content: space-between;
-
-
-
-`
-const Heading_1 = styled.div`
-margin-left: 20%;
-font-size: 15px;
-color: white;
-`
-const Heading_2 = styled.div`
-margin-left: 20%;
-font-size: 30px;
-color: white;
-`
-const Heading_3 = styled.div`
-margin-left: 20%;
-font-size: 40px;
-color: white;
-`
-
-const Button = styled.button`
-  width: 160px;
-  height: 50px;
-  margin-left: 20%;
-  margin-top: 20px;
-  border: 2px solid white;
-  background-color: transparent;
-  color: white;
-  cursor: pointer;
-`
-
 export const Navbar = () => {
   const [open, setOpen] = useState(false);
 
@@ -235,14 +173,14 @@ export const Navbar = () => {
       <Wrapper>
         <Left>
           <IconButtonWrapper>
-            <IconButton style={{color:"white"}} onClick={toggleNav}>
+            <IconButton onClick={toggleNav}>
               {open ? <CloseIcon /> : <MenuIcon />}
             </IconButton>
           </IconButtonWrapper>
           <Nav open={open}>
             <NavMenu>
               <IconButtonWrapper>
-                <StyleCloseIcon style={{color: "white"}}
+                <StyleCloseIcon
                   onClick={() => {
                     setOpen(false);
                   }}
@@ -267,31 +205,30 @@ export const Navbar = () => {
               </NavMenuItem>
             </NavMenu>
           </Nav>
+
+          <SearchContainer>
+            <SearchInput placeholder="Search..." />
+            <SearchIcon />
+          </SearchContainer>
+        </Left>
+        <Center>
           <Link
             to="/"
             style={{ textDecoration: "none", outline: "none", color: "black" }}
           >
             <Logo>ShopSide</Logo>
           </Link>
-          
-        </Left>
-        <Center>
-          
         </Center>
 
         <Right>
-          <LoginIcon >
-          <Link to="/login">
+          <AccountIcon />
+          <MenuItem>
+            <NavLink href="/register">Register</NavLink>
+          </MenuItem>
 
-          <UserIcon style={{ color: "white", paddingRight: "20px", cursor: "pointer", transform: "scale(1)", transition: "transform 0.2s ease-in-out" }} 
-          onMouseEnter={(e) => e.target.style.transform = "scale(1.1)"}
-          onMouseLeave={(e) => e.target.style.transform = "scale(1)"}
-/>
-          </Link>
-          <>
-            |
-          </>
-          </LoginIcon>
+          <MenuItem>
+            <NavLink href="/login">Sign</NavLink>
+          </MenuItem>
           <Link to="/cart">
             <MenuItem>
               <Badge badgeContent={quantity} color="primary">
@@ -301,18 +238,6 @@ export const Navbar = () => {
           </Link>
         </Right>
       </Wrapper>
-      <Image_1 >
-      <Headings>
-        <Heading_1>Welcome to</Heading_1>
-        <Heading_2>ShopSide</Heading_2>
-        <Heading_3>New Collection</Heading_3>
-
-      </Headings>
-      <Link to="/cards">
-      <Button>Discover Now</Button>
-
-      </Link>
-      </Image_1>
     </Container>
   );
 };

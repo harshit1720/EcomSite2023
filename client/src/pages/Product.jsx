@@ -1,129 +1,164 @@
-import { Add, Remove } from "@material-ui/icons";
+import React, { useEffect, useState } from "react";
 import styled from "styled-components";
-import Announcement from "../components/Announcment";
-import Footer from "../components/Footer";
+import { Rating } from "@material-ui/lab";
+
 import { Navbar } from "../components/Navbar";
-import Newsletter from "../components/Newsletter";
-import { mobile } from "../responsive";
 import { useLocation } from "react-router-dom";
-import { useEffect, useState } from "react";
-import axios, { publicRequest } from "../axios.js";
-import { addProduct } from "../redux/cartRedux";
 import { useDispatch } from "react-redux";
-import { ShoppingCart } from "@material-ui/icons";
+import { publicRequest } from "../axios";
+import AddProduct from "../components/AddProduct";
 
-const Container = styled.div``;
-
-const Wrapper = styled.div`
-  padding: 50px;
+const Container = styled.div`
   display: flex;
-  ${mobile({ padding: "10px", flexDirection: "column" })}
+  margin-top: 50px;
+  margin-bottom: 50px;
+  margin-left: 50px;
+  width: 900px;
+ 
+  justify-content: space-between;
+  
 `;
 
-const ImgContainer = styled.div`
-  flex: 1;
-  height: 600px;
+const LeftSection = styled.div`
+  display: flex;
+
+  
+  align-items: center;
+  margin-right: 50px;
+  
 `;
 
-const Image = styled.img`
-  width: 100%;
-  height: 100%;
+const MainImage = styled.img`
+  height: 400px;
+  margin-bottom: 20px;
+  margin-left: 2rem;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+  &:hover {
+    transform: scale(1.1);
+  }
+`;
+
+const SubImagesContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  margin-left: 1rem;
+  border: 1 solid lightgray;
+  &:hover{
+    transform: scale(1.1);
+  }
+`;
+
+const SubImage = styled.img`
+padding: 10px;
+width: 100px;
+  height: 90px;
+  margin-left: 1rem;
+  margin-right: 10px;
+  cursor: pointer;
   object-fit: contain;
-  ${mobile({ height: "40vh" })}
+
+  &:last-child {
+    margin-right: 0;
+  }
 `;
 
-const InfoContainer = styled.div`
+const RightSection = styled.div`
   flex: 1;
-  padding: 0px 50px;
-  ${mobile({ padding: "10px" })}
+  display: grid;
+  padding: 70px;
+  flex-direction: column;
+  margin-top: 10px;
 `;
 
-const Title = styled.h1`
-  font-weight: 200;
+const ProductName = styled.h1`
+  margin-bottom: 20px;
 `;
 
-const Price = styled.span`
-  font-weight: 100;
-  font-size: 40px;
+const ProductPrice = styled.h2`
+  margin-bottom: 20px;
 `;
 
-const FilterContainer = styled.div`
-  width: 50%;
-  margin: 30px 0px;
-  display: flex;
-  justify-content: space-between;
-  ${mobile({ width: "100%" })}
+const ProductDescription = styled.p`
+width: 700px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  text-align: justify
 `;
 
-const Filter = styled.div`
+const QantityButtonContainer = styled.div`
+display: flex;
+
+`
+const QuantityContainer = styled.div`
   display: flex;
   align-items: center;
+  margin-bottom: 20px;
+  border: 1px solid gray;
+  width: 180px;
+  padding-left: 10px;
+  height: 50px;
 `;
 
-const FilterTitle = styled.span`
+const QuantityLabel = styled.span`
   font-size: 20px;
-  font-weight: 200;
+  font-weight: 100;
+  
 `;
 
-const FilterColor = styled.div`
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background-color: ${(props) => props.color};
-  margin: 0px 5px;
+const QuantityButton = styled.button`
+  background: white;
+  border: none;
+  color: teal;
+  font-size: 20px;
+  font-weight: bold;
+  height: 40px;
+  width: 40px;
+  margin: 0 5px;
   cursor: pointer;
-`;
-
-const FilterSize = styled.select`
-  margin-left: 10px;
-  padding: 5px;
-`;
-
-const FilterSizeOption = styled.option``;
-
-const AddContainer = styled.div`
-  width: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  ${mobile({ width: "100%" })}
-`;
-
-const AmountContainer = styled.div`
-  display: flex;
-  align-items: center;
-  font-weight: 700;
-`;
-
-const Amount = styled.span`
-  width: 30px;
-  height: 30px;
-  border-radius: 10px;
-  border: 1px solid teal;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0px 5px;
-`;
-
-const Button = styled.button`
-  padding: 15px;
-  border: 2px solid teal;
-  background-color: white;
-  cursor: pointer;
-  font-weight: 500;
 
   &:hover {
-    background-color: #f8f4f4;
+    background-color: teal;
+    color: white;
+    border-radius: 50%;
+    
+  }
+`;
+
+const QuantityValue = styled.span`
+  font-size: 20px;
+  font-weight: 200;
+  margin: 0 10px;
+`;
+
+const AddToCartButton = styled.button`
+  background-color: teal;
+  border: none;
+  color: #fff;
+  font-size: 15px;
+  margin-left: 1rem;
+  height: 50px;
+  width: 150px;
+
+  cursor: pointer;
+
+  &:hover {
+    background-color: #fff;
+    color: #333;
+    border: 1px solid #333;
   }
 `;
 
 const Product = () => {
+  const [quantity, setQuantity] = useState(1);
+
+  const handleQuantityChange = (value) => {
+    setQuantity(Math.max(quantity + value, 1));
+  };
   const location = useLocation();
   const id = location.pathname.split("/")[2];
 
   const [product, setProduct] = useState({});
-  const [quantity, setQuantity] = useState(1);
+
   const Dispatch = useDispatch();
 
   useEffect(() => {
@@ -146,59 +181,46 @@ const Product = () => {
 
   const handleClick = () => {
     //update cart
-    Dispatch(addProduct({ ...product , quantity}));
+    Dispatch(AddProduct({ ...product, quantity }));
   };
   return (
-    <Container>
-      <Announcement />
+    <>
       <Navbar />
+      <Container>
+        <LeftSection>
+          <SubImagesContainer>
+            <SubImage src={product.imgURL} alt="Sub Image" />
+            <SubImage src={product.imgURL} alt="Sub Image" />
+            <SubImage src={product.imgURL} alt="Sub Image" />
+            
+          </SubImagesContainer>
+          <MainImage src={product.imgURL} alt="Product Image" />
+        </LeftSection>
+        <RightSection>
+          <Rating name="rating" value={4} max={5} ></Rating>
+          <ProductName>{product.title}</ProductName>
 
-      <Wrapper>
-        <ImgContainer>
-          <Image src={product.imgURL} />
-        </ImgContainer>
-        <InfoContainer>
-          <Title>{product.title}</Title>
+          <ProductPrice>Rs: {product.price}</ProductPrice>
 
-          <Price>Rs. {product.price}</Price>
-          <FilterContainer>
-            <Filter>
-              <FilterTitle>Color</FilterTitle>
-              <FilterColor color="black" />
-              <FilterColor color="darkblue" />
-              <FilterColor color="gray" />
-            </Filter>
-            <Filter>
-              <FilterTitle>Size</FilterTitle>
-              <FilterSize>
-                <FilterSizeOption>XS</FilterSizeOption>
-                <FilterSizeOption>S</FilterSizeOption>
-                <FilterSizeOption>M</FilterSizeOption>
-                <FilterSizeOption>L</FilterSizeOption>
-                <FilterSizeOption>XL</FilterSizeOption>
-              </FilterSize>
-            </Filter>
-          </FilterContainer>
-          <AddContainer>
-            <AmountContainer>
-              <Remove
-                onClick={() => handleQuantity("des")}
-                style={{ cursor: "pointer" }}
-              />
-              <Amount>{quantity}</Amount>
-              <Add
-                onClick={() => handleQuantity("inc")}
-                style={{ cursor: "pointer" }}
-              />
-            </AmountContainer>
-            <Button onClick={handleClick}>Add to Cart          
-            </Button>
-          </AddContainer>
-        </InfoContainer>
-      </Wrapper>
-      <Newsletter />
-      <Footer />
-    </Container>
+          <ProductDescription>{product.desc}</ProductDescription>
+          <QantityButtonContainer>
+
+          <QuantityContainer>
+            <QuantityLabel>Qnt:</QuantityLabel>
+            <QuantityButton onClick={() => handleQuantityChange(-1)}>
+              -
+            </QuantityButton>
+            <QuantityValue>{quantity}</QuantityValue>
+            <QuantityButton onClick={() => handleQuantityChange(1)}>
+              +
+            </QuantityButton>
+          </QuantityContainer>
+            <AddToCartButton>Add to Cart</AddToCartButton>
+          </QantityButtonContainer>
+            
+        </RightSection>
+      </Container>
+    </>
   );
 };
 
