@@ -17,7 +17,6 @@ const HappyCustomer = styled.div`
   display: flex;
   justify-content: space-evenly;
   width: 15%;
-  -webkit-box-shadow: inset 0px 0px 42px -18px rgba(0,0,0,0.75);
 `;
 const SecurePayment = styled.div`
   border: 2px solid black;
@@ -25,7 +24,6 @@ const SecurePayment = styled.div`
   display: flex;
   justify-content: space-evenly;
   width: 15%;
-  -webkit-box-shadow: inset 0px 0px 42px -18px rgba(0,0,0,0.75);
 `;
 const Return = styled.div`
   border: 2px solid black;
@@ -33,7 +31,11 @@ const Return = styled.div`
   display: flex;
   justify-content: space-evenly;
   width: 15%;
-  -webkit-box-shadow: inset 0px 0px 42px -18px rgba(0,0,0,0.75);
+`;
+
+const Desc = styled.div``;
+const P = styled.p`
+  font-size: 10px;
 `;
 const Serives = () => {
   return (
@@ -41,16 +43,26 @@ const Serives = () => {
       <Wrapper>
         <HappyCustomer>
           <EmojiIcon />
-          Happy Customer
+          <Desc>
+            Happy Customer
+            <P>Good packing and quality products</P>
+          </Desc>
         </HappyCustomer>
 
         <SecurePayment>
           <PaymentIcon />
-          Secure Payment
+          <Desc>
+            Secure Payment
+            <P>Secure Online Transaction</P>
+          </Desc>
         </SecurePayment>
 
         <Return>
-          <KeyboardReturnIcon /> 14-Days Returns
+          <KeyboardReturnIcon />
+          <Desc>
+            14-Days Returns
+            <P>Shop with Confidence</P>
+          </Desc>
         </Return>
       </Wrapper>
     </Container>
