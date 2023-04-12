@@ -16,6 +16,7 @@ router.post('/add', verifyTokenAndAdmin, async (req, res) => {
       res.status(201).send(data);
   } catch (err) {
       res.status(500).send(err);
+      console.log(err)
   }
 });
 

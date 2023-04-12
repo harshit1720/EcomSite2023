@@ -55,7 +55,6 @@ const StyledForm = styled.form`
 const StyledLoginForm = styled.div`
   position: relative;
   width: 40%;
-<<<<<<< HEAD
   background-image: url("");
   display: flex;
   flex-direction: column;
@@ -64,18 +63,6 @@ const StyledLoginForm = styled.div`
   
   
 
-=======
-  padding: 20px;
-  background-color: white;
-  ${mobile({ width: "75%" })}
-  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.9);
-`;
-
-const Title = styled.h1`
-  font-size: 24px;
-  font-weight: 600;
-  text-align: center;
->>>>>>> 14c21224cf71405912887e6a22fa474d0439d114
 `;
 
 const StyledRegisterForm = styled.form`
@@ -95,7 +82,6 @@ const StyledRegisterForm = styled.form`
   }
 `;
 
-<<<<<<< HEAD
 const StyledInput = styled.input`
     display: block;
     width: 100%;
@@ -103,18 +89,6 @@ const StyledInput = styled.input`
     ${sharedStyles};
 
     
-=======
-const Input = styled.input`
-  flex: 1;
-  min-width: 40%;
-  margin: 20px 10px 0px 0px;
-  padding: 10px;
-  border: 0.5px solid lightgray;
-  border-radius: 20px;
-  &:hover {
-    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.8);
-  }
->>>>>>> 14c21224cf71405912887e6a22fa474d0439d114
 `;
 
 const StyledButton = styled.button`
@@ -132,26 +106,11 @@ const StyledButton = styled.button`
     cursor: pointer;
 `;
 
-<<<<<<< HEAD
 const StyledText = styled.p`
     width: 400px;
     font-size: ${(props) => props.variant === "SignIn" ? "0.9rem" : "0.79rem"};
     color:${(props) => props.variant === "SignIn" ? "white" : "black"};
     text-align: ${(props) => props.variant === "SignIn" ? "Center" : ""};
-=======
-const Button = styled.button`
-  width: 30%;
-  border: none;
-  padding: 15px 20px;
-  background-color: teal;
-  color: white;
-  cursor: pointer;
-  border-radius: 35px;
-  margin-bottom: 10px;
-  &:hover {
-    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.8);
-  }
->>>>>>> 14c21224cf71405912887e6a22fa474d0439d114
 `;
 
 const StyledHeading = styled.h2`
@@ -195,7 +154,6 @@ justify-content: center;
 
 
 const Register = () => {
-<<<<<<< HEAD
     return (
         <>
             <GlobalStyle />
@@ -259,28 +217,3 @@ const Register = () => {
 }
 
 export default Register
-=======
-  return (
-    <Container>
-      <Wrapper>
-        <Title>CREATE AN ACCOUNT</Title>
-        <Form>
-          <Input placeholder="First Name" />
-          <Input placeholder="Last Name" />
-          <Input type="username" placeholder="Username" />
-          <Input type="email" placeholder="E-mail" />
-          <Input type="password" placeholder="Password" />
-          <Input type="password" placeholder="Confirm Password" />
-          <Agreement>
-            I consent to the processing of my personal data in accordance with
-            the <b>PRIVACY & POLICY</b>
-          </Agreement>
-          <Button>CREATE</Button>
-        </Form>
-      </Wrapper>
-    </Container>
-  );
-};
-
-export default Register;
->>>>>>> 14c21224cf71405912887e6a22fa474d0439d114

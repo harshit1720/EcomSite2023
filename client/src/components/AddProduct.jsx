@@ -65,7 +65,7 @@ const AddProduct = () => {
   const addproduct = (e) => {
     e.preventDefault(); //refresh
 
-    publicRequest.post("/api/products/add", { title, imgURL, price }).then(() => {
+    publicRequest.post("/products/add", { title, imgURL, price }).then(() => {
       setTitle("");
       setImgURL("");
       setPrice(0);
