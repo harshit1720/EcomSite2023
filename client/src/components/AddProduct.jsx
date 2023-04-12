@@ -61,14 +61,19 @@ const AddProduct = () => {
   const [title, setTitle] = useState("");
   const [imgURL, setImgURL] = useState("");
   const [price, setPrice] = useState(0);
+  const [desc, setDesc] = useState("");
+  const [cat, setCat] = useState("");
 
   const addproduct = (e) => {
     e.preventDefault(); //refresh
 
-    publicRequest.post("/products/add", { title, imgURL, price }).then(() => {
+    publicRequest.post("/products/add", { title, imgURL, price , desc , cat }).then(() => {
       setTitle("");
       setImgURL("");
       setPrice(0);
+      setDesc("");
+      setCat("");
+
     }).catch((err)=> console.log(err))
   };
   return (
@@ -93,6 +98,18 @@ const AddProduct = () => {
             placeholder="Price"
             onChange={(e) => setPrice(e.target.value)}
             value={price}
+          />
+          <Input
+            type="text"
+            placeholder="Description"
+            onChange={(e) => setDesc(e.target.value)}
+            value={desc}
+          />
+          <Input
+            type="text"
+            placeholder="catgeory"
+            onChange={(e) => setCat(e.target.value)}
+            value={cat}
           />
 
           <Button onClick={addproduct}>Add Product</Button>

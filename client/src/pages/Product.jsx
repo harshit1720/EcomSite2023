@@ -146,11 +146,7 @@ const Product = () => {
 
   const handleClick = () => {
     //update cart
-<<<<<<< HEAD
     Dispatch(addProduct({ ...product , quantity}));
-=======
-    Dispatch(addProduct({ ...product, quantity }));
->>>>>>> 202bf3c68092eda49984b678e5a9a82449744214
   };
   return (
     <Container>
@@ -195,12 +191,8 @@ const Product = () => {
                 style={{ cursor: "pointer" }}
               />
             </AmountContainer>
-<<<<<<< HEAD
             <Button onClick={handleClick}>Add to Cart          
             </Button>
-=======
-            <Button onClick={handleClick}>Add to Cart</Button>
->>>>>>> 202bf3c68092eda49984b678e5a9a82449744214
           </AddContainer>
         </InfoContainer>
       </Wrapper>

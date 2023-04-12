@@ -7,14 +7,17 @@ import Newsletter from "../components/Newsletter";
 
 import { Slider } from "../components/Slider";
 import Cards from "../components/Cards";
+import styled from "styled-components";
+import Serives from "../components/Serives";
+
+
 
 export const Homepage = () => {
   return (
     <div>
-      <Announcement />
+     
       <Navbar />
-      <br />
-      <Slider />
+      <Serives />
       <Categories />
       <Cards />
       <Newsletter />
