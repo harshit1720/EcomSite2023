@@ -67,8 +67,15 @@ const Center = styled.div`
 const Logo = styled.h1`
   font-weight: bold;
   cursor: pointer;
+  background: linear-gradient(90deg, #4776e6 0%, #e954e2 75%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
   ${mobile({ fontSize: "24px" })}
   color: white;
+  &:hover {
+    transform: scale(1.1);
+  }
 `;
 const Right = styled.div`
   flex: 1;
@@ -211,7 +218,7 @@ const Button = styled.button`
   cursor: pointer;
   &:hover {
     box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.9);
-    background-color: gray;
+    background: linear-gradient(90deg, #4776e6 0%, #e954e2 75%);
   }
 `;
 

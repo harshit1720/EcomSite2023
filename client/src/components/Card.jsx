@@ -61,11 +61,12 @@ const AddToCartButton = styled.button`
   height: 35px;
   border-radius: 30px;
   margin-left: 1rem;
-  background-color: teal;
+  background: linear-gradient(90deg, #4776e6 0%, #e954e2 75%);
+
   color: #fff;
   border: none;
   &:hover {
-    background-color: black;
+    background: black;
   }
 
   cursor: pointer;

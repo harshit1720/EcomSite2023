@@ -14,18 +14,15 @@ const Container = styled.div`
   margin-bottom: 50px;
   margin-left: 50px;
   width: 900px;
- 
+
   justify-content: space-between;
-  
 `;
 
 const LeftSection = styled.div`
   display: flex;
 
-  
   align-items: center;
   margin-right: 50px;
-  
 `;
 
 const MainImage = styled.img`
@@ -43,14 +40,14 @@ const SubImagesContainer = styled.div`
   flex-direction: column;
   margin-left: 1rem;
   border: 1 solid lightgray;
-  &:hover{
+  &:hover {
     transform: scale(1.1);
   }
 `;
 
 const SubImage = styled.img`
-padding: 10px;
-width: 100px;
+  padding: 10px;
+  width: 100px;
   height: 90px;
   margin-left: 1rem;
   margin-right: 10px;
@@ -79,16 +76,15 @@ const ProductPrice = styled.h2`
 `;
 
 const ProductDescription = styled.p`
-width: 700px;
+  width: 700px;
   margin-bottom: 20px;
   padding-bottom: 20px;
-  text-align: justify
+  text-align: justify;
 `;
 
 const QantityButtonContainer = styled.div`
-display: flex;
-
-`
+  display: flex;
+`;
 const QuantityContainer = styled.div`
   display: flex;
   align-items: center;
@@ -102,7 +98,6 @@ const QuantityContainer = styled.div`
 const QuantityLabel = styled.span`
   font-size: 20px;
   font-weight: 100;
-  
 `;
 
 const QuantityButton = styled.button`
@@ -120,7 +115,6 @@ const QuantityButton = styled.button`
     background-color: teal;
     color: white;
     border-radius: 50%;
-    
   }
 `;
 
@@ -131,7 +125,8 @@ const QuantityValue = styled.span`
 `;
 
 const AddToCartButton = styled.button`
-  background-color: teal;
+  background: linear-gradient(90deg, #4776e6 0%, #e954e2 75%);
+
   border: none;
   color: #fff;
   font-size: 15px;
@@ -142,8 +137,7 @@ const AddToCartButton = styled.button`
   cursor: pointer;
 
   &:hover {
-    background-color: #fff;
-    color: #333;
+    background: black;
     border: 1px solid #333;
   }
 `;
@@ -192,32 +186,29 @@ const Product = () => {
             <SubImage src={product.imgURL} alt="Sub Image" />
             <SubImage src={product.imgURL} alt="Sub Image" />
             <SubImage src={product.imgURL} alt="Sub Image" />
-            
           </SubImagesContainer>
           <MainImage src={product.imgURL} alt="Product Image" />
         </LeftSection>
         <RightSection>
-          <Rating name="rating" value={4} max={5} ></Rating>
+          <Rating name="rating" value={4} max={5}></Rating>
           <ProductName>{product.title}</ProductName>
 
           <ProductPrice>Rs: {product.price}</ProductPrice>
 
           <ProductDescription>{product.desc}</ProductDescription>
           <QantityButtonContainer>
-
-          <QuantityContainer>
-            <QuantityLabel>Qnt:</QuantityLabel>
-            <QuantityButton onClick={() => handleQuantityChange(-1)}>
-              -
-            </QuantityButton>
-            <QuantityValue>{quantity}</QuantityValue>
-            <QuantityButton onClick={() => handleQuantityChange(1)}>
-              +
-            </QuantityButton>
-          </QuantityContainer>
+            <QuantityContainer>
+              <QuantityLabel>Qnt:</QuantityLabel>
+              <QuantityButton onClick={() => handleQuantityChange(-1)}>
+                -
+              </QuantityButton>
+              <QuantityValue>{quantity}</QuantityValue>
+              <QuantityButton onClick={() => handleQuantityChange(1)}>
+                +
+              </QuantityButton>
+            </QuantityContainer>
             <AddToCartButton>Add to Cart</AddToCartButton>
           </QantityButtonContainer>
-            
         </RightSection>
       </Container>
     </>
