@@ -198,7 +198,6 @@ const Categories = () => {
             </TwoCards>
 
             <Women_card>
-<<<<<<< HEAD
                 <Image_women
                   src="https://images.pexels.com/photos/2043590/pexels-photo-2043590.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
                   alt=""
@@ -209,17 +208,6 @@ const Categories = () => {
                   <CardDescription className="card_description">Fashion For Women</CardDescription>
                 </CardBody>
               
-=======
-              <Image_women
-                src="https://images.pexels.com/photos/2043590/pexels-photo-2043590.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                alt=""
-                className="card_image"
-              />
-              <CardBody>
-                <CardTitle>Women Categories</CardTitle>
-                <CardDescription>Fashion For Women</CardDescription>
-              </CardBody>
->>>>>>> ce4fa0ede7f2d9a3be3407761decd049a466b65d
             </Women_card>
           </ThreeCards>
         </Wrapper>
