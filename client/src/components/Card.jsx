@@ -2,97 +2,99 @@ import * as React from "react";
 import Favorite from "@material-ui/icons/FavoriteBorderOutlined";
 import styled from "styled-components";
 
-const Container = styled.div`
-  width: 380px;
-
+const CardWrapper = styled.div`
+  width: 250px;
+  height: 340px;
   overflow: hidden;
   box-shadow: 0px 0px 15px -5px;
-  border-radius: 5%;
+  border-radius: 20px;
   transition: 0.3s;
+  margin-left: 25px;
   animation: ease-in-out;
   margin-bottom: 50px;
   cursor: pointer;
-
   &:hover {
-    transform: scale(1.1);
-    box-shadow: 0px 0px 15px 0px;
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 50);
   }
 `;
 
-const ImageDiv = styled.div`
+const ProductImage = styled.img`
   width: 300px;
-  height: 300px;
-`;
-const Image = styled.img`
-  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  margin-top: 10px;
 
-  height: 100%;
-`;
-const CardBody = styled.div`
-  margin-right: 1rem;
-  padding: 20px;
-  margin-top: 0.5rem;
-  cursor: pointer;
-`;
-const Title = styled.h5`
-  margin-bottom: 5px;
-  color: teal;
+  border-radius: 10px;
 `;
 
-const Descbody = styled.div`
-  margin-top: 30px;
+const Title = styled.h2`
+  font-size: 20px;
+  font-weight: 600;
+  margin-left: 1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+`;
+
+const Description = styled.p`
+  margin-left: 1rem;
+  font-size: 15px;
+  margin-bottom: 10px;
 `;
 
 const Price = styled.p`
-  margin-top: 5px;
-  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: 400;
+  margin-left: 1rem;
 `;
-const Icon = styled.div`
-  margin-top: 5px;
+
+const ButtonWrapper = styled.div`
   display: flex;
+  width: 100%;
   justify-content: space-between;
+  align-items: center;
 `;
 
-const Button = styled.button`
+const AddToCartButton = styled.button`
+  padding: 5px;
+  width: 140px;
+  height: 35px;
+  border-radius: 30px;
+  margin-left: 1rem;
   background-color: teal;
+  color: #fff;
   border: none;
-  color: white;
-  border-radius: 5px;
+  &:hover {
+    background-color: black;
+  }
+
   cursor: pointer;
+`;
 
-  &:hover {
-    background-color: white;
-    color: teal;
-    border: 1px solid teal;
-  }
-
-  &:hover {
-    background-color: white;
-    color: teal;
-    border: 1px solid teal;
-  }
+const WishlistButton = styled.button`
+  padding: 10px;
+  margin-right: 1rem;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
 `;
 
 const Card = (props) => {
   return (
-    <Container>
-      <CardBody>
-        <ImageDiv>
-          <Image src={props.imgURL} alt="" />
-        </ImageDiv>
-
-        <Descbody>
-          <Title>{props.title}</Title>
-
-          <Price>{props.price}</Price>
-
-          <Icon>
-            <Button>Add to Cart</Button>
+    <>
+      <CardWrapper>
+        <ProductImage src={props.imgURL} alt="" />
+        <Title>{props.title}</Title>
+        <Description></Description>
+        <Price>{props.price}</Price>
+        <ButtonWrapper>
+          <AddToCartButton>Add to cart</AddToCartButton>
+          <WishlistButton>
             <Favorite />
-          </Icon>
-        </Descbody>
-      </CardBody>
-    </Container>
+          </WishlistButton>
+        </ButtonWrapper>
+      </CardWrapper>
+    </>
   );
 };
 

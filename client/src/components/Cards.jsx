@@ -9,8 +9,11 @@ const Container = styled.div`
   padding: 20px;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+
   outline: none;
+  position: relative;
+  overflow: hidden;
+  margin: 20px;
 `;
 const Title = styled.h2`
   text-align: center;
