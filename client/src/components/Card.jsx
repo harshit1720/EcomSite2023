@@ -58,7 +58,7 @@ const StyledButton = styled.button`
   cursor: pointer;
   color: white;
   :hover {
-    background-color: #00d200;
+    background: linear-gradient(90deg, #4776e6 0%, #e954e2 75%);
   }
 `;
 
