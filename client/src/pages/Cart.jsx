@@ -5,10 +5,10 @@ import Footer from "../components/Footer";
 import { Navbar } from "../components/Navbar";
 import { mobile } from "../responsive";
 import { useSelector } from "react-redux";
-import StripeCheckout from "react-stripe-checkout"
+import StripeCheckout from "react-stripe-checkout";
 import logo from "../images/logo.png";
 import { useState } from "react";
-
+import { Link } from "react-router-dom";
 
 const KEY = process.env.REACT_APP_STRIPE;
 
@@ -34,11 +34,17 @@ const Top = styled.div`
 const TopButton = styled.button`
   padding: 10px;
   font-weight: 600;
+
   cursor: pointer;
   border: ${(props) => props.type === "filled" && "none"};
   background-color: ${(props) =>
     props.type === "filled" ? "black" : "transparent"};
   color: ${(props) => props.type === "filled" && "white"};
+  &:hover {
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.9);
+    background-color: black;
+    color: white;
+  }
 `;
 
 const TopTexts = styled.div`
@@ -161,22 +167,23 @@ const Button = styled.button`
 
 const Cart = () => {
   const cart = useSelector((state) => state.cart);
-  const [stripeToken, setStripeTopken] = useState(null)
+  const [stripeToken, setStripeTopken] = useState(null);
 
   const onToken = (token) => {
     setStripeTopken(token);
-  }
+  };
 
-  console.log(stripeToken)
+  console.log(stripeToken);
   return (
     <Container>
-      
       <Navbar />
 
       <Wrapper>
         <Title>YOUR BAG</Title>
         <Top>
-          <TopButton>CONTINUE SHOPPING</TopButton>
+          <Link to="/">
+            <TopButton>CONTINUE SHOPPING</TopButton>
+          </Link>
           <TopTexts>
             <TopText>Shopping Bag(2)</TopText>
             <TopText>Your Wishlist (0)</TopText>
@@ -188,7 +195,7 @@ const Cart = () => {
             {cart.products.map((product) => (
               <Product>
                 <ProductDetail>
-                  <Image src={product.imgURL}/>
+                  <Image src={product.imgURL} />
                   <Details>
                     <ProductName>
                       <b>Product:</b> {product.title}
@@ -198,7 +205,8 @@ const Cart = () => {
                     </ProductId>
                     <ProductColor color={product.color} />
                     <ProductSize>
-                      <b>Size:</b>{product.size}
+                      <b>Size:</b>
+                      {product.size}
                     </ProductSize>
                   </Details>
                 </ProductDetail>
@@ -208,7 +216,9 @@ const Cart = () => {
                     <ProductAmount>Quantity: {product.quantity}</ProductAmount>
                     {/*<Remove />*/}
                   </ProductAmountContainer>
-                  <ProductPrice>₹ {product.price*product.quantity}</ProductPrice>
+                  <ProductPrice>
+                    ₹ {product.price * product.quantity}
+                  </ProductPrice>
                 </PriceDetail>
               </Product>
             ))}
@@ -238,7 +248,7 @@ const Cart = () => {
               billingAddress
               shippingAddress
               description={`Your total is ₹ ${cart.total}`}
-              amount={cart.total*100}
+              amount={cart.total * 100}
               token={onToken}
               stripeKey={KEY}
             ></StripeCheckout>

@@ -1,7 +1,7 @@
 import SearchIcon from "@material-ui/icons/Search";
 import Badge from "@material-ui/core/Badge";
 import ShoppingCart from "@material-ui/icons/ShoppingCartOutlined";
-import UserIcon from '@material-ui/icons/PersonOutlineOutlined';
+import UserIcon from "@material-ui/icons/PersonOutlineOutlined";
 import styled from "styled-components";
 import React from "react";
 import { mobile } from "../responsive";
@@ -14,20 +14,15 @@ import { useState } from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 
-
 const Container = styled.div`
-  
- 
   background: url("https://images.hdqwalls.com/download/kendall-jenner-ensaio-fotografico-4k-k4-1920x1080.jpg");
-height: 100vh;
+  height: 100vh;
 
-background-size: cover;
-background-position: center;
-overflow-x: hidden;
-overflow-y: hidden;
-border: none;
-  
- 
+  background-size: cover;
+  background-position: center;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  border: none;
 `;
 
 const Wrapper = styled.div`
@@ -72,8 +67,15 @@ const Center = styled.div`
 const Logo = styled.h1`
   font-weight: bold;
   cursor: pointer;
+  background: linear-gradient(90deg, #4776e6 0%, #e954e2 75%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
   ${mobile({ fontSize: "24px" })}
   color: white;
+  &:hover {
+    transform: scale(1.1);
+  }
 `;
 const Right = styled.div`
   flex: 1;
@@ -93,7 +95,7 @@ const MenuItem = styled.div`
     transform: scale(1.1);
   }
   &:hover {
-    color:white;
+    color: white;
   }
   ${mobile({ fontSize: "12px", marginLeft: "10px" })}
 `;
@@ -106,7 +108,7 @@ const NavLink = styled.a`
   transition: all 0.3s ease;
 
   &:hover {
-    color: white;
+    color: black;
   }
 `;
 const AccountIcon = styled(AccountCircle)`
@@ -150,13 +152,12 @@ const NavMenu = styled.ul`
 `;
 const NavMenuItem = styled.li`
   margin: 10px 0;
-  
 
   &:hover {
     transform: scale(1.1);
   }
   &:hover {
-    color: teal;
+    color: black;
   }
 `;
 const IconButtonWrapper = styled.div`
@@ -173,42 +174,38 @@ const StyleCloseIcon = styled(CloseIcon)`
 `;
 
 const LoginIcon = styled.div`
- display: flex;
-`
+  display: flex;
+`;
 
 const Image_1 = styled.div`
-
-height: 70%;
-width: 30%;
-display:flex;
-flex-direction: column;
-align-content: center;
-justify-content: center;
-margin-left: 70px;
-`
+  height: 70%;
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  justify-content: center;
+  margin-left: 70px;
+`;
 const Headings = styled.div`
-display: flex;
-flex-direction: column;
-justify-content: space-between;
-
-
-
-`
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+`;
 const Heading_1 = styled.div`
-margin-left: 20%;
-font-size: 15px;
-color: white;
-`
+  margin-left: 20%;
+  font-size: 15px;
+  color: white;
+`;
 const Heading_2 = styled.div`
-margin-left: 20%;
-font-size: 30px;
-color: white;
-`
+  margin-left: 20%;
+  font-size: 30px;
+  color: white;
+`;
 const Heading_3 = styled.div`
-margin-left: 20%;
-font-size: 40px;
-color: white;
-`
+  margin-left: 20%;
+  font-size: 40px;
+  color: white;
+`;
 
 const Button = styled.button`
   width: 160px;
@@ -219,7 +216,11 @@ const Button = styled.button`
   background-color: transparent;
   color: white;
   cursor: pointer;
-`
+  &:hover {
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.9);
+    background: linear-gradient(90deg, #4776e6 0%, #e954e2 75%);
+  }
+`;
 
 const LandingPage = () => {
   const [open, setOpen] = useState(false);
@@ -235,14 +236,15 @@ const LandingPage = () => {
       <Wrapper>
         <Left>
           <IconButtonWrapper>
-            <IconButton style={{color:"white"}} onClick={toggleNav}>
+            <IconButton style={{ color: "white" }} onClick={toggleNav}>
               {open ? <CloseIcon /> : <MenuIcon />}
             </IconButton>
           </IconButtonWrapper>
           <Nav open={open}>
             <NavMenu>
               <IconButtonWrapper>
-                <StyleCloseIcon style={{color: "white"}}
+                <StyleCloseIcon
+                  style={{ color: "white" }}
                   onClick={() => {
                     setOpen(false);
                   }}
@@ -273,24 +275,25 @@ const LandingPage = () => {
           >
             <Logo>ShopSide</Logo>
           </Link>
-          
         </Left>
-        <Center>
-          
-        </Center>
+        <Center></Center>
 
         <Right>
-          <LoginIcon >
-          <Link to="/login">
-
-          <UserIcon style={{ color: "white", paddingRight: "20px", cursor: "pointer", transform: "scale(1)", transition: "transform 0.2s ease-in-out" }} 
-          onMouseEnter={(e) => e.target.style.transform = "scale(1.1)"}
-          onMouseLeave={(e) => e.target.style.transform = "scale(1)"}
-/>
-          </Link>
-          <>
-            |
-          </>
+          <LoginIcon>
+            <Link to="/login">
+              <UserIcon
+                style={{
+                  color: "white",
+                  paddingRight: "20px",
+                  cursor: "pointer",
+                  transform: "scale(1)",
+                  transition: "transform 0.2s ease-in-out",
+                }}
+                onMouseEnter={(e) => (e.target.style.transform = "scale(1.1)")}
+                onMouseLeave={(e) => (e.target.style.transform = "scale(1)")}
+              />
+            </Link>
+            <>|</>
           </LoginIcon>
           <Link to="/cart">
             <MenuItem>
@@ -301,21 +304,18 @@ const LandingPage = () => {
           </Link>
         </Right>
       </Wrapper>
-      <Image_1 >
-      <Headings>
-        <Heading_1>Welcome to</Heading_1>
-        <Heading_2>ShopSide</Heading_2>
-        <Heading_3>New Collection</Heading_3>
-
-      </Headings>
-      <Link to="/cards">
-      <Button>Discover Now</Button>
-
-      </Link>
+      <Image_1>
+        <Headings>
+          <Heading_1>Welcome to</Heading_1>
+          <Heading_2>ShopSide</Heading_2>
+          <Heading_3>New Collection</Heading_3>
+        </Headings>
+        <Link to="/cards">
+          <Button>Discover Now</Button>
+        </Link>
       </Image_1>
     </Container>
   );
 };
-
 
 export default LandingPage;

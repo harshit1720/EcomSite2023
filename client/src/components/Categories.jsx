@@ -18,10 +18,10 @@ const Card = styled.div`
   position: relative;
   width: 350px;
   height: 250px;
- 
+
   background-color: #000;
   overflow: hidden;
-  
+
   display: flex;
 
   &:hover .card_image {
@@ -40,10 +40,10 @@ const Card = styled.div`
   }
 `;
 const Women_card = styled.div`
- position: relative;
+  position: relative;
   width: 100%;
   height: 350px;
-  
+
   background-color: #000;
   overflow: hidden;
   cursor: pointer;
@@ -64,7 +64,6 @@ const Women_card = styled.div`
     transform: translate(0);
   }
 `;
-
 
 const Card_men = styled.div`
   display: flex;
@@ -90,13 +89,11 @@ const Card_innermen = styled.div`
   position: relative;
   width: 100%;
   height: 100%;
-  
+
   background-color: #000;
   overflow: hidden;
-  
-  display: flex;
 
- 
+  display: flex;
 `;
 
 const Image = styled.img`
@@ -107,7 +104,6 @@ const Image = styled.img`
   transition: opacity 0.25s, transform 0.35s;
 `;
 const Image_women = styled.img`
-  
   width: 100%;
   object-fit: cover;
   transform: scale(1.15);
@@ -154,7 +150,6 @@ const TwoCards = styled.div`
   display: flex;
 `;
 const ThreeCards = styled.div`
-
   width: 700px;
 `;
 const Categories = () => {
@@ -177,7 +172,7 @@ const Categories = () => {
           </Card_men>
           <ThreeCards>
             <TwoCards>
-              <Card style={{cursor: "pointer"}}>
+              <Card style={{ cursor: "pointer" }}>
                 <Image
                   src="https://images.pexels.com/photos/62689/pexels-photo-62689.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
                   alt=""
@@ -189,7 +184,7 @@ const Categories = () => {
                 </CardBody>
               </Card>
 
-              <Card style={{cursor: "pointer"}}>
+              <Card style={{ cursor: "pointer" }}>
                 <Image
                   src="https://images.pexels.com/photos/609771/pexels-photo-609771.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
                   alt=""
@@ -201,8 +196,9 @@ const Categories = () => {
                 </CardBody>
               </Card>
             </TwoCards>
-            
+
             <Women_card>
+<<<<<<< HEAD
                 <Image_women
                   src="https://images.pexels.com/photos/2043590/pexels-photo-2043590.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
                   alt=""
@@ -213,6 +209,17 @@ const Categories = () => {
                   <CardDescription className="card_description">Fashion For Women</CardDescription>
                 </CardBody>
               
+=======
+              <Image_women
+                src="https://images.pexels.com/photos/2043590/pexels-photo-2043590.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+                alt=""
+                className="card_image"
+              />
+              <CardBody>
+                <CardTitle>Women Categories</CardTitle>
+                <CardDescription>Fashion For Women</CardDescription>
+              </CardBody>
+>>>>>>> ce4fa0ede7f2d9a3be3407761decd049a466b65d
             </Women_card>
           </ThreeCards>
         </Wrapper>
