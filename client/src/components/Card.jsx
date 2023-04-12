@@ -1,101 +1,96 @@
 import * as React from "react";
-import Favorite from "@material-ui/icons/FavoriteBorderOutlined";
-import styled from "styled-components";
+import styled, { createGlobalStyle } from 'styled-components';
 
-const CardWrapper = styled.div`
-  width: 250px;
-  height: 340px;
-  overflow: hidden;
-  box-shadow: 0px 0px 15px -5px;
-  border-radius: 20px;
-  transition: 0.3s;
-  margin-left: 25px;
-  animation: ease-in-out;
-  margin-bottom: 50px;
-  cursor: pointer;
-  &:hover {
-    box-shadow: 0px 2px 10px rgba(0, 0, 0, 50);
-  }
+
+const CardContainer = styled.div`
+
+`
+const StyledCard = styled.div`
+  -webkit-box-shadow: 0px 0px 8px -1px rgba(162,154,154,0.7);
+   width:250px;
+   height: 370px;
+   display: flex;
+   flex-direction: column;
+   margin: 1rem;
+   border-radius: 0%;
+   cursor: pointer;
+ 
+   :hover{
+    scale: 1.05;
+   }
 `;
 
-const ProductImage = styled.img`
-  width: 300px;
-  height: 200px;
-  object-fit: contain;
-  margin-top: 10px;
+const StyledImage = styled.img`
 
-  border-radius: 10px;
+    height: 240px;
+    margin: 5px;
+    object-fit: contain;
 `;
 
-const Title = styled.h2`
-  font-size: 20px;
-  font-weight: 600;
-  margin-left: 1rem;
-  overflow: hidden;
+const StyledHeading = styled.h2`
+    height: 20px;
+    font-size: 0.9rem;
+    text-align: center;
+    overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 `;
 
-const Description = styled.p`
-  margin-left: 1rem;
-  font-size: 15px;
-  margin-bottom: 10px;
+
+const StyledText = styled.p`
+    color: black;
+    text-align: center;
+    height: 20px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin: 5px;
+   
+    
 `;
 
-const Price = styled.p`
-  font-size: 20px;
-  font-weight: 400;
-  margin-left: 1rem;
+const StyledRating = styled.div`
+    margin: 5px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 `;
 
-const ButtonWrapper = styled.div`
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  align-items: center;
+const StyledButton = styled.button`
+    height: 40px;
+    font-weight:bold;
+    background-color: gray;
+    border: 0;
+    cursor: pointer;
+    color: white;
+    :hover{
+        background-color:#00d200;
+    }
 `;
 
-const AddToCartButton = styled.button`
-  padding: 5px;
-  width: 140px;
-  height: 35px;
-  border-radius: 30px;
-  margin-left: 1rem;
-  background-color: teal;
-  color: #fff;
-  border: none;
-  &:hover {
-    background-color: black;
-  }
-
-  cursor: pointer;
-`;
-
-const WishlistButton = styled.button`
-  padding: 10px;
-  margin-right: 1rem;
-  background-color: transparent;
-  border: none;
-  cursor: pointer;
-`;
 
 const Card = (props) => {
+     
   return (
     <>
-      <CardWrapper>
-        <ProductImage src={props.imgURL} alt="" />
-        <Title>{props.title}</Title>
-        <Description></Description>
-        <Price>{props.price}</Price>
-        <ButtonWrapper>
-          <AddToCartButton>Add to cart</AddToCartButton>
-          <WishlistButton>
-            <Favorite />
-          </WishlistButton>
-        </ButtonWrapper>
-      </CardWrapper>
+        <CardContainer>
+
+        <StyledCard>
+            <StyledImage src={props.imgURL} alt='Shoes' />
+
+
+            <StyledHeading >{props.title}</StyledHeading>
+
+            <StyledText>{props.price}</StyledText>
+            <StyledRating>
+                
+            </StyledRating>
+            <StyledButton>ADD TO CART</StyledButton>
+        </StyledCard>
+        </CardContainer>
     </>
-  );
+)
 };
 
 export default Card;

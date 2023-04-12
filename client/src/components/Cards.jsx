@@ -6,14 +6,16 @@ import { publicRequest } from "../axios.js";
 import { Link } from "react-router-dom";
 
 const Container = styled.div`
+ 
   padding: 20px;
   display: flex;
+justify-content: center;
   flex-wrap: wrap;
-
-  outline: none;
-  position: relative;
-  overflow: hidden;
-  margin: 20px;
+  
+  margin-top: 30px;
+ 
+  
+  align-item:center;
 `;
 const Title = styled.h2`
   text-align: center;
@@ -35,7 +37,7 @@ const Cards = () => {
     <>
       <Title>Products</Title>
       <Container>
-        <Container>
+        
           {products &&
             products?.data.map((product) => (
               <Link
@@ -54,7 +56,7 @@ const Cards = () => {
                 />
               </Link>
             ))}
-        </Container>
+        
       </Container>
     </>
   );

@@ -170,8 +170,8 @@ const Categories = () => {
                 className="card_image"
               />
               <CardBody>
-                <CardTitle>Men Categories</CardTitle>
-                <CardDescription>Fashion For Men</CardDescription>
+                <CardTitle className="card_title">Men Categories</CardTitle>
+                <CardDescription className="card_description">Fashion For Men</CardDescription>
               </CardBody>
             </Card_innermen>
           </Card_men>
@@ -184,8 +184,8 @@ const Categories = () => {
                   className="card_image"
                 />
                 <CardBody>
-                  <CardTitle>Accessories</CardTitle>
-                  <CardDescription>For Men and Women</CardDescription>
+                  <CardTitle className="card_title">Accessories</CardTitle>
+                  <CardDescription  className="card_description">For Men and Women</CardDescription>
                 </CardBody>
               </Card>
 
@@ -196,8 +196,8 @@ const Categories = () => {
                   className="card_image"
                 />
                 <CardBody>
-                  <CardTitle>Shoes Categories</CardTitle>
-                  <CardDescription>Shoes</CardDescription>
+                  <CardTitle className="card_title">Shoes Categories</CardTitle>
+                  <CardDescription className="card_description">Shoes</CardDescription>
                 </CardBody>
               </Card>
             </TwoCards>
@@ -209,8 +209,8 @@ const Categories = () => {
                   className="card_image"
                 />
                 <CardBody>
-                  <CardTitle>Women Categories</CardTitle>
-                  <CardDescription>Fashion For Women</CardDescription>
+                  <CardTitle className="card_title">Women Categories</CardTitle>
+                  <CardDescription className="card_description">Fashion For Women</CardDescription>
                 </CardBody>
               
             </Women_card>

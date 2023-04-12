@@ -11,11 +11,16 @@ import AddProduct from "./components/AddProduct";
 import Cards from "./components/Cards";
 import Contact from "./pages/Contact";
 import About from "./pages/About";
+import Testing from "./components/Testing";
 
 const router = createBrowserRouter([
   {
     path: "/cards",
     element: <Cards />,
+  },
+  {
+    path: "/testing",
+    element: <Testing />,
   },
   {
     path: "/addproduct",
