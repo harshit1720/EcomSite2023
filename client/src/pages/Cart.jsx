@@ -2,14 +2,17 @@ import { Add, Remove } from "@material-ui/icons";
 import styled from "styled-components";
 import Announcement from "../components/Announcment";
 import Footer from "../components/Footer";
-import { Navbar } from "../components/Navbar";
+import Navbar from "../components/Navbar";
 import { mobile } from "../responsive";
 import { useSelector } from "react-redux";
-import StripeCheckout from "react-stripe-checkout";
+
 import logo from "../images/logo.png";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-
+import StripeCheckout from "react-stripe-checkout";
+import { useEffect } from "react";
+import { userRequest,publicRequest } from "../axios";
+import { useNavigate } from 'react-router-dom';
 const KEY = process.env.REACT_APP_STRIPE;
 
 const Container = styled.div``;
@@ -167,13 +170,26 @@ const Button = styled.button`
 
 const Cart = () => {
   const cart = useSelector((state) => state.cart);
-  const [stripeToken, setStripeTopken] = useState(null);
+
+  const [stripeToken, setStripeToken] = useState(null);
+  const navigate = useNavigate();
 
   const onToken = (token) => {
-    setStripeTopken(token);
+    setStripeToken(token);
   };
 
-  console.log(stripeToken);
+  useEffect(() => {
+    const makeRequest = async () => {
+      try {
+        const res = await userRequest.post("/checkout/payment", {
+          tokenId: stripeToken.id,
+          amount: cart.total * 100,
+        });
+        navigate('/');
+      } catch {}
+    };
+    stripeToken && makeRequest()
+  }, [stripeToken,cart.total]);
   return (
     <Container>
       <Navbar />
@@ -203,10 +219,9 @@ const Cart = () => {
                     <ProductId>
                       <b>ID:</b> {product._id}
                     </ProductId>
-                    <ProductColor color={product.color} />
+                    <ProductColor />
                     <ProductSize>
-                      <b>Size:</b>
-                      {product.size}
+                      <b>Size:</b>M
                     </ProductSize>
                   </Details>
                 </ProductDetail>
@@ -244,14 +259,16 @@ const Cart = () => {
             </SummaryItem>
             <StripeCheckout
               name="Shop Side"
-              image={logo}
+              image=""
               billingAddress
               shippingAddress
-              description={`Your total is ₹ ${cart.total}`}
+              description={`Your total is ₹${cart.total}`}
               amount={cart.total * 100}
               token={onToken}
               stripeKey={KEY}
-            ></StripeCheckout>
+            >
+              <Button>checkout</Button>
+            </StripeCheckout>
           </Summary>
         </Bottom>
       </Wrapper>

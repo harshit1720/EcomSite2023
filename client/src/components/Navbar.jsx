@@ -159,14 +159,28 @@ const StyleCloseIcon = styled(CloseIcon)`
   cursor: pointer;
 `;
 
-export const Navbar = () => {
+const Navbar = () => {
+  const cart = useSelector(state=>state.cart)
+  const quantity = useSelector(state=>state.cart.quantity)
+
+  
+
+
+
+
+
+
+
+
+
+
   const [open, setOpen] = useState(false);
 
   const toggleNav = () => {
     setOpen(!open);
   };
 
-  const quantity = useSelector((state) => state.cart.quantity);
+  
 
   return (
     <Container>
@@ -241,3 +255,5 @@ export const Navbar = () => {
     </Container>
   );
 };
+
+export default Navbar;

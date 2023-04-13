@@ -57,7 +57,6 @@ const StyledRating = styled.div`
     align-items: center;
 `;
 
-<<<<<<< HEAD
 const StyledButton = styled.button`
     height: 40px;
     font-weight:bold;
@@ -68,23 +67,6 @@ const StyledButton = styled.button`
     :hover{
         background-color:#00d200;
     }
-=======
-const AddToCartButton = styled.button`
-  padding: 5px;
-  width: 140px;
-  height: 35px;
-  border-radius: 30px;
-  margin-left: 1rem;
-  background: linear-gradient(90deg, #4776e6 0%, #e954e2 75%);
-
-  color: #fff;
-  border: none;
-  &:hover {
-    background: black;
-  }
-
-  cursor: pointer;
->>>>>>> ce4fa0ede7f2d9a3be3407761decd049a466b65d
 `;
 
 

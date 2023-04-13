@@ -12,6 +12,7 @@ import Cards from "./components/Cards";
 import Contact from "./pages/Contact";
 import About from "./pages/About";
 import Testing from "./components/Testing";
+import { Success } from "./pages/Success";
 
 const router = createBrowserRouter([
   {
@@ -19,8 +20,8 @@ const router = createBrowserRouter([
     element: <Cards />,
   },
   {
-    path: "/testing",
-    element: <Testing />,
+    path: "/success",
+    element: <Success />,
   },
   {
     path: "/addproduct",

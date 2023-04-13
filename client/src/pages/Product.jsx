@@ -2,11 +2,13 @@ import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import { Rating } from "@material-ui/lab";
 
-import { Navbar } from "../components/Navbar";
+import Navbar from "../components/Navbar";
 import { useLocation } from "react-router-dom";
-import { useDispatch } from "react-redux";
+
 import { publicRequest } from "../axios";
-import AddProduct from "../components/AddProduct";
+import { addProduct } from "../redux/cartRedux";
+import { useDispatch } from "react-redux";
+import {mobile } from "../responsive"
 
 const Container = styled.div`
   display: flex;
@@ -16,6 +18,7 @@ const Container = styled.div`
   width: 900px;
 
   justify-content: space-between;
+  ${mobile({ padding: "10px", flexDirection: "column" })}
 `;
 
 const LeftSection = styled.div`
@@ -145,16 +148,11 @@ const AddToCartButton = styled.button`
 const Product = () => {
   const [quantity, setQuantity] = useState(1);
 
-  const handleQuantityChange = (value) => {
-    setQuantity(Math.max(quantity + value, 1));
-  };
   const location = useLocation();
   const id = location.pathname.split("/")[2];
 
   const [product, setProduct] = useState({});
-
-  const Dispatch = useDispatch();
-
+  const dispatch = useDispatch();
   useEffect(() => {
     const getProduct = async () => {
       try {
@@ -174,8 +172,7 @@ const Product = () => {
   };
 
   const handleClick = () => {
-    //update cart
-    Dispatch(AddProduct({ ...product, quantity }));
+    dispatch(addProduct({ ...product, quantity}));
   };
   return (
     <>
@@ -199,15 +196,15 @@ const Product = () => {
           <QantityButtonContainer>
             <QuantityContainer>
               <QuantityLabel>Qnt:</QuantityLabel>
-              <QuantityButton onClick={() => handleQuantityChange(-1)}>
+              <QuantityButton onClick={() => handleQuantity("des")}>
                 -
               </QuantityButton>
               <QuantityValue>{quantity}</QuantityValue>
-              <QuantityButton onClick={() => handleQuantityChange(1)}>
+              <QuantityButton onClick={() => handleQuantity("inc")}>
                 +
               </QuantityButton>
             </QuantityContainer>
-            <AddToCartButton>Add to Cart</AddToCartButton>
+            <AddToCartButton onClick={handleClick}>Add to Cart</AddToCartButton>
           </QantityButtonContainer>
         </RightSection>
       </Container>

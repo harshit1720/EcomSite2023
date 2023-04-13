@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import styled from "styled-components";
 import Announcement from "../components/Announcment";
 import Footer from "../components/Footer";
-import { Navbar } from "../components/Navbar";
+import  Navbar  from "../components/Navbar";
 import Newsletter from "../components/Newsletter";
 import Products from "../components/Products";
 import { mobile } from "../responsive";
