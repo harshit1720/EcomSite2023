@@ -1,6 +1,6 @@
 import React from "react";
 import Categories from "./components/Categories";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, Link, RouterProvider, useNavigate } from "react-router-dom";
 import Cart from "./pages/Cart";
 import Home from "./pages/Homepage";
 import Login from "./pages/Login";
@@ -13,6 +13,21 @@ import Contact from "./pages/Contact";
 import About from "./pages/About";
 import Testing from "./components/Testing";
 import { Success } from "./pages/Success";
+import { useSelector } from "react-redux";
+
+const LoginOrLink = () => {
+  const navigate = useNavigate();
+  const user = useSelector((state) => state.user.currentUser);
+  
+  return user ? navigate("/") : <Login />;
+};
+
+const RegisterOrLink = () => {
+  const navigate = useNavigate();
+  const user = useSelector((state) => state.user.currentUser);
+
+  return user ? navigate("/") : <Register />;
+};
 
 const router = createBrowserRouter([
   {
@@ -46,11 +61,11 @@ const router = createBrowserRouter([
   {
     path: "/login",
 
-    element: <Login />,
+    element: <LoginOrLink/>,
   },
   {
     path: "/register",
-    element: <Register />,
+    element: <RegisterOrLink/>,
   },
   {
     path: "/categories",
@@ -58,8 +73,12 @@ const router = createBrowserRouter([
   },
 ]);
 
+
+
 const App = () => {
+  
   return (
+    
     <React.StrictMode>
       <RouterProvider router={router} />
     </React.StrictMode>

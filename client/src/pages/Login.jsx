@@ -1,8 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import styled, { createGlobalStyle, css } from "styled-components";
 import { CiUser, CiLock } from "react-icons/ci";
 import { AiOutlineMail } from "react-icons/ai";
 import { Link } from "react-router-dom";
+import { login } from "../redux/apiCalls";
+import { useDispatch, useSelector } from "react-redux";
 
 const GlobalStyle = createGlobalStyle`
   html{
@@ -101,6 +103,11 @@ const StyledButton = styled.button`
   border-radius: 5px;
   box-sizing: border-box;
   cursor: pointer;
+
+  &:disabled{
+    color: green;
+    cursor: not-allowed;
+  }
 `;
 
 const StyledText = styled.p`
@@ -148,8 +155,19 @@ const Login_1 = styled.div`
   align-item: center;
   justify-content: center;
 `;
+const Error = styled.span`
+color:red;
+`
+const Login = () => {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const dispatch = useDispatch();
+  const {isFetching , error} = useSelector((state)=>state.user)
 
-const Register = () => {
+  const handleClick = (e) =>{
+    e.preventDefault()
+    login(dispatch,{username , password})
+  }
   return (
     <>
       <GlobalStyle />
@@ -179,17 +197,26 @@ const Register = () => {
               <StyledIcon>
                 <AiOutlineMail />
               </StyledIcon>
-              <StyledInput type="email" placeholder="Email"></StyledInput>
+              <StyledInput
+                type="email"
+                placeholder="Email"
+                onChange={(e) => setUsername(e.target.value)}
+              ></StyledInput>
             </StyledDiv>
 
             <StyledDiv>
               <StyledIcon>
                 <CiLock />
               </StyledIcon>
-              <StyledInput type="password" placeholder="Password"></StyledInput>
+              <StyledInput
+                type="password"
+                placeholder="Password"
+                onChange={(e) => setPassword(e.target.value)}
+              ></StyledInput>
             </StyledDiv>
 
-            <StyledButton>Login</StyledButton>
+            <StyledButton onClick={handleClick} disabled={isFetching}>Login</StyledButton>
+            {error && <Error>Something went wrong...!</Error>}
           </StyledRegisterForm>
         </StyledForm>
       </StyledFormWrapper>
@@ -197,4 +224,4 @@ const Register = () => {
   );
 };
 
-export default Register;
+export default Login;

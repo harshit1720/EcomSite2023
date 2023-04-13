@@ -185,7 +185,7 @@ const Cart = () => {
           tokenId: stripeToken.id,
           amount: cart.total * 100,
         });
-        navigate('/');
+        navigate('/success');
       } catch {}
     };
     stripeToken && makeRequest()
