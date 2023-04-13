@@ -56,8 +56,6 @@ const router = createBrowserRouter([
     path: "/categories",
     element: <Categories />,
   },
- 
-  
 ]);
 
 const App = () => {
