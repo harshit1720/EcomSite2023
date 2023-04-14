@@ -6,7 +6,7 @@ import { publicRequest } from "../axios.js";
 import { Link } from "react-router-dom";
 
 const Container = styled.div`
- 
+ border: 1px solid red;
   padding: 20px;
   display: flex;
 justify-content: center;

@@ -8,7 +8,9 @@ import Products from "../components/Products";
 import { mobile } from "../responsive";
 import { useLocation } from "react-router-dom";
 
-const Container = styled.div``;
+const Container = styled.div`
+
+`;
 
 const Title = styled.h1`
   margin: 20px;

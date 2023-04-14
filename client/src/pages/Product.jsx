@@ -16,7 +16,7 @@ const Container = styled.div`
   margin-bottom: 50px;
   margin-left: 50px;
   width: 900px;
-
+  
   justify-content: space-between;
   ${mobile({ padding: "10px", flexDirection: "column" })}
 `;

@@ -39,6 +39,10 @@ const router = createBrowserRouter([
     element: <Success />,
   },
   {
+    path: "/testing",
+    element: <Testing />,
+  },
+  {
     path: "/addproduct",
     element: <AddProduct />,
   },

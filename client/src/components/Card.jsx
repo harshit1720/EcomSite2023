@@ -51,17 +51,6 @@ const StyledRating = styled.div`
 `;
 
 const StyledButton = styled.button`
-<<<<<<< HEAD
-    height: 40px;
-    font-weight:bold;
-    background-color: gray;
-    border: 0;
-    cursor: pointer;
-    color: white;
-    :hover{
-        background-color:#00d200;
-    }
-=======
   height: 40px;
   font-weight: bold;
   background-color: gray;
@@ -71,7 +60,6 @@ const StyledButton = styled.button`
   :hover {
     background: linear-gradient(90deg, #4776e6 0%, #e954e2 75%);
   }
->>>>>>> eb74c0453b90dc0eff1da89e2f7ba7ebefe052ef
 `;
 
 const Card = (props) => {
