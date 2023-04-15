@@ -102,11 +102,11 @@ const FooterCopyRight = styled.div`
 `;
 
 const BottomFoot = styled.div`
-border: 1px solid red;
-display: flex;
-align-items: center;
-justify-content: center;
-`
+  border: 1px solid red;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
 
 const Footer = () => {
   return (
@@ -155,31 +155,30 @@ const Footer = () => {
         </FooterInfo>
         <hr />
         <BottomFoot>
-
-        <FooterIcons>
-          <FooterIcon href="#">
-            <FaInstagram />
-          </FooterIcon>
-          <FooterIcon href="#">
-            <FaFacebook />
-          </FooterIcon>
-          <FooterIcon href="#">
-            <FaLinkedin />
-          </FooterIcon>
-        </FooterIcons>
-        <FooterInputContainer>
-          <FooterInput
-            id="email-input"
-            label="Enter your email"
-            variant="outlined"
-            size="small"
-          />
-          <FooterButton variant="contained">Send</FooterButton>
-        </FooterInputContainer>
+          <FooterIcons>
+            <FooterIcon href="#">
+              <FaInstagram />
+            </FooterIcon>
+            <FooterIcon href="#">
+              <FaFacebook />
+            </FooterIcon>
+            <FooterIcon href="#">
+              <FaLinkedin />
+            </FooterIcon>
+          </FooterIcons>
+          <FooterInputContainer>
+            <FooterInput
+              id="email-input"
+              label="Enter your email"
+              variant="outlined"
+              size="small"
+            />
+            <FooterButton variant="contained">Send</FooterButton>
+          </FooterInputContainer>
         </BottomFoot>
       </FooterContainer>
       <FooterCopyRight>
-        Copyright Â© 2023 ShopSide. All Rights Reserved.
+        Copyright © 2023 ShopSide. All Rights Reserved.
       </FooterCopyRight>
     </>
   );

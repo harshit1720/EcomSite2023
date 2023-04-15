@@ -193,7 +193,7 @@ const Headings = styled.div`
 `;
 const Heading_1 = styled.div`
   margin-left: 20%;
-  font-size: 15px;
+  font-size: 40px;
   color: white;
 `;
 const Heading_2 = styled.div`
@@ -203,13 +203,13 @@ const Heading_2 = styled.div`
 `;
 const Heading_3 = styled.div`
   margin-left: 20%;
-  font-size: 40px;
+  font-size: 30px;
   color: white;
 `;
 
 const Button = styled.button`
-  width: 160px;
-  height: 50px;
+  width: 120px;
+  height: 44px;
   margin-left: 20%;
   margin-top: 20px;
   border: 2px solid white;
