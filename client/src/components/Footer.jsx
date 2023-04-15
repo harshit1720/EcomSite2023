@@ -1,150 +1,187 @@
-import Facebook from "@material-ui/icons/Facebook";
-import Instagram from "@material-ui/icons/Instagram";
-import Mail from "@material-ui/icons/MailOutline";
-import Phone from "@material-ui/icons/Phone";
-import Pinterest from "@material-ui/icons/Pinterest";
-import Room from "@material-ui/icons/Room";
-import Twitter from "@material-ui/icons/Twitter";
+import React from "react";
 import styled from "styled-components";
-import { mobile } from "../responsive";
+import { FaInstagram, FaFacebook, FaLinkedin } from "react-icons/fa";
+import { TextField, Button } from "@material-ui/core";
 
-const Container = styled.div`
-  display: flex;
-  ${mobile({ flexDirection: "column" })}
+const FooterContainer = styled.div`
+  background-color: #ffffff;
+  padding: 30px;
 `;
 
-const Left = styled.div`
-  flex: 1;
+const FooterLinks = styled.div`
   display: flex;
-  flex-direction: column;
-  padding: 20px;
+  text-align: center;
+  justify-content: space-around;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
 `;
 
-const Logo = styled.h1``;
-
-const Desc = styled.p`
-  margin: 20px 0px;
-`;
-
-const SocialContainer = styled.div`
-  display: flex;
-`;
-
-const SocialIcon = styled.div`
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  color: white;
-  background-color: #${(props) => props.color};
-  display: flex;
-  align-items: center;
-  justify-content: center;
+const FooterLink = styled.a`
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
   margin-right: 20px;
   cursor: pointer;
   &:hover {
+    color: teal;
+    transform: scaleX(1.1);
+  }
+`;
+
+const FooterInfo = styled.div`
+  display: flex;
+  margin-top: 30px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+`;
+
+const FooterInfoSection = styled.div`
+  width: 30%;
+  margin-top: 5px;
+  margin-bottom: 5px;
+`;
+
+const FooterInfoTitle = styled.h3`
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-align: center;
+  text-transform: uppercase;
+`;
+
+const FooterInfoText = styled.p`
+  font-size: 14px;
+  text-align: center;
+`;
+
+const FooterIcons = styled.div`
+  display: flex;
+  font-size: 30px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+`;
+
+const FooterIcon = styled.a`
+  margin-right: 20px;
+  color: black;
+  &:hover {
+    color: teal;
     transform: scale(1.1);
   }
 `;
 
-const Center = styled.div`
-  flex: 1;
-  padding: 20px;
-  ${mobile({ display: "none" })}
-`;
-
-const Title = styled.h3`
-  margin-bottom: 30px;
-`;
-
-const List = styled.ul`
-  margin: 0;
-  padding: 0;
-  list-style: none;
+const FooterInputContainer = styled.div`
   display: flex;
-  flex-wrap: wrap;
+  justify-content: center;
 `;
 
-const ListItem = styled.li`
-  width: 50%;
-  font-weight: bolder;
-  margin-bottom: 10px;
-  cursor: pointer;
-  &:hover {
-    color: teal;
+const FooterInput = styled(TextField)`
+  && {
+    margin-right: 10px;
   }
 `;
 
-const Right = styled.div`
-  flex: 1;
-  padding: 20px;
-  ${mobile({ backgroundColor: "#AACDBE" })}
+const FooterButton = styled(Button)`
+  && {
+    background-color: #555;
+    color: #fff;
+    &:hover {
+      background-color: #333;
+    }
+  }
+`;
+const FooterCopyRight = styled.div`
+  font-size: 15px;
+  font-weight: 400;
+  font-family: sans-serif;
+  text-align: center;
+  margin-bottom: 30px;
 `;
 
-const ContactItem = styled.div`
-  margin-bottom: 20px;
-  display: flex;
-  align-items: center;
-`;
-
-const Payment = styled.img`
-  width: 50%;
-`;
+const BottomFoot = styled.div`
+border: 1px solid red;
+display: flex;
+align-items: center;
+justify-content: center;
+`
 
 const Footer = () => {
   return (
-    <Container>
-      <Left>
-        <Logo>ShopSide</Logo>
-        <Desc>
-          There are many variations of passages of Lorem Ipsum available, but
-          the majority have suffered alteration in some form, by injected
-          humour, or randomised words which don’t look even slightly believable.
-        </Desc>
-        <SocialContainer>
-          <SocialIcon color="3B5999">
-            <Facebook />
-          </SocialIcon>
-          <SocialIcon color="E4405F">
-            <Instagram />
-          </SocialIcon>
-          <SocialIcon color="55ACEE">
-            <Twitter />
-          </SocialIcon>
-          <SocialIcon color="E60023">
-            <Pinterest />
-          </SocialIcon>
-        </SocialContainer>
-      </Left>
-      <Center>
-        <Title>Useful Links</Title>
-        <List>
-          <ListItem>Home</ListItem>
-          <ListItem>Cart</ListItem>
-          <ListItem>Man Fashion</ListItem>
-          <ListItem>Woman Fashion</ListItem>
-          <ListItem>Accessories</ListItem>
-          <ListItem>My Account</ListItem>
-          <ListItem>Order Tracking</ListItem>
-          <ListItem>Wishlist</ListItem>
-          <ListItem>Wishlist</ListItem>
-          <ListItem>Terms</ListItem>
-        </List>
-      </Center>
-      <Right>
-        <Title>Contact</Title>
-        <ContactItem>
-          <Room style={{ marginRight: "10px" }} /> LOCATION
-          phone kr dena
-        </ContactItem>
-        <ContactItem>
-          <Phone style={{ marginRight: "10px" }} /> +99998888777
-        </ContactItem>
-        <ContactItem>
-          <Mail style={{ marginRight: "10px" }} /> contact@shopside.com
-        </ContactItem>
-        <Payment src="https://i.ibb.co/Qfvn4z6/payment.png" />
-      </Right>
-    </Container>
+    <>
+      <FooterContainer>
+        <hr />
+        <FooterLinks>
+          <FooterLink href="#">Home</FooterLink>
+          <hr />
+          <FooterLink href="#">Products</FooterLink>
+          <hr />
+          <FooterLink href="#">Categories</FooterLink>
+          <hr />
+          <FooterLink href="#">FAQ</FooterLink>
+          <hr />
+          <FooterLink href="#">Contact Us</FooterLink>
+        </FooterLinks>
+        <hr />
+        <FooterInfo>
+          <FooterInfoSection>
+            <FooterInfoTitle>Information</FooterInfoTitle>
+            <FooterInfoText>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+              dapibus, nibh a luctus dictum, leo odio eleifend ipsum, sed
+              vulputate quam sem id orci.
+            </FooterInfoText>
+          </FooterInfoSection>
+          <hr />
+          <FooterInfoSection>
+            <FooterInfoTitle>About</FooterInfoTitle>
+            <FooterInfoText>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+              dapibus, nibh a luctus dictum, leo odio eleifend ipsum, sed
+              vulputate quam sem id orci.
+            </FooterInfoText>
+          </FooterInfoSection>
+          <hr />
+          <FooterInfoSection>
+            <FooterInfoTitle>Contact</FooterInfoTitle>
+            <FooterInfoText>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+              dapibus, nibh a luctus dictum, leo odio eleifend ipsum, sed
+              vulputate quam sem id orci.
+            </FooterInfoText>
+          </FooterInfoSection>
+        </FooterInfo>
+        <hr />
+        <BottomFoot>
+
+        <FooterIcons>
+          <FooterIcon href="#">
+            <FaInstagram />
+          </FooterIcon>
+          <FooterIcon href="#">
+            <FaFacebook />
+          </FooterIcon>
+          <FooterIcon href="#">
+            <FaLinkedin />
+          </FooterIcon>
+        </FooterIcons>
+        <FooterInputContainer>
+          <FooterInput
+            id="email-input"
+            label="Enter your email"
+            variant="outlined"
+            size="small"
+          />
+          <FooterButton variant="contained">Send</FooterButton>
+        </FooterInputContainer>
+        </BottomFoot>
+      </FooterContainer>
+      <FooterCopyRight>
+        Copyright Â© 2023 ShopSide. All Rights Reserved.
+      </FooterCopyRight>
+    </>
   );
 };
 
