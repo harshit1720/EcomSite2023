@@ -9,7 +9,7 @@ const {
 const router = express.Router(); // define router object here
 
 //ADD product
-router.post('/add', verifyTokenAndAdmin, async (req, res) => {
+router.post('/add', async (req, res) => {
   try {
       const productDetail = req.body;
       const data = await Product.create(productDetail);
@@ -34,7 +34,7 @@ router.get('/get', (req, res) => {
 });
 
 //UPDATE
-router.put("/:id", verifyTokenAndAdmin, async (req, res) => {
+router.put("/:id", async (req, res) => {
   try {
     const updatedProduct = await Product.findByIdAndUpdate(
       req.params.id,
@@ -51,7 +51,7 @@ router.put("/:id", verifyTokenAndAdmin, async (req, res) => {
 
 //DELETE
 
-router.delete("/:id", verifyTokenAndAdmin, async (req, res) => {
+router.delete("/:id", async (req, res) => {
   try {
     await Product.findByIdAndDelete(req.params.id);
     res.status(200).json("Product has been Deleted..");
