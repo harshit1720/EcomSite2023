@@ -9,17 +9,16 @@ import { Slider } from "../components/Slider";
 import Cards from "../components/Cards";
 import styled from "styled-components";
 import Serives from "../components/Serives";
-
-
+import Testing from "./../components/Testing";
 
 export const Homepage = () => {
   return (
     <div>
-     
       <LandingPage />
       <Serives />
       <Categories />
       <Cards />
+      <Testing />
       <Newsletter />
       <Footer />
     </div>

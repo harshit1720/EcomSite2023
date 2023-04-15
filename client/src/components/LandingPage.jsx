@@ -192,25 +192,25 @@ const Headings = styled.div`
   justify-content: space-between;
 `;
 const Heading_1 = styled.div`
-  margin-left: 20%;
-  font-size: 15px;
+  text-align: center;
+  font-size: 40px;
   color: white;
 `;
 const Heading_2 = styled.div`
-  margin-left: 20%;
   font-size: 30px;
   color: white;
+  text-align: center;
 `;
 const Heading_3 = styled.div`
-  margin-left: 20%;
-  font-size: 40px;
+  text-align: center;
+  font-size: 30px;
   color: white;
 `;
 
 const Button = styled.button`
-  width: 160px;
-  height: 50px;
-  margin-left: 20%;
+  width: 120px;
+  height: 44px;
+  margin-left: 31%;
   margin-top: 20px;
   border: 2px solid white;
   background-color: transparent;
