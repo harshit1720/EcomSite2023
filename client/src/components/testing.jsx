@@ -1,6 +1,5 @@
-import React, { useState } from "react";
 import styled from "styled-components";
-import button from "../images/button.png";
+
 import { Link } from "react-router-dom";
 const Container = styled.div`
   display: flex;
@@ -13,7 +12,6 @@ const Container = styled.div`
 `;
 
 const Wrapper = styled.div`
-
   height: 350px;
   width: 90%;
   display: flex;
@@ -65,8 +63,7 @@ const Slider = () => {
         <ImageText>#newarrivals</ImageText>
         <ImageText2>Shop Latest trends</ImageText2>
         <Link to="/products">
-
-        <Button>Shop now</Button>
+          <Button>Shop now</Button>
         </Link>
         <Image src="https://img.freepik.com/free-photo/surprised-happy-girl-pointing-left-recommend-product-advertisement-make-okay-gesture_176420-20191.jpg?w=1060&t=st=1681712042~exp=1681712642~hmac=69d8a671d1167b625225aa4d85c68bbe92a17f6721dc77b9627f9de2f4c1d2ef"></Image>
       </Wrapper>
