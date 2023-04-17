@@ -3,17 +3,26 @@ import styled from "styled-components";
 import { mobile } from "../responsive";
 
 const Container = styled.div`
-  height: 60vh;
-  background-color: #aacdbe;
+  height: 200px;
+  margin-top: 100px;
+  margin-bottom: 150px;
+ 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  
+`;
+const Wrapper = styled.div`
+  height: 200px;
+  width: 600px;
+  background-color: #D8D8D8;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
 `;
-const Title = styled.h1`
-  font-size: 70px;
-  margin-bottom: 20px;
-`;
+
 
 const Desc = styled.div`
   font-size: 24px;
@@ -41,21 +50,51 @@ const Input = styled.input`
 const Button = styled.button`
   flex: 1;
   border: none;
-  background-color: teal;
+  background-color: #4D455D;
   color: white;
+`;
+
+const TitleDiv = styled.div`
+width: 99%;
+border: 2px solid #E49393;
+margin-top: 20px;
+display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  
+`
+const Title = styled.h2`
+  text-align: center;
+  position: absolute;
+  color: white;
+  background: #E49393;
+  width: 200px;
+  display: flex;
+  align-items: top;
+  justify-content: center;
+ 
+
 `;
 
 const Newsletter = () => {
   return (
     <Container>
-      <Title>Newsletter</Title>
-      <Desc>Get timely updates from your favorite products.</Desc>
-      <InputContainer>
-        <Input placeholder="Your email" />
-        <Button>
-          <Send />
-        </Button>
-      </InputContainer>
+    
+    <TitleDiv>
+    <Title>Newsletter</Title>
+
+    </TitleDiv>
+      <Wrapper>
+      
+        <Desc>Get timely updates from your favorite products.</Desc>
+        <InputContainer>
+          <Input placeholder="Your email" />
+          <Button>
+            <Send />
+          </Button>
+        </InputContainer>
+      </Wrapper>
     </Container>
   );
 };

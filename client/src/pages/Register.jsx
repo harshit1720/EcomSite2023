@@ -7,10 +7,11 @@ const GlobalStyle = createGlobalStyle`
   html{
     height: 100%;
     overflow-y: hidden;
+    overflow-x: hidden;
   }  
   body{
     font-family: Arial, Helvetica, sans-serif;
-    background: radial-gradient(circle, rgba(226,211,218,1) 0%, rgba(144,101,32,1) 100%);
+    
     height:100%;
     margin:0;
     color: black;
@@ -55,7 +56,7 @@ const StyledForm = styled.form`
 const StyledLoginForm = styled.div`
   position: relative;
   width: 40%;
-  background-image: url("");
+  background-color: #D2DAFF;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -88,7 +89,7 @@ const StyledInput = styled.input`
 
 const StyledButton = styled.button`
   display: block;
-  background: #906520;
+  background: #5C7AEA;
   color: white;
   font-weight: bold;
   font-size: 0.9rem;
@@ -111,7 +112,13 @@ const StyledText = styled.p`
 const StyledHeading = styled.h2`
   color: ${(props) => (props.variant === "SignIn" ? "white" : "#42c142")};
   margin: 0 0 10px 0;
-  color: #906520;
+  color: #5C7AEA;
+  opacity: 1;
+`;
+const StyledHeading1 = styled.h2`
+  font-size: 30px;
+  margin: 0 0 10px 0;
+  color: #5C7AEA;
   opacity: 1;
 `;
 const StyledDiv = styled.div`
@@ -146,17 +153,43 @@ const Login_1 = styled.div`
   align-item: center;
   justify-content: center;
 `;
+const CircleDiv = styled.div`
+position: absolute;
+background-color: #B1B2FF;
+width: 630px;
+height: 630px;
+border-radius: 50%;
+bottom: -300px;
+right: -10px;
+z-index: -1;
+`
+const CircleDiv2 = styled.div`
+position: absolute;
+background-color: #AAC4FF;
+width: 800px;
+height: 800px;
+border-radius: 50%;
+top: -100px;
+left: -200px;
 
+z-index: -1;
+`
 const Register = () => {
   return (
     <>
       <GlobalStyle />
+      <CircleDiv>
+
+      </CircleDiv>
+      <CircleDiv2>
+
+      </CircleDiv2>
       <StyledFormWrapper>
         <StyledForm>
           <StyledLoginForm>
-            <Image src="https://images.pexels.com/photos/15302394/pexels-photo-15302394.jpeg"></Image>
+            
             <Login_1>
-              <StyledHeading variant="SignIn">Welcome Back!</StyledHeading>
+              <StyledHeading1 variant="SignIn">Welcome Back!</StyledHeading1>
               <StyledText1 variant="SignIn">
                 To keep connected with us please login with your personal info.
               </StyledText1>

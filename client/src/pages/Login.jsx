@@ -10,10 +10,11 @@ const GlobalStyle = createGlobalStyle`
   html{
     height: 100%;
     overflow-y: hidden;
+    overflow-x: hidden;
   }  
   body{
     font-family: Arial, Helvetica, sans-serif;
-    background: linear-gradient(0deg, rgba(204,230,231,1) 0%, rgba(246,237,219,1) 100%);
+    
     height:100%;
     margin:0;
     color: black;
@@ -63,6 +64,7 @@ const StyledLoginForm = styled.div`
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  background-color: #CDE990;
 `;
 
 const StyledRegisterForm = styled.form`
@@ -118,9 +120,21 @@ const StyledText = styled.p`
 `;
 
 const StyledHeading = styled.h2`
-  color: ${(props) => (props.variant === "SignIn" ? "white" : "#42c142")};
+  font-size: 30px;
   margin: 0 0 10px 0;
-  color: Gray;
+  color: #FFFFE8;
+  opacity: 1;
+`;
+const StyledHeading1 = styled.h2`
+  font-size: 50px;
+  margin: 0 0 10px 0;
+  color: #FFFFE8;
+  opacity: 1;
+`;
+const StyledHeading3 = styled.h2`
+  font-size: 30px;
+  margin: 0 0 10px 0;
+  color: #AACB73;
   opacity: 1;
 `;
 const StyledDiv = styled.div`
@@ -142,14 +156,9 @@ const StyledText1 = styled.p`
   align-item: center;
   justify-content: center;
 `;
-const Image = styled.img`
-  position: relative;
-  width: 100%;
-  filter: blur(1px);
-  -webkit-filter: blur(1px);
-  padding-left: 10px;
-`;
+
 const Login_1 = styled.div`
+background-color: #CDE990;
   position: absolute;
   display: column;
   align-item: center;
@@ -157,6 +166,27 @@ const Login_1 = styled.div`
 `;
 const Error = styled.span`
 color:red;
+`
+const CircleDiv = styled.div`
+position: absolute;
+background-color: #CCD5AE;
+width: 630px;
+height: 630px;
+border-radius: 50%;
+bottom: -300px;
+left: 20px;
+z-index: -1;
+`
+const CircleDiv2 = styled.div`
+position: absolute;
+background-color: #A4BC92;
+width: 800px;
+height: 800px;
+border-radius: 50%;
+top: -100px;
+right: -200px;
+
+z-index: -1;
 `
 const Login = () => {
   const [username, setUsername] = useState("");
@@ -171,11 +201,19 @@ const Login = () => {
   return (
     <>
       <GlobalStyle />
+      <CircleDiv>
+
+      </CircleDiv>
+      <CircleDiv2>
+
+      </CircleDiv2>
       <StyledFormWrapper>
         <StyledForm>
           <StyledLoginForm>
-            <Image src="https://images.pexels.com/photos/157675/fashion-men-s-individuality-black-and-white-157675.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"></Image>
+            
             <Login_1>
+
+              <StyledHeading1 variant="SignIn">New Here?</StyledHeading1>
               <StyledHeading variant="SignIn">Sign Up</StyledHeading>
               <StyledText1 variant="SignIn">
                 Want to register with Shop Side..? Sign Up
@@ -186,7 +224,7 @@ const Login = () => {
             </Login_1>
           </StyledLoginForm>
           <StyledRegisterForm>
-            <StyledHeading>Create your account</StyledHeading>
+            <StyledHeading3>Sign In</StyledHeading3>
             <StyledDiv>
               <StyledIcon>
                 <CiUser />
@@ -220,6 +258,7 @@ const Login = () => {
           </StyledRegisterForm>
         </StyledForm>
       </StyledFormWrapper>
+      
     </>
   );
 };

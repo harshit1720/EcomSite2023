@@ -15,11 +15,14 @@ import { userRequest,publicRequest } from "../axios";
 import { useNavigate } from 'react-router-dom';
 const KEY = process.env.REACT_APP_STRIPE;
 
-const Container = styled.div``;
+const Container = styled.div`
+
+`;
 
 const Wrapper = styled.div`
   padding: 20px;
   ${mobile({ padding: "10px" })}
+  margin-bottom: 100px; 
 `;
 
 const Title = styled.h1`
@@ -197,13 +200,10 @@ const Cart = () => {
       <Wrapper>
         <Title>YOUR BAG</Title>
         <Top>
-          <Link to="/">
+          <Link to="/products">
             <TopButton>CONTINUE SHOPPING</TopButton>
           </Link>
-          <TopTexts>
-            <TopText>Shopping Bag(2)</TopText>
-            <TopText>Your Wishlist (0)</TopText>
-          </TopTexts>
+          
           <TopButton type="filled">CHECKOUT NOW</TopButton>
         </Top>
         <Bottom>

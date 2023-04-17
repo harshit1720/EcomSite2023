@@ -6,22 +6,42 @@ import { publicRequest } from "../axios.js";
 import { Link } from "react-router-dom";
 
 const Container = styled.div`
- border: 1px solid red;
+  
   padding: 20px;
   display: flex;
 justify-content: center;
   flex-wrap: wrap;
   
   margin-top: 30px;
+  margin-bottom: 100px;
  
   
   align-item:center;
 `;
+
+const TitleDiv = styled.div`
+border-top: 2px solid #DFA67B;
+margin-top: 20px;
+display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 100px;
+  margin-bottom: 60px;
+  
+`
 const Title = styled.h2`
   text-align: center;
-  margin-top: 20px;
-  color: black;
+  position: absolute;
+  color: white;
+  background: #DFA67B;
+  width: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+ 
+
 `;
+
 
 const Cards = () => {
   const [products, setProducts] = useState("");
@@ -35,11 +55,17 @@ const Cards = () => {
 
   return (
     <>
-      <Title>Products</Title>
+      <TitleDiv>
+      
+      <Title>Best Seller</Title>
+
+     
+
+      </TitleDiv>
       <Container>
         
           {products &&
-            products?.data.map((product) => (
+            products?.data.map((product) => (       //slice(0,8) error
               <Link
                 to={`/product/${product._id}`}
                 style={{

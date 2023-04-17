@@ -3,6 +3,7 @@ import styled from "styled-components";
 import { categories } from "../data";
 import { mobile } from "../responsive";
 import CategoryItem from "./CategoryItem";
+import { Link } from "react-router-dom";
 
 const Container = styled.div`
   height: 60%;
@@ -157,8 +158,10 @@ const Categories = () => {
     <>
       <Container>
         <Wrapper>
+            <Link to="/products">
           <Card_men>
             <Card_innermen>
+
               <Image
                 src="https://images.pexels.com/photos/6616676/pexels-photo-6616676.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
                 alt=""
@@ -170,8 +173,11 @@ const Categories = () => {
               </CardBody>
             </Card_innermen>
           </Card_men>
+            </Link>
           <ThreeCards>
             <TwoCards>
+            <Link to="/products">
+
               <Card style={{ cursor: "pointer" }}>
                 <Image
                   src="https://images.pexels.com/photos/62689/pexels-photo-62689.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
@@ -183,6 +189,8 @@ const Categories = () => {
                   <CardDescription  className="card_description">For Men and Women</CardDescription>
                 </CardBody>
               </Card>
+            </Link>
+            <Link >
 
               <Card style={{ cursor: "pointer" }}>
                 <Image
@@ -195,7 +203,9 @@ const Categories = () => {
                   <CardDescription className="card_description">Shoes</CardDescription>
                 </CardBody>
               </Card>
+            </Link>
             </TwoCards>
+            <Link to="/products">
 
             <Women_card>
                 <Image_women
@@ -209,6 +219,7 @@ const Categories = () => {
                 </CardBody>
               
             </Women_card>
+            </Link>            
           </ThreeCards>
         </Wrapper>
       </Container>

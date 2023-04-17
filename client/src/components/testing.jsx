@@ -1,81 +1,77 @@
 import React, { useState } from "react";
 import styled from "styled-components";
-import img1 from "../images/bg1.jpg";
-import img2 from "../images/bg2.jpg";
-import img3 from "../images/bg3.jpg";
+import button from "../images/button.png";
+import { Link } from "react-router-dom";
+const Container = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  margin-bottom: 100px;
+  margin-top: 100px;
+`;
 
-const Testing = () => {
-  const images = [img1, img2, img3];
-  const [currentImage, setCurrentImage] = useState(0);
+const Wrapper = styled.div`
 
-  const handleNext = () => {
-    setCurrentImage((currentImage + 1) % images.length);
-  };
+  height: 350px;
+  width: 90%;
+  display: flex;
+`;
 
-  const handlePrev = () => {
-    setCurrentImage((currentImage + images.length - 1) % images.length);
-  };
+const Image = styled.img`
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 60% 30%;
+`;
+const ImageText = styled.p`
+  position: absolute;
+  background: black;
+  color: white;
+  padding: 5px;
+  font-size: 40px;
+  object-position: 60% 30%;
+  font-weight: 600;
+  margin-left: 13%;
+  margin-top: 4%;
+`;
+const ImageText2 = styled.p`
+  position: absolute;
 
+  font-size: 20px;
+
+  font-weight: 600;
+  margin-left: 5%;
+  margin-top: 9%;
+  letter-spacing: 1em;
+`;
+const Button = styled.button`
+  position: absolute;
+  font-size: 20px;
+  font-weight: 600;
+  margin-left: 16%;
+  margin-top: 12%;
+  border: none;
+  background: none;
+  text-decoration: underline;
+  cursor: pointer;
+`;
+
+const Slider = () => {
   return (
-    <BannerSliderWrapper>
-      <BannerSliderImageWrapper currentImage={currentImage}>
-        {images.map((img, i) => (
-          <BannerSliderImage key={i} src={img} alt={`Banner ${i}`} />
-        ))}
-      </BannerSliderImageWrapper>
-      <BannerSliderControls>
-        <BannerSliderControlButton onClick={handlePrev}>Prev</BannerSliderControlButton>
-        <BannerSliderControlButton onClick={handleNext}>Next</BannerSliderControlButton>
-      </BannerSliderControls>
-    </BannerSliderWrapper>
+    <Container>
+      <Wrapper>
+        <ImageText>#newarrivals</ImageText>
+        <ImageText2>Shop Latest trends</ImageText2>
+        <Link to="/products">
+
+        <Button>Shop now</Button>
+        </Link>
+        <Image src="https://img.freepik.com/free-photo/surprised-happy-girl-pointing-left-recommend-product-advertisement-make-okay-gesture_176420-20191.jpg?w=1060&t=st=1681712042~exp=1681712642~hmac=69d8a671d1167b625225aa4d85c68bbe92a17f6721dc77b9627f9de2f4c1d2ef"></Image>
+      </Wrapper>
+    </Container>
   );
 };
 
-const BannerSliderWrapper = styled.div`
-  position: relative;
-  width: 100%;
-  height: 500px;
-  overflow: hidden;
-`;
-
-const BannerSliderImageWrapper = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 300%;
-  height: 100%;
-  transition: transform 0.5s ease-in-out;
-  transform: ${({ currentImage }) => `translateX(-${currentImage * 33.33}%)`};
-`;
-
-const BannerSliderImage = styled.img`
-  float: left;
-  width: 33.33%;
-  height: 100%;
-`;
-
-const BannerSliderControls = styled.div`
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-`;
-
-const BannerSliderControlButton = styled.button`
-  padding: 10px 20px;
-  font-size: 16px;
-  border-radius: 5px;
-  border: none;
-  background-color: #fff;
-  color: #333;
-  box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.2);
-  margin: 0 10px;
-
-  &:hover {
-    background-color: #333;
-    color: #fff;
-    cursor: pointer;
-  }
-`;
-
-export default Testing;
+export default Slider;

@@ -6,6 +6,7 @@ import axios from "axios"
 import Cards from "./Cards";
 
 const Container = styled.div`
+border: 1px solid red;
     padding: 20px;
     display: flex;
     flex-wrap: wrap;
@@ -47,9 +48,7 @@ const Products = ({cat , filters , sort}) => {
 
   return (
     <Container>
-     <Container>
-      
-    </Container>
+   
     <Cards />
     {/*Array.isArray(products) && products.map((item) => (
       <Product

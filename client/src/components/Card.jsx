@@ -11,6 +11,7 @@ const StyledCard = styled.div`
   margin: 1rem;
   border-radius: 0%;
   cursor: pointer;
+  
 
   :hover {
     scale: 1.05;
@@ -24,22 +25,27 @@ const StyledImage = styled.img`
 `;
 
 const StyledHeading = styled.h2`
+padding-left: 30px;
+padding-right: 30px;
   height: 20px;
   font-size: 0.9rem;
   text-align: center;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: #DFA67B;
 `;
 
 const StyledText = styled.p`
-  color: black;
+  color: #DFA67B;
   text-align: center;
   height: 20px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   margin: 5px;
+  margin-top: 10px;
+  font-weight: 700;
 `;
 
 const StyledRating = styled.div`
@@ -53,12 +59,12 @@ const StyledRating = styled.div`
 const StyledButton = styled.button`
   height: 40px;
   font-weight: bold;
-  background-color: gray;
+  background-color: #DFA67B;
   border: 0;
   cursor: pointer;
   color: white;
   :hover {
-    background: linear-gradient(90deg, #4776e6 0%, #e954e2 75%);
+    background: #FFACAC;
   }
 `;
 
