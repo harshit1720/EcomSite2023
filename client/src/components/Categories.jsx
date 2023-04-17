@@ -166,7 +166,9 @@ const Categories = () => {
               />
               <CardBody>
                 <CardTitle className="card_title">Men Categories</CardTitle>
-                <CardDescription className="card_description">Fashion For Men</CardDescription>
+                <CardDescription className="card_description">
+                  Fashion For Men
+                </CardDescription>
               </CardBody>
             </Card_innermen>
           </Card_men>
@@ -180,7 +182,9 @@ const Categories = () => {
                 />
                 <CardBody>
                   <CardTitle className="card_title">Accessories</CardTitle>
-                  <CardDescription  className="card_description">For Men and Women</CardDescription>
+                  <CardDescription className="card_description">
+                    For Men and Women
+                  </CardDescription>
                 </CardBody>
               </Card>
 
@@ -192,22 +196,25 @@ const Categories = () => {
                 />
                 <CardBody>
                   <CardTitle className="card_title">Shoes Categories</CardTitle>
-                  <CardDescription className="card_description">Shoes</CardDescription>
+                  <CardDescription className="card_description">
+                    Footwears For Men And Women
+                  </CardDescription>
                 </CardBody>
               </Card>
             </TwoCards>
 
             <Women_card>
-                <Image_women
-                  src="https://images.pexels.com/photos/2043590/pexels-photo-2043590.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                  alt=""
-                  className="card_image"
-                />
-                <CardBody>
-                  <CardTitle className="card_title">Women Categories</CardTitle>
-                  <CardDescription className="card_description">Fashion For Women</CardDescription>
-                </CardBody>
-              
+              <Image_women
+                src="https://images.pexels.com/photos/2043590/pexels-photo-2043590.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+                alt=""
+                className="card_image"
+              />
+              <CardBody>
+                <CardTitle className="card_title">Women Categories</CardTitle>
+                <CardDescription className="card_description">
+                  Fashion For Women
+                </CardDescription>
+              </CardBody>
             </Women_card>
           </ThreeCards>
         </Wrapper>
