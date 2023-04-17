@@ -16,7 +16,7 @@ import AddProduct from "./components/AddProduct";
 import Cards from "./components/Cards";
 import Contact from "./pages/Contact";
 import About from "./pages/About";
-import Testing from "./components/Testing";
+import Testing from "./components/testing";
 import { Success } from "./pages/Success";
 import { useSelector } from "react-redux";
 
