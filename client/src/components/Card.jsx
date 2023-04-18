@@ -1,5 +1,5 @@
 import * as React from "react";
-import styled, { createGlobalStyle } from "styled-components";
+import styled from "styled-components";
 
 const CardContainer = styled.div``;
 const StyledCard = styled.div`
@@ -11,7 +11,6 @@ const StyledCard = styled.div`
   margin: 1rem;
   border-radius: 0%;
   cursor: pointer;
-  
 
   :hover {
     scale: 1.05;
@@ -25,19 +24,19 @@ const StyledImage = styled.img`
 `;
 
 const StyledHeading = styled.h2`
-padding-left: 30px;
-padding-right: 30px;
+  padding-left: 30px;
+  padding-right: 30px;
   height: 20px;
   font-size: 0.9rem;
   text-align: center;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #DFA67B;
+  color: #dfa67b;
 `;
 
 const StyledText = styled.p`
-  color: #DFA67B;
+  color: #dfa67b;
   text-align: center;
   height: 20px;
   overflow: hidden;
@@ -59,12 +58,12 @@ const StyledRating = styled.div`
 const StyledButton = styled.button`
   height: 40px;
   font-weight: bold;
-  background-color: #DFA67B;
+  background-color: #dfa67b;
   border: 0;
   cursor: pointer;
   color: white;
   :hover {
-    background: #FFACAC;
+    background: #ffacac;
   }
 `;
 

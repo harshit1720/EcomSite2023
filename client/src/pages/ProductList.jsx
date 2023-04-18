@@ -2,15 +2,13 @@ import React, { useState } from "react";
 import styled from "styled-components";
 import Announcement from "../components/Announcment";
 import Footer from "../components/Footer";
-import  Navbar  from "../components/Navbar";
-import Newsletter from "../components/Newsletter";
+import Navbar from "../components/Navbar";
+
 import Products from "../components/Products";
 import { mobile } from "../responsive";
 import { useLocation } from "react-router-dom";
 
-const Container = styled.div`
-
-`;
+const Container = styled.div``;
 
 const Title = styled.h1`
   margin: 20px;
@@ -53,8 +51,6 @@ const ProductList = () => {
     });
   };
 
-  
-
   return (
     <Container>
       <Announcement />
@@ -90,7 +86,7 @@ const ProductList = () => {
         </Filter>
       </FilterContainer>
       <Products cat={cat} filters={filters} sort={sort} />
-      
+
       <Footer />
     </Container>
   );

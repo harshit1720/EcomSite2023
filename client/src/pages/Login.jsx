@@ -5,7 +5,7 @@ import { AiOutlineMail } from "react-icons/ai";
 import { Link } from "react-router-dom";
 import { login } from "../redux/apiCalls";
 import { useDispatch, useSelector } from "react-redux";
-import Navbar from "../components/Navbar"
+
 const GlobalStyle = createGlobalStyle`
   html{
     height: 100%;
@@ -44,7 +44,7 @@ const StyledForm = styled.form`
   width: 100%;
   display: flex;
   max-width: 750px;
- 
+
   overflow-y: hidden;
   border-radius: 10px;
   box-sizing: border-box;
@@ -64,7 +64,7 @@ const StyledLoginForm = styled.div`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: #CDE990;
+  background-color: #cde990;
 `;
 
 const StyledRegisterForm = styled.form`
@@ -106,7 +106,7 @@ const StyledButton = styled.button`
   box-sizing: border-box;
   cursor: pointer;
 
-  &:disabled{
+  &:disabled {
     color: green;
     cursor: not-allowed;
   }
@@ -119,12 +119,9 @@ const StyledButton2 = styled.button`
   font-size: 18px;
   font-weight: 800;
   cursor: pointer;
-  color: #FFFFE8;
-  
- 
-  
+  color: #ffffe8;
 
-  &:disabled{
+  &:disabled {
     color: green;
     cursor: not-allowed;
   }
@@ -140,19 +137,19 @@ const StyledText = styled.p`
 const StyledHeading = styled.h2`
   font-size: 30px;
   margin: 0 0 10px 0;
-  color: #FFFFE8;
+  color: #ffffe8;
   opacity: 1;
 `;
 const StyledHeading1 = styled.h2`
   font-size: 50px;
   margin: 0 0 10px 0;
-  color: #FFFFE8;
+  color: #ffffe8;
   opacity: 1;
 `;
 const StyledHeading3 = styled.h2`
   font-size: 30px;
   margin: 0 0 10px 0;
-  color: #AACB73;
+  color: #aacb73;
   opacity: 1;
 `;
 const StyledDiv = styled.div`
@@ -176,36 +173,36 @@ const StyledText1 = styled.p`
 `;
 
 const Login_1 = styled.div`
-background-color: #CDE990;
+  background-color: #cde990;
   position: absolute;
   display: column;
   align-item: center;
   justify-content: center;
 `;
 const Error = styled.span`
-color:red;
-`
+  color: red;
+`;
 const CircleDiv = styled.div`
-position: absolute;
-background-color: #CCD5AE;
-width: 630px;
-height: 630px;
-border-radius: 50%;
-bottom: -300px;
-left: 20px;
-z-index: -1;
-`
+  position: absolute;
+  background-color: #ccd5ae;
+  width: 630px;
+  height: 630px;
+  border-radius: 50%;
+  bottom: -300px;
+  left: 20px;
+  z-index: -1;
+`;
 const CircleDiv2 = styled.div`
-position: absolute;
-background-color: #A4BC92;
-width: 800px;
-height: 800px;
-border-radius: 50%;
-top: -100px;
-right: -200px;
+  position: absolute;
+  background-color: #a4bc92;
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  top: -100px;
+  right: -200px;
 
-z-index: -1;
-`
+  z-index: -1;
+`;
 const Login = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -220,19 +217,13 @@ const Login = () => {
   return (
     <>
       <GlobalStyle />
-      
-      <CircleDiv>
 
-      </CircleDiv>
-      <CircleDiv2>
-
-      </CircleDiv2>
+      <CircleDiv></CircleDiv>
+      <CircleDiv2></CircleDiv2>
       <StyledFormWrapper>
         <StyledForm>
           <StyledLoginForm>
-            
             <Login_1>
-
               <StyledHeading1 variant="SignIn">New Here?</StyledHeading1>
               <StyledHeading variant="SignIn">Sign Up</StyledHeading>
               <StyledText1 variant="SignIn">
@@ -276,12 +267,13 @@ const Login = () => {
               ></StyledInput>
             </StyledDiv>
 
-            <StyledButton onClick={handleClick} disabled={isFetching}>Login</StyledButton>
+            <StyledButton onClick={handleClick} disabled={isFetching}>
+              Login
+            </StyledButton>
             {error && <Error>Something went wrong...!</Error>}
           </StyledRegisterForm>
         </StyledForm>
       </StyledFormWrapper>
-      
     </>
   );
 };

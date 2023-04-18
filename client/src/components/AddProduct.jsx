@@ -1,4 +1,4 @@
-import axios, { publicRequest } from "../axios.js";
+import { publicRequest } from "../axios.js";
 import React, { useState } from "react";
 import styled from "styled-components";
 
@@ -67,14 +67,16 @@ const AddProduct = () => {
   const addproduct = (e) => {
     e.preventDefault(); //refresh
 
-    publicRequest.post("/products/add", { title, imgURL, price , desc , cat }).then(() => {
-      setTitle("");
-      setImgURL("");
-      setPrice(0);
-      setDesc("");
-      setCat("");
-
-    }).catch((err)=> console.log(err))
+    publicRequest
+      .post("/products/add", { title, imgURL, price, desc, cat })
+      .then(() => {
+        setTitle("");
+        setImgURL("");
+        setPrice(0);
+        setDesc("");
+        setCat("");
+      })
+      .catch((err) => console.log(err));
   };
   return (
     <Container>
