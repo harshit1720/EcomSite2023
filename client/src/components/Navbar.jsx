@@ -27,6 +27,7 @@ const NavbarWrapper = styled.nav`
   @media (max-width: 704px) {
     flex-direction: column;
     padding: 1rem;
+    
   }
 `;
 
@@ -35,6 +36,7 @@ const NavLinkWrapper = styled.div`
     display: ${(props) => (props.active ? "block" : "none")};
     text-align: center;
     padding: 2rem 0;
+   
   }
 `;
 
