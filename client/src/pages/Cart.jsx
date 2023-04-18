@@ -1,28 +1,24 @@
-import { Add, Remove } from "@material-ui/icons";
 import styled from "styled-components";
-import Announcement from "../components/Announcment";
+
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import { mobile } from "../responsive";
 import { useSelector } from "react-redux";
 
-import logo from "../images/logo.png";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import StripeCheckout from "react-stripe-checkout";
 import { useEffect } from "react";
-import { userRequest,publicRequest } from "../axios";
-import { useNavigate } from 'react-router-dom';
+import { userRequest } from "../axios";
+import { useNavigate } from "react-router-dom";
 const KEY = process.env.REACT_APP_STRIPE;
 
-const Container = styled.div`
-
-`;
+const Container = styled.div``;
 
 const Wrapper = styled.div`
   padding: 20px;
   ${mobile({ padding: "10px" })}
-  margin-bottom: 100px; 
+  margin-bottom: 100px;
 `;
 
 const Title = styled.h1`
@@ -188,11 +184,11 @@ const Cart = () => {
           tokenId: stripeToken.id,
           amount: cart.total * 100,
         });
-        navigate('/success');
+        navigate("/success");
       } catch {}
     };
-    stripeToken && makeRequest()
-  }, [stripeToken,cart.total]);
+    stripeToken && makeRequest();
+  }, [stripeToken, cart.total]);
   return (
     <Container>
       <Navbar />
@@ -203,7 +199,7 @@ const Cart = () => {
           <Link to="/products">
             <TopButton>CONTINUE SHOPPING</TopButton>
           </Link>
-          
+
           <TopButton type="filled">CHECKOUT NOW</TopButton>
         </Top>
         <Bottom>

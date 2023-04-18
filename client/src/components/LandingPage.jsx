@@ -1,4 +1,3 @@
-import SearchIcon from "@material-ui/icons/Search";
 import Badge from "@material-ui/core/Badge";
 import ShoppingCart from "@material-ui/icons/ShoppingCartOutlined";
 import UserIcon from "@material-ui/icons/PersonOutlineOutlined";

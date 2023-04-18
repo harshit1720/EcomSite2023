@@ -1,63 +1,51 @@
 import styled from "styled-components";
-import { popularProducts } from "../data";
-import Product from "./Product";
+
 import { useEffect, useState } from "react";
-import axios from "axios"
+import axios from "axios";
 import Cards from "./Cards";
 
 const Container = styled.div`
-border: 1px solid red;
-    padding: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+  border: 1px solid red;
+  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
 `;
 
-const Products = ({cat , filters , sort}) => {
-  
-    const [products , setProducts] = useState([]);
-    const [filteredProducts , setFilteredProducts] = useState([]);
+const Products = ({ cat, filters, sort }) => {
+  const [products, setProducts] = useState([]);
+  const [filteredProducts, setFilteredProducts] = useState([]);
 
-    useEffect(() => {
-      const getProducts = async () => {
-        try {
-          const res = await axios.get(
-            
-               `http://localhost:8000/api/products?category=${cat}`
-              
-          );
-          setProducts(res.data);
-          console.log(res);
-        } catch (err) {
-          console.log(err)
-        }
-      };
-      getProducts();
-    }, [cat]);
+  useEffect(() => {
+    const getProducts = async () => {
+      try {
+        const res = await axios.get(
+          `http://localhost:8000/api/products?category=${cat}`
+        );
+        setProducts(res.data);
+        console.log(res);
+      } catch (err) {
+        console.log(err);
+      }
+    };
+    getProducts();
+  }, [cat]);
 
-    useEffect(() => {
-      console.log("products", products);
-      
-    
-      
-    
-      
-    
-    }, [products, cat, filters]);
-    
+  useEffect(() => {
+    console.log("products", products);
+  }, [products, cat, filters]);
 
   return (
     <Container>
-   
-    <Cards />
-    {/*Array.isArray(products) && products.map((item) => (
+      <Cards />
+      {/*Array.isArray(products) && products.map((item) => (
       <Product
         item={item}
         key={item._id}
         img={item.img}  // add this line to fetch the img property
       />
     ))*/}
-  </Container>
+    </Container>
   );
 };
 
