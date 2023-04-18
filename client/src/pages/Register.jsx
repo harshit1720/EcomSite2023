@@ -4,6 +4,7 @@ import { CiUser, CiLock } from "react-icons/ci";
 import { AiOutlineMail } from "react-icons/ai";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 const GlobalStyle = createGlobalStyle`
   html{
     height: 100%;
@@ -198,7 +199,7 @@ const Register = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-
+  const navigate = useNavigate();
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -213,6 +214,7 @@ const Register = () => {
       setIsSubmitting(false);
       alert("Registration successful!");
       window.location.reload();
+      navigate("/");
     } catch (error) {
       setIsSubmitting(false);
       setErrorMessage("Something went wrong. Please try again.");
