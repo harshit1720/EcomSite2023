@@ -174,6 +174,24 @@ left: -200px;
 
 z-index: -1;
 `
+const StyledButton2 = styled.button`
+  border: none;
+  background: transparent;
+  margin-top: 20px;
+  text-decoration: underline;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  color: #5C7AEA;
+  
+ 
+  
+
+  &:disabled{
+    color: green;
+    cursor: not-allowed;
+  }
+`;
 const Register = () => {
   return (
     <>
@@ -195,6 +213,9 @@ const Register = () => {
               </StyledText1>
               <Link to="/login">
                 <StyledButton variant="SignIn">Sign In</StyledButton>
+              </Link>
+              <Link to="/">
+                <StyledButton2 variant="SignIn">Home</StyledButton2>
               </Link>
             </Login_1>
           </StyledLoginForm>

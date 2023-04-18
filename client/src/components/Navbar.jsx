@@ -1,259 +1,113 @@
-import SearchIcon from "@material-ui/icons/Search";
-import Badge from "@material-ui/core/Badge";
-import ShoppingCart from "@material-ui/icons/ShoppingCartOutlined";
+import React, { useState } from "react";
+import { FaBars, FaTimes } from "react-icons/fa";
+import { NavLink } from "react-router-dom";
 import styled from "styled-components";
-import React from "react";
-import { mobile } from "../responsive";
-import { InputBase } from "@material-ui/core";
-import { AccountCircle } from "@material-ui/icons";
-import { IconButton } from "@material-ui/core";
-import MenuIcon from "@material-ui/icons/Menu";
-import CloseIcon from "@material-ui/icons/Close";
-import { useState } from "react";
-import { useSelector } from "react-redux";
-import { Link } from "react-router-dom";
-
-const Container = styled.div`
-  height: 70px;
-  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.4);
-  border: 0.5px solid lightgray ${mobile({ height: "50px" })};
+import logo from "../images/logo.png"
+const LogoImg = styled.img`
+  align-self: start;
+  width: 50px;
+  border-radius: 50%;
+ 
 `;
 
-const Wrapper = styled.div`
-  padding: 10px 20px;
+const NavbarWrapper = styled.nav`
   display: flex;
   justify-content: space-between;
   align-items: center;
-
-  ${mobile({ padding: "10px 0px" })}
-`;
-const Left = styled.div`
-  flex: 1;
-  display: flex;
-  align-items: center;
-`;
-const SearchContainer = styled.div`
-  display: flex;
-  width: 300px;
-  align-items: center;
-  background-color: #eaeaea;
-  border-radius: 20px;
-  margin: 0 20px;
-  padding: 0px;
-  border: 0.5px solid lightgray;
-  &:hover {
-    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
+  background: #91C788;
+  padding: 10px;
+  padding-bottom: 20px;
+  position: relative;
+  height: 40px;
+  @media (max-width: 704px) {
+    flex-direction: column;
+    padding: 1rem;
   }
 `;
 
-const SearchInput = styled(InputBase)`
-  border: none;
-  width: 300px;
-  margin-left: 5px;
-  flex: 1;
-
-  ${mobile({ width: "50px" })}
-`;
-const Center = styled.div`
-  flex: 1;
-  text-align: center;
-`;
-const Logo = styled.h1`
-  font-weight: bold;
-  cursor: pointer;
-  ${mobile({ fontSize: "24px" })}
-`;
-const Right = styled.div`
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  ${mobile({ flex: 2, justifyContent: "center" })}
-`;
-
-const MenuItem = styled.div`
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-
-  margin-left: 25px;
-  &:hover {
-    transform: scale(1.1);
+const NavLinkWrapper = styled.div`
+  @media (max-width: 704px) {
+    display: ${(props) => (props.active ? "block" : "none")};
+    text-align: center;
+    padding: 2rem 0;
   }
-  &:hover {
-    color: teal;
-  }
-  ${mobile({ fontSize: "12px", marginLeft: "10px" })}
 `;
 
-const NavLink = styled.a`
-  font-size: 16px;
-  font-weight: bold;
-  color: black;
+const StyledNavLink = styled(NavLink)`
   text-decoration: none;
-  transition: all 0.3s ease;
-
+  transition: 0.2s;
+  color: white;
+  margin-left: 2rem;
+  &:last-child {
+    background: #52734D;
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+    &:hover {
+      color: white;
+    }
+    &.${(props) => props.activeclassname} {
+      color: white;
+    }
+  }
+  &.${(props) => props.activeclassname} {
+    color: #007dfc;
+  }
   &:hover {
-    color: teal;
+    color: #007dfc;
+  }
+  @media (max-width: 704px) {
+    display: block;
+    margin: 2rem auto;
   }
 `;
-const AccountIcon = styled(AccountCircle)`
-  font-size: 35px;
-  font-weight: bold;
-  color: #000000;
-  margin-right: 20px;
 
+const StyledFontAwesomeIcon = styled.div`
+  display: none;
+  position: absolute;
+  right: 20px;
+  top: 13px;
+  color: white;
+  font-size: 1.5rem;
   cursor: pointer;
-  transition: all 0.3s ease;
-
-  &:hover {
-    transform: scale(1.1);
-  }
-  &:hover {
-    color: teal;
-  }
-`;
-const Nav = styled.nav`
-  position: fixed;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  justify-content: space-around;
-  text-align: center;
-  width: 300px;
-  background-color: #f5f2f2e0;
-  color: black;
-  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
-  padding: 0px;
-  z-index: 999;
-
-  transition: transform 0.3s ease-in-out;
-  transform: ${({ open }) => (open ? "translateX(0)" : "translateX(-100%)")};
-`;
-const NavMenu = styled.ul`
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  font-size: 45px;
-`;
-const NavMenuItem = styled.li`
-  margin: 10px 0;
-
-  &:hover {
-    transform: scale(1.1);
-  }
-  &:hover {
-    color: teal;
-  }
-`;
-const IconButtonWrapper = styled.div`
-  color: black;
-  justify-content: right;
-
-  &:hover {
-    color: teal;
+  @media (max-width: 704px){
+    display: block;
   }
 `;
 
-const StyleCloseIcon = styled(CloseIcon)`
-  cursor: pointer;
-`;
-
-const Navbar = () => {
-  const cart = useSelector(state=>state.cart)
-  const quantity = useSelector(state=>state.cart.quantity)
-
-  
-
-
-
-
-
-
-
-
-
-
-  const [open, setOpen] = useState(false);
-
-  const toggleNav = () => {
-    setOpen(!open);
-  };
-
-  
-
+const About = () => {
+  const [active, setActive] = useState(false);
+  const link = [
+    {
+      page: "Home",
+      href: "/",
+    },
+    { page: "About", href: "/about" },
+    { page: "Blog", href: "/blog" },
+    {
+      page: "Services",
+      href: "/services",
+    },
+    { page: "Login", href: "/login" },
+  ];
   return (
-    <Container>
-      <Wrapper>
-        <Left>
-          <IconButtonWrapper>
-            <IconButton onClick={toggleNav}>
-              {open ? <CloseIcon /> : <MenuIcon />}
-            </IconButton>
-          </IconButtonWrapper>
-          <Nav open={open}>
-            <NavMenu>
-              <IconButtonWrapper>
-                <StyleCloseIcon
-                  onClick={() => {
-                    setOpen(false);
-                  }}
-                >
-                  <MenuIcon />
-                </StyleCloseIcon>
-              </IconButtonWrapper>
-              <NavMenuItem>
-                <NavLink href="/">Home</NavLink>
-              </NavMenuItem>
-              <NavMenuItem>
-                <NavLink href="/products">Products</NavLink>
-              </NavMenuItem>
-              <NavMenuItem>
-                <NavLink href="/categories">Categorie</NavLink>
-              </NavMenuItem>
-              <NavMenuItem>
-                <NavLink href="/about">About Us</NavLink>
-              </NavMenuItem>
-              <NavMenuItem>
-                <NavLink href="/contact">Contact Us</NavLink>
-              </NavMenuItem>
-            </NavMenu>
-          </Nav>
-
-          <SearchContainer>
-            <SearchInput placeholder="Search..." />
-            <SearchIcon />
-          </SearchContainer>
-        </Left>
-        <Center>
-          <Link
-            to="/"
-            style={{ textDecoration: "none", outline: "none", color: "black" }}
+    <NavbarWrapper>
+      <LogoImg src={logo} alt="logo" />
+      <StyledFontAwesomeIcon  onClick={() => setActive(!active)}>
+      {active?<FaTimes/>:<FaBars/>}
+        </StyledFontAwesomeIcon>
+      <NavLinkWrapper active={active}>
+        {link.map((link) => (
+          <StyledNavLink
+            activeclassname="active"
+            key={link.page}
+            to={link.href}
           >
-            <Logo>ShopSide</Logo>
-          </Link>
-        </Center>
-
-        <Right>
-          <AccountIcon />
-          <MenuItem>
-            <NavLink href="/register">Register</NavLink>
-          </MenuItem>
-
-          <MenuItem>
-            <NavLink href="/login">Sign</NavLink>
-          </MenuItem>
-          <Link to="/cart">
-            <MenuItem>
-              <Badge badgeContent={quantity} color="primary">
-                <ShoppingCart></ShoppingCart>
-              </Badge>
-            </MenuItem>
-          </Link>
-        </Right>
-      </Wrapper>
-    </Container>
+            {link.page}
+          </StyledNavLink>
+        ))}
+      </NavLinkWrapper>
+    </NavbarWrapper>
   );
 };
 
-export default Navbar;
+export default About;

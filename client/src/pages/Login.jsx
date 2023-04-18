@@ -5,7 +5,7 @@ import { AiOutlineMail } from "react-icons/ai";
 import { Link } from "react-router-dom";
 import { login } from "../redux/apiCalls";
 import { useDispatch, useSelector } from "react-redux";
-
+import Navbar from "../components/Navbar"
 const GlobalStyle = createGlobalStyle`
   html{
     height: 100%;
@@ -44,7 +44,7 @@ const StyledForm = styled.form`
   width: 100%;
   display: flex;
   max-width: 750px;
-  margin: 10px 0;
+ 
   overflow-y: hidden;
   border-radius: 10px;
   box-sizing: border-box;
@@ -105,6 +105,24 @@ const StyledButton = styled.button`
   border-radius: 5px;
   box-sizing: border-box;
   cursor: pointer;
+
+  &:disabled{
+    color: green;
+    cursor: not-allowed;
+  }
+`;
+const StyledButton2 = styled.button`
+  border: none;
+  background: transparent;
+  margin-top: 20px;
+  text-decoration: underline;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  color: #FFFFE8;
+  
+ 
+  
 
   &:disabled{
     color: green;
@@ -201,6 +219,7 @@ const Login = () => {
   return (
     <>
       <GlobalStyle />
+      
       <CircleDiv>
 
       </CircleDiv>
@@ -220,6 +239,9 @@ const Login = () => {
               </StyledText1>
               <Link to="/register">
                 <StyledButton variant="SignIn">Register</StyledButton>
+              </Link>
+              <Link to="/">
+                <StyledButton2 variant="SignIn">Home</StyledButton2>
               </Link>
             </Login_1>
           </StyledLoginForm>

@@ -80,6 +80,14 @@ const router = createBrowserRouter([
     path: "/categories",
     element: <Categories />,
   },
+  {
+    path: "/about",
+    element: <About />,
+  },
+  {
+    path: "/contact",
+    element: <Contact />,
+  },
 ]);
 
 const App = () => {
