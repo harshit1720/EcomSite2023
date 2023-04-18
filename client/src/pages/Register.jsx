@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import styled, { createGlobalStyle, css } from "styled-components";
 import { CiUser, CiLock } from "react-icons/ci";
 import { AiOutlineMail } from "react-icons/ai";
 import { Link } from "react-router-dom";
+import axios from "axios";
 const GlobalStyle = createGlobalStyle`
   html{
     height: 100%;
@@ -56,7 +57,7 @@ const StyledForm = styled.form`
 const StyledLoginForm = styled.div`
   position: relative;
   width: 40%;
-  background-color: #D2DAFF;
+  background-color: #d2daff;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -89,7 +90,7 @@ const StyledInput = styled.input`
 
 const StyledButton = styled.button`
   display: block;
-  background: #5C7AEA;
+  background: #5c7aea;
   color: white;
   font-weight: bold;
   font-size: 0.9rem;
@@ -112,13 +113,13 @@ const StyledText = styled.p`
 const StyledHeading = styled.h2`
   color: ${(props) => (props.variant === "SignIn" ? "white" : "#42c142")};
   margin: 0 0 10px 0;
-  color: #5C7AEA;
+  color: #5c7aea;
   opacity: 1;
 `;
 const StyledHeading1 = styled.h2`
   font-size: 30px;
   margin: 0 0 10px 0;
-  color: #5C7AEA;
+  color: #5c7aea;
   opacity: 1;
 `;
 const StyledDiv = styled.div`
@@ -154,26 +155,26 @@ const Login_1 = styled.div`
   justify-content: center;
 `;
 const CircleDiv = styled.div`
-position: absolute;
-background-color: #B1B2FF;
-width: 630px;
-height: 630px;
-border-radius: 50%;
-bottom: -300px;
-right: -10px;
-z-index: -1;
-`
+  position: absolute;
+  background-color: #b1b2ff;
+  width: 630px;
+  height: 630px;
+  border-radius: 50%;
+  bottom: -300px;
+  right: -10px;
+  z-index: -1;
+`;
 const CircleDiv2 = styled.div`
-position: absolute;
-background-color: #AAC4FF;
-width: 800px;
-height: 800px;
-border-radius: 50%;
-top: -100px;
-left: -200px;
+  position: absolute;
+  background-color: #aac4ff;
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  top: -100px;
+  left: -200px;
 
-z-index: -1;
-`
+  z-index: -1;
+`;
 const StyledButton2 = styled.button`
   border: none;
   background: transparent;
@@ -182,30 +183,49 @@ const StyledButton2 = styled.button`
   font-size: 18px;
   font-weight: 800;
   cursor: pointer;
-  color: #5C7AEA;
-  
- 
-  
+  color: #5c7aea;
 
-  &:disabled{
+  &:disabled {
     color: green;
     cursor: not-allowed;
   }
 `;
 const Register = () => {
+  const [userData, setUserData] = useState({
+    username: "",
+    email: "",
+    password: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setErrorMessage("");
+
+    try {
+      const response = await axios.post(
+        "http://localhost:8000/api/auth/register",
+        userData
+      );
+      console.log(response.data); // log the response data for debugging
+      setIsSubmitting(false);
+      alert("Registration successful!");
+      window.location.reload();
+    } catch (error) {
+      setIsSubmitting(false);
+      setErrorMessage("Something went wrong. Please try again.");
+    }
+  };
   return (
     <>
       <GlobalStyle />
-      <CircleDiv>
-
-      </CircleDiv>
-      <CircleDiv2>
-
-      </CircleDiv2>
+      <CircleDiv></CircleDiv>
+      <CircleDiv2></CircleDiv2>
       <StyledFormWrapper>
         <StyledForm>
           <StyledLoginForm>
-            
             <Login_1>
               <StyledHeading1 variant="SignIn">Welcome Back!</StyledHeading1>
               <StyledText1 variant="SignIn">
@@ -227,8 +247,10 @@ const Register = () => {
               </StyledIcon>
               <StyledInput
                 type="text"
-                name="first_name"
-                placeholder="Name"
+                name="username"
+                placeholder="username"
+                onChange={(e) =>
+                  setUserData({ ...userData, username: e.target.value })}
               ></StyledInput>
             </StyledDiv>
 
@@ -236,20 +258,33 @@ const Register = () => {
               <StyledIcon>
                 <AiOutlineMail />
               </StyledIcon>
-              <StyledInput type="email" placeholder="Email"></StyledInput>
+              <StyledInput type="email"
+                name="email"
+                placeholder="Email"
+                value={userData.email}
+                onChange={(e) =>
+                  setUserData({ ...userData, email: e.target.value })
+                }></StyledInput>
             </StyledDiv>
 
             <StyledDiv>
               <StyledIcon>
                 <CiLock />
               </StyledIcon>
-              <StyledInput type="password" placeholder="Password"></StyledInput>
+              <StyledInput type="password"
+                name="password"
+                placeholder="Password"
+                value={userData.password}
+                onChange={(e) =>
+                  setUserData({ ...userData, password: e.target.value })
+                }></StyledInput>
             </StyledDiv>
             <StyledText>
               By creating an account, I consent to the processing of my personal
               data in accordance with the <b>PRIVACY POLICY</b>
             </StyledText>
-            <StyledButton>Register</StyledButton>
+            <StyledButton onClick={handleSubmit} disabled={isSubmitting}>Register</StyledButton>
+            {errorMessage && <p>{errorMessage}</p>}
           </StyledRegisterForm>
         </StyledForm>
       </StyledFormWrapper>
