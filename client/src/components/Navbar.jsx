@@ -2,7 +2,12 @@ import React, { useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
 import styled from "styled-components";
+import Badge from "@material-ui/core/Badge";
+import ShoppingCart from "@material-ui/icons/ShoppingCartOutlined";
 import logo from "../images/logo.png"
+
+import { useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 const LogoImg = styled.img`
   align-self: start;
   width: 50px;
@@ -41,6 +46,7 @@ const StyledNavLink = styled(NavLink)`
   &:last-child {
     background: #52734D;
     padding: 0.5rem 1rem;
+    margin-right: 10px;
     border-radius: 30px;
     &:hover {
       color: white;
@@ -75,6 +81,8 @@ const StyledFontAwesomeIcon = styled.div`
 `;
 
 const About = () => {
+  const cart = useSelector(state=>state.cart)
+  const quantity = useSelector(state=>state.cart.quantity)
   const [active, setActive] = useState(false);
   const link = [
     {
@@ -87,7 +95,7 @@ const About = () => {
       page: "Services",
       href: "/services",
     },
-    { page: "Login", href: "/login" },
+   
   ];
   return (
     <NavbarWrapper>
@@ -104,7 +112,14 @@ const About = () => {
           >
             {link.page}
           </StyledNavLink>
+          
         ))}
+        <Link to="/cart">
+
+        <Badge badgeContent={quantity} color="primary">
+                <ShoppingCart style={{marginLeft: "10px", marginRoght: "10px" , color: "white"}}> </ShoppingCart>
+              </Badge>
+        </Link>
       </NavLinkWrapper>
     </NavbarWrapper>
   );
