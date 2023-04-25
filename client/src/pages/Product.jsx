@@ -1,88 +1,144 @@
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
-import { Rating } from "@material-ui/lab";
 
 import Navbar from "../components/Navbar";
+import { useNavigate } from 'react-router-dom';
 import { useLocation } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { listProductDetails } from "../Redux/Actions/ProductActions.js";
+import { Rating } from "../components/Rating";
 
-import { publicRequest } from "../axios";
-import { addProduct } from "../redux/cartRedux";
-import { useDispatch } from "react-redux";
-import {mobile } from "../responsive"
-
-const Container = styled.div`
-  display: flex;
-  margin-top: 50px;
-  margin-bottom: 50px;
-  margin-left: 50px;
-  width: 900px;
-  
-  justify-content: space-between;
-  ${mobile({ padding: "10px", flexDirection: "column" })}
-`;
-
-const LeftSection = styled.div`
-  display: flex;
-
-  align-items: center;
-  margin-right: 50px;
-`;
-
-const MainImage = styled.img`
-  height: 400px;
-  margin-bottom: 20px;
-  margin-left: 2rem;
-  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
-  &:hover {
-    transform: scale(1.1);
-  }
-`;
-
-const SubImagesContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  margin-left: 1rem;
-  border: 1 solid lightgray;
-  &:hover {
-    transform: scale(1.1);
-  }
-`;
-
-const SubImage = styled.img`
-  padding: 10px;
-  width: 100px;
-  height: 90px;
-  margin-left: 1rem;
-  margin-right: 10px;
-  cursor: pointer;
+const StyledImage = styled.img`
+  max-height: 400px;
+  padding: 1rem;
+  width: 100%;
   object-fit: contain;
+`;
 
-  &:last-child {
-    margin-right: 0;
+const ImageItem = styled.img`
+  width: 100px;
+  display: block;
+  cursor: pointer;
+  &:hover {
+    opacity: 0.8;
   }
 `;
 
-const RightSection = styled.div`
-  flex: 1;
+const CardWrapper = styled.div`
+  max-width: 1100px;
+  padding-top: 50px;
+  margin: 0 auto;
+`;
+
+const Card = styled.div`
+  @media screen and (min-width: 992px) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 1.5rem;
+  }
+`;
+
+const LeftContainer = styled.div`
+  margin-top: 2rem;
+`;
+const RightContainer = styled.div`
+  padding: 2rem 1rem;
+  margin-top: 2rem;
+`;
+
+const ImageDisplay = styled.div`
+  display: flex;
+  justify-content: center;
+  position: relative;
+  transition: all 0.5s ease;
+`;
+
+const ImageSelect = styled.div`
   display: grid;
-  padding: 70px;
-  flex-direction: column;
-  margin-top: 10px;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 0.5rem;
+  margin: 0.5rem;
 `;
 
-const ProductName = styled.h1`
-  margin-bottom: 20px;
+const ProductRating = styled.div`
+  color: #ffc107;
 `;
 
-const ProductPrice = styled.h2`
-  margin-bottom: 20px;
+const ProductPrice = styled.div`
+  margin: 1rem 0;
+  font-size: 1rem;
+  font-weight: 700;
+  p {
+    margin: 0.5rem 0;
+  }
+  span {
+    color: #f64749;
+    margin-left: 5px;
+  }
+`;
+const ProductDetail = styled.div`
+  margin: 2rem 0;
+  h2 {
+    text-transform: capitalize;
+    color: #12263a;
+    padding-bottom: 0.6rem;
+  }
+  p {
+    font-size: 0.9rem;
+    padding: 0.3rem;
+    opacity: 0.8;
+  }
+  ul li {
+    margin: 0;
+    list-style: none;
+    background: url() left center no-repeat;
+    background-size: 18px;
+    padding-left: 1.7rem;
+    margin: 0.4rem 0;
+    font-weight: 600;
+    opacity: 0.9;
+  }
+  ul li span {
+    font-weight: 400;
+  }
 `;
 
-const ProductDescription = styled.p`
-  width: 700px;
-  margin-bottom: 20px;
-  padding-bottom: 20px;
-  text-align: justify;
+const PurchaseInfo = styled.div`
+  input {
+    width: 60px;
+    border: 1.5px solid #ddd;
+    border-radius: 25px;
+    text-align: center;
+    padding: 0.45rem 0.8rem;
+    outline: 0;
+    margin-right: 0.2rem;
+    margin-bottom: 1rem;
+  }
+  button {
+    background: #08a3f4;
+    cursor: pointer;
+    color: #fff;
+    border: 2px solid #08a3f4;
+    height: 36px;
+    text-align: center;
+    padding: 0.45rem 0.8rem;
+    outline: 0;
+    margin-right: 0.2rem;
+    margin-bottom: 1rem;
+    &:hover {
+      background-color: #fff;
+      color: #08a3f4;
+    }
+  }
+`;
+
+const ProductTitle = styled.h2`
+  font-size: 3rem;
+  text-transform: capitalize;
+  font-weight: 700;
+  position: relative;
+  color: #12263a;
+  margin: 1rem 0;
 `;
 
 const QantityButtonContainer = styled.div`
@@ -93,7 +149,7 @@ const QuantityContainer = styled.div`
   align-items: center;
   margin-bottom: 20px;
   border: 1px solid gray;
-  width: 180px;
+  width: 120px;
   padding-left: 10px;
   height: 50px;
 `;
@@ -103,113 +159,149 @@ const QuantityLabel = styled.span`
   font-weight: 100;
 `;
 
-const QuantityButton = styled.button`
-  background: white;
-  border: none;
-  color: teal;
-  font-size: 20px;
-  font-weight: bold;
-  height: 40px;
-  width: 40px;
-  margin: 0 5px;
-  cursor: pointer;
 
-  &:hover {
-    background-color: teal;
-    color: white;
-    border-radius: 50%;
-  }
-`;
+const ProductDetails = () => {
+  const [image, setImage] = useState(1);
+  const setImageState = (index) => {
+    setImage(index);
+  };
 
-const QuantityValue = styled.span`
-  font-size: 20px;
-  font-weight: 200;
-  margin: 0 10px;
-`;
+  const navigate = useNavigate();
 
-const AddToCartButton = styled.button`
-  background: linear-gradient(90deg, #4776e6 0%, #e954e2 75%);
-
-  border: none;
-  color: #fff;
-  font-size: 15px;
-  margin-left: 1rem;
-  height: 50px;
-  width: 150px;
-
-  cursor: pointer;
-
-  &:hover {
-    background: black;
-    border: 1px solid #333;
-  }
-`;
-
-const Product = () => {
-  const [quantity, setQuantity] = useState(1);
-
+  const [qty, setQty] = useState(1);
   const location = useLocation();
   const id = location.pathname.split("/")[2];
+  
 
-  const [product, setProduct] = useState({});
-  const dispatch = useDispatch();
+  const dispatch = useDispatch(1);
+
+  const productDetails = useSelector((state) => state.productDetails);
+  const { loading, error, product } = productDetails;
+
   useEffect(() => {
-    const getProduct = async () => {
-      try {
-        const res = await publicRequest.get("/products/find/" + id);
-        setProduct(res.data.product);
-      } catch (err) {}
-    };
-    getProduct();
-  }, [id]);
+    dispatch(listProductDetails(id));
+  }, [dispatch, id]);
 
-  const handleQuantity = (type) => {
-    if (type === "des") {
-      quantity > 1 && setQuantity(quantity - 1);
-    } else {
-      setQuantity(quantity + 1);
-    }
-  };
+ 
+//loading
+  useEffect(() => {
+    dispatch(listProductDetails(id));
+  }, [dispatch]);
 
-  const handleClick = () => {
-    dispatch(addProduct({ ...product, quantity}));
-  };
+  if (loading) {
+    return <p>Loading...</p>;
+  }
+
+  if (error) {
+    return <p>Error: {error}</p>;
+  }
+const AddToCartHandle =(e) => {
+  e.preventDefault()
+  navigate(`/cart/${id}?qty=${qty}`)
+
+}
   return (
     <>
       <Navbar />
-      <Container>
-        <LeftSection>
-          <SubImagesContainer>
-            <SubImage src={product.imgURL} alt="Sub Image" />
-            <SubImage src={product.imgURL} alt="Sub Image" />
-            <SubImage src={product.imgURL} alt="Sub Image" />
-          </SubImagesContainer>
-          <MainImage src={product.imgURL} alt="Product Image" />
-        </LeftSection>
-        <RightSection>
-          <Rating name="rating" value={4} max={5}></Rating>
-          <ProductName>{product.title}</ProductName>
 
-          <ProductPrice>Rs: {product.price}</ProductPrice>
+      <CardWrapper>
+        <Card>
+          <LeftContainer>
+            <ImageDisplay>
+              {image === 1 && (
+                <StyledImage src={product.image} alt="shoes"></StyledImage>
+              )}
+              {image === 2 && (
+                <StyledImage src={product.image} alt="shoes"></StyledImage>
+              )}
+              {image === 3 && (
+                <StyledImage src={product.image} alt="shoes"></StyledImage>
+              )}
+              {image === 4 && (
+                <StyledImage src={product.image} alt="shoes"></StyledImage>
+              )}
+            </ImageDisplay>
 
-          <ProductDescription>{product.desc}</ProductDescription>
-          <QantityButtonContainer>
-            <QuantityContainer>
-              <QuantityLabel>Qnt:</QuantityLabel>
-              <QuantityButton onClick={() => handleQuantity("des")}>
-                -
-              </QuantityButton>
-              <QuantityValue>{quantity}</QuantityValue>
-              <QuantityButton onClick={() => handleQuantity("inc")}>
-                +
-              </QuantityButton>
-            </QuantityContainer>
-            <AddToCartButton onClick={handleClick}>Add to Cart</AddToCartButton>
-          </QantityButtonContainer>
-        </RightSection>
-      </Container>
+            <ImageSelect>
+              <ImageItem
+                src={product.image}
+                onClick={() => setImageState(1)}
+              ></ImageItem>
+              <ImageItem
+                src={product.image}
+                onClick={() => setImageState(2)}
+              ></ImageItem>
+              <ImageItem
+                src={product.image}
+                onClick={() => setImageState(3)}
+              ></ImageItem>
+              <ImageItem
+                src={product.image}
+                onClick={() => setImageState(4)}
+              ></ImageItem>
+            </ImageSelect>
+          </LeftContainer>
+
+          <RightContainer>
+            <ProductTitle>{product.name}</ProductTitle>
+
+            <ProductRating></ProductRating>
+            <ProductPrice>
+              <p>
+                 Price:<span>RS {product.price}</span>
+              </p>
+              {product.countInStock > 0 ? (
+              <span>In Stock</span>
+            ) : (
+              <span>Unavailable</span>
+            )}
+            </ProductPrice>
+            <ProductRating>
+            Reviews{" "}
+            <Rating
+              style={{ marginright: "10px" }}
+              value={product.rating}
+              text={`${product.numReviews} reviews`}
+            />
+          </ProductRating>
+            <ProductDetail>
+              <h2>About this item: </h2>
+              <p>
+              {product.description}
+              </p>
+              {product.countInStock > 0 ? (
+            <QantityButtonContainer>
+              <QuantityContainer>
+                <QuantityLabel>Qnt:</QuantityLabel>
+                <select value={qty} onChange={(e) => setQty(e.target.value)}
+                  style={{
+                    marginLeft: "20px",
+                    padding: "10px",
+                    border: "none",
+                    cursor: "pointer"
+                  }}
+                >
+                  {[...Array(product.countInStock).keys()].map((x) => (
+                    <option key={x + 1} value={x + 1}>
+                      {x + 1}
+                    </option>
+                  ))}
+                </select>
+              </QuantityContainer>
+              <PurchaseInfo>
+              <button onClick={AddToCartHandle}>Add To Cart</button>
+            </PurchaseInfo>
+            </QantityButtonContainer>
+          ) : null}
+             
+            </ProductDetail>
+
+            
+          </RightContainer>
+        </Card>
+      </CardWrapper>
     </>
   );
 };
 
-export default Product;
+export default ProductDetails;

@@ -1,225 +1,191 @@
 import React from "react";
 import styled from "styled-components";
-import { FaInstagram, FaFacebook, FaLinkedin } from "react-icons/fa";
-import { TextField, Button } from "@material-ui/core";
-import logo from "../images/logo.png";
-
-const FooterContainer = styled.div`
-height: 350px;
-  background-color: #f3deba;
-  padding: 30px;
-  color: #a9907e;
+import { FaInstagram, FaFacebook, FaLinkedin, FaTwitter } from "react-icons/fa";
+const FooterContainer = styled.footer`
+  background-color: black;
+  padding: 40px 0;
+  color: white;
+`;
+const Title = styled.p`
+  font-size: 30px;
+  font-weight: 700;
+  color: #08a3f4;
+`;
+const FooterWrapper = styled.div`
   display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction : column;
-`;
-const Wrapper = styled.div`
-  background-color: #f3deba;
-  padding: 30px;
-  height: 350px;
-  width: 900px;
-`;
-
-const Image = styled.img`
-box-shadow: 0px -4px 8px 0px rgba(0,0,0,0.75);
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  position: absolute;
-`;
-const Imagediv = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: white;
 `;
 
-const FooterLinks = styled.div`
-  display: flex;
+const FooterSection = styled.div`
+  margin-right: 50px;
+  &:last-of-type {
+    margin-right: 0;
+  }
+`;
+
+const SectionHeading = styled.h4`
   text-align: center;
-  justify-content: space-around;
-  margin-top: 20px;
+  font-size: 20px;
+  font-weight: 400;
   margin-bottom: 20px;
-  text-transform: uppercase;
+  color: #08a3f4;
 `;
 
-const FooterLink = styled.a`
-  text-decoration: none;
-  color: #a9907e;
-  font-weight: bold;
-  margin-right: 20px;
+const SectionLinkList = styled.ul`
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: white;
+  text-align: center;
+`;
+
+const SectionLink = styled.li`
+  margin-bottom: 10px;
+  color: white;
+  font-weight: 300;
+  font-stretch: normal;
+  font-size: 15px;
+  line-height: 30px;
+  font-family: Poppins, sans-serif;
   cursor: pointer;
   &:hover {
+    color: #08a3f4;
     transform: scaleX(1.1);
   }
 `;
 
-const FooterInfo = styled.div`
-  display: flex;
-  margin-top: 30px;
-  justify-content: space-between;
-  margin-bottom: 20px;
+const LocationSubtitle = styled.p`
+  font-weight: 300;
+  font-stretch: normal;
+  font-size: 16px;
+  line-height: 30px;
+  font-family: Poppins, sans-serif;
+
+  color: white;
 `;
 
-const FooterInfoSection = styled.div`
-  width: 30%;
-  margin-top: 5px;
-  margin-bottom: 5px;
-`;
-
-const FooterInfoTitle = styled.h3`
-  font-size: 18px;
-  font-weight: bold;
-  margin-bottom: 10px;
-  text-align: center;
-  text-transform: uppercase;
-  color: #a9907e;
-`;
-
-const FooterInfoText = styled.p`
+const CopyrightText = styled.p`
   font-size: 14px;
-  text-align: center;
+  margin: 0;
+  color: white;
+  margin-top: 2rem;
 `;
 
-const FooterIcons = styled.div`
+const SocialIconList = styled.ul`
+  list-style: none;
   display: flex;
-  font-size: 30px;
+  margin: 0;
+  padding: 0;
   justify-content: center;
-  align-items: center;
-  margin-top: 20px;
-  margin-bottom: 20px;
+  color: white;
+  margin-top: 2rem;
 `;
 
-const FooterIcon = styled.a`
-  margin-right: 20px;
-  color: black;
+const SocialIcon = styled.li`
+  margin-right: 10px;
+  color: #08a3f4;
+  cursor: pointer;
   &:hover {
-    transform: scale(1.1);
+    color: white;
   }
 `;
 
-const FooterInputContainer = styled.div`
-  display: flex;
-  justify-content: center;
-`;
-
-const FooterInput = styled(TextField)`
-  && {
-    margin-right: 10px;
+const TextLink = styled.a`
+  font-size: 14px;
+  font-family: Poppins, sans-serif;
+  margin-top: 2rem;
+  margin-left: 20px;
+  color: white;
+  text-decoration: none;
+  &:hover {
+    color: #08a3f4;
   }
 `;
-
-const FooterButton = styled(Button)`
-  && {
-    background-color: #a9907e;
-    color: #fff;
-    &:hover {
-      background-color: #675d50;
-    }
-  }
-`;
-const FooterCopyRight = styled.div`
-  font-size: 15px;
-  font-weight: 400;
-  font-family: sans-serif;
-  text-align: center;
-  margin-top: 20px;
-  margin-bottom: 20px;
-`;
-
-const BottomFoot = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`;
-const BottomText = styled.p`
-font-weight: 400;
-font-size: 40px;
-margin-right: 30px;
-font-family: 'Sacramento', cursive;
-`
 
 const Footer = () => {
   return (
-    <>
-      <FooterContainer>
-          <Imagediv>
-            <Image src={logo} />
-          </Imagediv>
-        <Wrapper>
-          <hr style={{ borderColor: "#675D50" }} />
-          <FooterLinks>
-            <FooterLink href="#">Home</FooterLink>
-            <hr style={{ borderColor: "#675D50" }} />
-            <FooterLink href="#">Products</FooterLink>
-           
-            <FooterLink href="#"> </FooterLink>
-            
-            <FooterLink href="#">FAQ</FooterLink>
-            <hr style={{ borderColor: "#675D50" }} />
-            <FooterLink href="#">Contact Us</FooterLink>
-          </FooterLinks>
-          <hr style={{ borderColor: "#675D50" }} />
-          <FooterInfo>
-            <FooterInfoSection>
-              <FooterInfoTitle>Information</FooterInfoTitle>
-              <FooterInfoText>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                dapibus, nibh a luctus dictum, leo odio eleifend ipsum, sed
-                vulputate quam sem id orci.
-              </FooterInfoText>
-            </FooterInfoSection>
-            <hr style={{ borderColor: "#675D50" }} />
-            <FooterInfoSection>
-              <FooterInfoTitle>About</FooterInfoTitle>
-              <FooterInfoText>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                dapibus, nibh a luctus dictum, leo odio eleifend ipsum, sed
-                vulputate quam sem id orci.
-              </FooterInfoText>
-            </FooterInfoSection>
-            <hr style={{ borderColor: "#675D50" }} />
-            <FooterInfoSection>
-              <FooterInfoTitle>Contact</FooterInfoTitle>
-              <FooterInfoText style={{width: "200px" , height: "50px",marginLeft: "35px"}}>
-                Phone: +919999999999
-                Address: Location
-              </FooterInfoText>
-            </FooterInfoSection>
-          </FooterInfo>
-          <hr style={{ borderColor: "#675D50" }} />
-          <BottomFoot>
-          <BottomText>
-          Let's Connect
-</BottomText>
-            <FooterIcons>
-              <FooterIcon href="#">
-                <FaInstagram style={{ height: "25px", width: "25px" }} />
-              </FooterIcon>
-              <FooterIcon href="#">
-                <FaFacebook style={{ height: "25px", width: "25px" }} />
-              </FooterIcon>
-              <FooterIcon href="#">
-                <FaLinkedin style={{ height: "25px", width: "25px" }} />
-              </FooterIcon>
-            </FooterIcons>
-            <FooterInputContainer>
-              <FooterInput
-                id="email-input"
-                label="Enter your email"
-                variant="outlined"
-                size="small"
-              />
-              <FooterButton variant="contained">Send</FooterButton>
-            </FooterInputContainer>
-          
-          </BottomFoot>
-        </Wrapper>
-      </FooterContainer>
-      <FooterCopyRight>
-        Copyright © 2023 ShopSide. All Rights Reserved.
-      </FooterCopyRight>
-    </>
+    <FooterContainer>
+      <FooterWrapper>
+        <FooterSection>
+          <Title>ShopSide</Title>
+          <LocationSubtitle>
+            <h2
+              style={{
+                color: "#08a3f4",
+                marginTop: "2rem",
+                marginBottom: "1rem",
+                fontWeight: 400,
+              }}
+            >
+              Location
+            </h2>
+            Mumbai Vakola, <br /> Santacruz, Mumbai, MH - 400055 <br /> Indore
+            Scheme No. 71, <br /> Gumasta Nagar, Indore, MP- 452009
+          </LocationSubtitle>
+        </FooterSection>
+        <FooterSection>
+          <SectionHeading>Quick Links</SectionHeading>
+          <SectionLinkList>
+            <SectionLink>Home</SectionLink>
+            <SectionLink>Product</SectionLink>
+            <SectionLink>Categories</SectionLink>
+            <SectionLink>Product List</SectionLink>
+          </SectionLinkList>
+        </FooterSection>
+        <FooterSection>
+          <SectionHeading>Top Products</SectionHeading>
+          <SectionLinkList>
+            <SectionLink>Men</SectionLink>
+            <SectionLink>Women</SectionLink>
+            <SectionLink>Kids</SectionLink>
+            <SectionLink>All Products</SectionLink>
+          </SectionLinkList>
+        </FooterSection>
+        <FooterSection>
+          <SectionHeading>Services</SectionHeading>
+          <SectionLinkList>
+            <SectionLink>Return Policy</SectionLink>
+            <SectionLink>Fast Delivery</SectionLink>
+            <SectionLink>Security</SectionLink>
+            <SectionLink>Safe Payment</SectionLink>
+          </SectionLinkList>
+        </FooterSection>
+        <FooterSection>
+          <SectionHeading>Contact</SectionHeading>
+          <SectionLinkList>
+            <SectionLink>Email: shopside@gmail.com</SectionLink>
+            <SectionLink>Mob: +91 9999999999</SectionLink>
+            <SectionLink>Social Networks</SectionLink>
+            <SectionLink>Address Location</SectionLink>
+          </SectionLinkList>
+        </FooterSection>
+      </FooterWrapper>
+      <FooterWrapper>
+        <CopyrightText>
+          Copyright © 2023 ShopSide. All Rights Reserved.
+        </CopyrightText>
+        <SocialIconList>
+          <SocialIcon>
+            <FaInstagram style={{ height: "25px", width: "25px" }} />
+          </SocialIcon>
+          <SocialIcon>
+            <FaFacebook style={{ height: "25px", width: "25px" }} />
+          </SocialIcon>
+          <SocialIcon>
+            <FaLinkedin style={{ height: "25px", width: "25px" }} />
+          </SocialIcon>
+          <SocialIcon>
+            <FaTwitter style={{ height: "25px", width: "25px" }} />
+          </SocialIcon>
+        </SocialIconList>
+        <TextLink href="#">Terms and Conditions | Privacy and Policy</TextLink>
+      </FooterWrapper>
+    </FooterContainer>
   );
 };
 

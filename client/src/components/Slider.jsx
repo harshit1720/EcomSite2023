@@ -6,9 +6,12 @@ import { sliderItems } from "../data";
 import { mobile } from "../responsive";
 
 const Container = styled.div`
-  max-width: 1400px; 
-margin: auto;
-width: 100%;
+  margin-top: 4rem;
+  width: 100%;
+  height: 70vh;
+  display: flex;
+  position: relative;
+  overflow: hidden;
   ${mobile({ display: "none" })}
 `;
 
@@ -44,34 +47,10 @@ const ImgContainer = styled.div`
 `;
 
 const Image = styled.img`
-  height: 90%;
+  height: 70vh;
+  width: 100%;
 `;
 
-const InfoContainer = styled.div`
-  flex: 1;
-  padding: 50px;
-`;
-
-const Title = styled.h1`
-  font-size: 70px;
-`;
-
-const Desc = styled.p`
-  margin: 50px 0px;
-  font-size: 20px;
-  font-weight: 500;
-  letter-spacing: 3px;
-`;
-
-const Button = styled.button`
-  padding: 10px;
-  font-size: 20px;
-  background-color: transparent;
-  cursor: pointer;
-  &:hover {
-    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.9);
-  }
-`;
 const Slide = styled.div`
   width: 100vw;
   height: 100vh;
@@ -101,11 +80,6 @@ export const Slider = () => {
             <ImgContainer>
               <Image src={item.img} />
             </ImgContainer>
-            <InfoContainer>
-              <Title>{item.title}</Title>
-              <Desc>{item.desc}</Desc>
-              <Button>SHOW NOW</Button>
-            </InfoContainer>
           </Slide>
         ))}
       </Wrapper>

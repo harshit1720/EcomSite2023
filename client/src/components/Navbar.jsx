@@ -1,130 +1,153 @@
-import React, { useState } from "react";
-import { FaBars, FaTimes } from "react-icons/fa";
-import { NavLink } from "react-router-dom";
 import styled from "styled-components";
-import Badge from "@material-ui/core/Badge";
-import ShoppingCart from "@material-ui/icons/ShoppingCartOutlined";
-import logo from "../images/logo.png"
-
+import { Badge, IconButton } from "@mui/material";
+import {
+  PersonOutline,
+  ShoppingBagOutlined,
+  MenuOutlined,
+  SearchOutlined,
+} from "@mui/icons-material";
 import { useSelector } from "react-redux";
-import { Link } from "react-router-dom";
-const LogoImg = styled.img`
-  align-self: start;
-  width: 50px;
-  border-radius: 50%;
- 
+
+import { useNavigate } from "react-router-dom";
+
+const NavbarWrapper = styled.div`
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 60px;
+  background-color: white;
+  color: black;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+`;
+const SearchBar = styled.input`
+  position: relative;
+  width: 15px;
+  height: 15px;
+  border-radius: 20px;
+  padding: 10px;
+  transition-duration: 500ms;
+  background-repeat: no-repeat;
+  font-size: 15px;
+  cursor: "pointer";
+  color: white;
+  border: 1px solid gray;
+  overflow: hidden;
+  background-size: 22px;
+  background: black no-repeat transparent;
+  background-position: 45% 50%;
+
+  &:hover {
+    border: "2px solid #08a3f4";
+    background-size: "22px";
+    background-position: "45% 50%";
+  }
+
+  &:focus {
+    width: 200px;
+
+    padding-left: 40px;
+    color: black;
+    border: 1px solid #08a3f4;
+    outline: none;
+    background-color: #fcf7f7;
+    background-size: 22px;
+    background: no-repeat;
+    background-position: 40% 50%;
+  }
 `;
 
-const NavbarWrapper = styled.nav`
+const Brand = styled.div`
+  font-size: 30px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #08a3f4;
+`;
+
+const BrandName = styled.span`
+  color: black;
+`;
+
+const NavButtonWrapper = styled.div`
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  background: #91C788;
-  padding: 10px;
-  padding-bottom: 20px;
-  position: relative;
-  height: 40px;
-  @media (max-width: 704px) {
-    flex-direction: column;
-    padding: 1rem;
-    
-  }
+  column-gap: 20px;
+  z-index: 2;
 `;
 
-const NavLinkWrapper = styled.div`
-  @media (max-width: 704px) {
-    display: ${(props) => (props.active ? "block" : "none")};
-    text-align: center;
-    padding: 2rem 0;
-   
-  }
-`;
-
-const StyledNavLink = styled(NavLink)`
-  text-decoration: none;
-  transition: 0.2s;
-  color: white;
-  margin-left: 2rem;
-  &:last-child {
-    background: #52734D;
-    padding: 0.5rem 1rem;
-    margin-right: 10px;
-    border-radius: 30px;
-    &:hover {
-      color: white;
-    }
-    &.${(props) => props.activeclassname} {
-      color: white;
-    }
-  }
-  &.${(props) => props.activeclassname} {
-    color: #007dfc;
-  }
+const NavIconButton = styled(IconButton)`
+  color: black;
   &:hover {
-    color: #007dfc;
-  }
-  @media (max-width: 704px) {
-    display: block;
-    margin: 2rem auto;
+    cursor: pointer;
+    color: #08a3f4;
+    transform: scale(1.1);
   }
 `;
 
-const StyledFontAwesomeIcon = styled.div`
-  display: none;
-  position: absolute;
-  right: 20px;
-  top: 13px;
-  color: white;
-  font-size: 1.5rem;
-  cursor: pointer;
-  @media (max-width: 704px){
-    display: block;
+const NavBadge = styled(Badge)`
+  &:hover {
+    cursor: pointer;
+    color: #08a3f4;
+    transform: scale(1.1);
+  }
+
+  & .MuiBadge-badge {
+    right: 5px;
+    top: 5px;
+    padding: 0 4px;
+    height: 14px;
+    min-width: 13px;
   }
 `;
 
-const About = () => {
-  const cart = useSelector(state=>state.cart)
-  const quantity = useSelector(state=>state.cart.quantity)
-  const [active, setActive] = useState(false);
-  const link = [
-    {
-      page: "Home",
-      href: "/",
-    },
-    { page: "About", href: "/about" },
-    { page: "Blog", href: "/blog" },
-    {
-      page: "Services",
-      href: "/services",
-    },
-   
-  ];
+const Navbar = () => {
+  const navigate = useNavigate();
+  const cart = useSelector((state) => state.cart);
+  const { cartItems} = cart;
   return (
     <NavbarWrapper>
-      <LogoImg src={logo} alt="logo" />
-      <StyledFontAwesomeIcon  onClick={() => setActive(!active)}>
-      {active?<FaTimes/>:<FaBars/>}
-        </StyledFontAwesomeIcon>
-      <NavLinkWrapper active={active}>
-        {link.map((link) => (
-          <StyledNavLink
-            activeclassname="active"
-            key={link.page}
-            to={link.href}
-          >
-            {link.page}
-          </StyledNavLink>
-          
-        ))}
-        <Link to="/cart">
+      <div
+        style={{
+          width: "80%",
+          margin: "auto",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
+        <Brand onClick={() => navigate("/")}>
+          Shop
+          <BrandName>Side</BrandName>
+        </Brand>
 
-        <Badge badgeContent={quantity} color="primary">
-                <ShoppingCart style={{marginLeft: "10px", marginRoght: "10px" , color: "white"}}> </ShoppingCart>
-              </Badge>
-        </Link>
-      </NavLinkWrapper>
+        <NavButtonWrapper>
+          <SearchOutlined
+            style={{
+              position: "fixed",
+              margin: "8px",
+              cursor: "pointer",
+            }}
+          />
+          <SearchBar type="text" placeholder="Search..." />
+
+          <NavIconButton>
+            <PersonOutline />
+          </NavIconButton>
+          <NavBadge badgeContent={cartItems.length} color="primary">
+            <NavIconButton>
+              <ShoppingBagOutlined />
+            </NavIconButton>
+          </NavBadge>
+          <NavIconButton>
+            <MenuOutlined />
+          </NavIconButton>
+        </NavButtonWrapper>
+      </div>
     </NavbarWrapper>
   );
 };
 
-export default About;
+export default Navbar;

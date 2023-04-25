@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import styled from "styled-components";
-import Announcement from "../components/Announcment";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 
@@ -53,7 +52,6 @@ const ProductList = () => {
 
   return (
     <Container>
-      <Announcement />
       <Navbar />
 
       <Title>Dresses</Title>

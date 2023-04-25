@@ -1,276 +1,296 @@
+import React from "react";
 import styled from "styled-components";
-
-import Footer from "../components/Footer";
+import { Card, IconButton } from "@material-ui/core";
+import { Delete} from "@material-ui/icons";
+import Footer from "./../components/Footer";
 import Navbar from "../components/Navbar";
-import { mobile } from "../responsive";
-import { useSelector } from "react-redux";
-
-import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useLocation } from "react-router-dom";
 import { Link } from "react-router-dom";
-import StripeCheckout from "react-stripe-checkout";
 import { useEffect } from "react";
-import { userRequest } from "../axios";
 import { useNavigate } from "react-router-dom";
-const KEY = process.env.REACT_APP_STRIPE;
+import { addtoCart, removefromcart } from "../Redux/Actions/cartActions";
 
-const Container = styled.div``;
-
-const Wrapper = styled.div`
-  padding: 20px;
-  ${mobile({ padding: "10px" })}
-  margin-bottom: 100px;
-`;
-
-const Title = styled.h1`
-  font-weight: 300;
-  text-align: center;
-`;
-
-const Top = styled.div`
+const Container = styled.div`
   display: flex;
-  align-items: center;
+  flex-direction: row;
   justify-content: space-between;
-  padding: 20px;
+  align-items: flex-start;
+  margin: 80px;
 `;
-
-const TopButton = styled.button`
-  padding: 10px;
-  font-weight: 600;
-
+const Button = styled.button`
+  width: 150px;
+  height: 32px;
+  border: 2px solid black;
+  margin-bottom: 30px;
+  background-color: white;
+  color: black;
   cursor: pointer;
-  border: ${(props) => props.type === "filled" && "none"};
-  background-color: ${(props) =>
-    props.type === "filled" ? "black" : "transparent"};
-  color: ${(props) => props.type === "filled" && "white"};
   &:hover {
-    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.9);
     background-color: black;
     color: white;
+    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.8);
   }
 `;
 
-const TopTexts = styled.div`
-  ${mobile({ display: "none" })}
+const BagIcon = styled.div`
+  margin-left: 40%;
+  padding-bottom: 10%;
 `;
-const TopText = styled.span`
-  text-decoration: underline;
+
+const LeftContainer = styled.div`
+  width: 60%;
+  margin-left: 60px;
+`;
+
+const RightContainer = styled.div`
+  width: 300px;
+  margin-right: 50px;
+  margin-top: 30px;
+`;
+
+const Heading = styled.h2`
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 20px 0;
+  font-family: Poppins, sans-serif;
+`;
+
+const ProductContainer = styled.div`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: #f7f5f5;
+`;
+
+const ProductImage = styled.img`
+  width: 100px;
+  height: 100px;
+  margin: 20px;
   cursor: pointer;
-  margin: 0px 10px;
 `;
 
-const Bottom = styled.div`
+const ProductInfo = styled.div`
   display: flex;
-  justify-content: space-between;
-  ${mobile({ flexDirection: "column" })}
+  flex-direction: column;
 `;
 
-const Info = styled.div`
-  flex: 3;
+const ProductTitle = styled.span`
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-family: Poppins, sans-serif;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 `;
 
-const Product = styled.div`
-  display: flex;
-  justify-content: space-between;
-  ${mobile({ flexDirection: "column" })}
+const ProductQuantity = styled.span`
+  font-size: 14px;
+  margin-right: 10px;
 `;
 
-const ProductDetail = styled.div`
-  flex: 2;
-  display: flex;
+const ProductSize = styled.span`
+  font-size: 14px;
 `;
 
-const Image = styled.img`
-  width: 200px;
+const ProductPrice = styled.span`
+  font-size: 16px;
+  font-weight: 700;
+  font-family: Poppins, sans-serif;
+  margin-top: 20px;
 `;
 
-const Details = styled.div`
+const WishlistButton = styled(IconButton)`
+  margin-right: 10px;
+`;
+
+const DeleteButton = styled(IconButton)`
+  margin-right: 10px;
+`;
+
+const TotalContainer = styled(Card)`
+  margin-top: 75px;
   padding: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
 `;
 
-const ProductName = styled.span``;
-
-const ProductId = styled.span``;
-
-const ProductColor = styled.div`
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background-color: ${(props) => props.color};
+const TotalList = styled.ul`
+  list-style: none;
+  margin: 0;
+  padding: 0;
 `;
 
-const ProductSize = styled.span``;
-
-const PriceDetail = styled.div`
-  flex: 1;
+const TotalListItem = styled.li`
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
+  margin-bottom: 10px;
+  font-size: 14px;
 `;
 
-const ProductAmountContainer = styled.div`
+const HorizontalLine = styled.hr`
+  border: 1px solid #ccc;
+
+  margin: 20px 0;
+  border-style: dashed;
+`;
+
+const OrderTotal = styled.div`
   display: flex;
+  justify-content: space-between;
   align-items: center;
+  font-size: 16px;
+  font-weight: 700;
+
   margin-bottom: 20px;
 `;
 
-const ProductAmount = styled.div`
-  font-size: 24px;
-  margin: 5px;
-  ${mobile({ margin: "5px 15px" })}
-`;
-
-const ProductPrice = styled.div`
-  font-size: 30px;
-  font-weight: 200;
-  ${mobile({ marginBottom: "20px" })}
-`;
-
-const Hr = styled.hr`
-  background-color: #eee;
-  border: none;
-  height: 1px;
-`;
-
-const Summary = styled.div`
-  flex: 1;
-  border: 0.5px solid lightgray;
-  border-radius: 10px;
-  padding: 20px;
-  height: 50vh;
-`;
-
-const SummaryTitle = styled.h1`
-  font-weight: 200;
-`;
-
-const SummaryItem = styled.div`
-  margin: 30px 0px;
-  display: flex;
-  justify-content: space-between;
-  font-weight: ${(props) => props.type === "total" && "500"};
-  font-size: ${(props) => props.type === "total" && "24px"};
-`;
-
-const SummaryItemText = styled.span``;
-
-const SummaryItemPrice = styled.span``;
-
-const Button = styled.button`
+const ProceedToPayButton = styled.button`
+  height: 40px;
   width: 100%;
-  padding: 10px;
-  background-color: black;
-  color: white;
-  font-weight: 600;
+  font-family: Poppins, sans-serif;
+  background-color: #08a3f4;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  border: 2px solid #08a3f4;
+
+  margin-top: 100px;
+  cursor: pointer;
+  &:hover {
+    background-color: white;
+    color: #08a3f4;
+  }
 `;
 
-const Cart = () => {
-  const cart = useSelector((state) => state.cart);
+const Emptycart = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+`;
 
-  const [stripeToken, setStripeToken] = useState(null);
+const CheckoutPage = () => {
+  const location = useLocation();
+  const id = location.pathname.split("/")[2];
+  const qty = location.search ? Number(location.search.split("=")[1]) : 1;
+  const dispatch = useDispatch();
   const navigate = useNavigate();
+  const cart = useSelector((state) => state.cart);
+  const { cartItems } = cart;
 
-  const onToken = (token) => {
-    setStripeToken(token);
-  };
+
+  const total = cartItems.reduce((a, i) => a + i.qty * i.price, 0).toFixed(2);
 
   useEffect(() => {
-    const makeRequest = async () => {
-      try {
-        const res = await userRequest.post("/checkout/payment", {
-          tokenId: stripeToken.id,
-          amount: cart.total * 100,
-        });
-        navigate("/success");
-      } catch {}
-    };
-    stripeToken && makeRequest();
-  }, [stripeToken, cart.total]);
+    if (id) {
+      dispatch(addtoCart(id, qty));
+    }
+  }, [dispatch, id, qty]);
+
+  const checkOutHandler = () => {
+    navigate("/login?redirect=/shipping");
+  };
+  const RemoveFromCartHandle = (id) => {
+    dispatch(removefromcart(id));
+  };
+
   return (
-    <Container>
+    <>
       <Navbar />
+      <Container>
+        {cartItems.length === 0 ? (
+          <>
+            <Emptycart>
+              <p style={{ fontSize: "30px" }}>Your cart is empty</p>
+              <Link to="/">
+                <h2
+                  style={{
+                    fontSize: "30px",
+                    color: "Green",
+                    textDecoration: "none",
+                  }}
+                >
+                  Shop Now
+                </h2>
+              </Link>
+            </Emptycart>
+          </>
+        ) : (
+          <>
+            <LeftContainer>
+              <Heading>Checkout</Heading>
+              <Button>Continue Shopping</Button>
+              {cartItems.map((item) => (
+                <Card>
+                  <ProductContainer key={item._id}>
+                    <ProductImage src={item.image} alt={item.name} />
+                    <ProductInfo>
+                      <ProductTitle>{item.name}</ProductTitle>
+                      <div>
+                        <ProductQuantity>Quantity: 
+                        <select
+                            value={item.qty}
+                            onChange={(e) =>
+                              dispatch(
+                                addtoCart(item.product, Number(e.target.value))
+                              )
+                            }
+                            style={{
+                              marginLeft: "20px",
+                              padding: "10px",
+                              border: "none",
+                              cursor: "pointer",
+                              fontSize: "20px"
+                            }}
+                          >
+                            {[...Array(item.countInStock).keys()].map(
+                              (x) => (
+                                <option key={x + 1} value={x + 1}>
+                                  {x + 1}
+                                </option>
+                              )
+                            )}
+                          </select>
+                        
+                        </ProductQuantity>
+                        <ProductSize>Size: M</ProductSize>
+                      </div>
+                      <ProductPrice>Rs {item.price}</ProductPrice>
+                    </ProductInfo>
+                    <BagIcon>
+                      <DeleteButton aria-label="Delete" onClick={()=>RemoveFromCartHandle(item.product)}><Delete />
+                      </DeleteButton>
+                    </BagIcon>
+                  </ProductContainer>
+                </Card>
+              ))}
+            </LeftContainer>
+            <RightContainer>
+              <TotalContainer
+                style={{ background: "#F7F5F5", borderRadius: "10px" }}
+              >
+                <TotalList>
+                  <TotalListItem>
+                    <span>Bag Total:</span>
+                    <span>Rs {total}</span>
+                  </TotalListItem>
+                 </TotalList>
+                <HorizontalLine />
+                <OrderTotal>
+                  <span>Order Total:</span>
+                  <span>Rs {total}</span>
+                </OrderTotal>
+                <ProceedToPayButton onClick={checkOutHandler}>CheckOut</ProceedToPayButton>
+              </TotalContainer>
+            </RightContainer>
+          </>
+        )}
+      </Container>
 
-      <Wrapper>
-        <Title>YOUR BAG</Title>
-        <Top>
-          <Link to="/products">
-            <TopButton>CONTINUE SHOPPING</TopButton>
-          </Link>
-
-          <TopButton type="filled">CHECKOUT NOW</TopButton>
-        </Top>
-        <Bottom>
-          <Info>
-            {cart.products.map((product) => (
-              <Product>
-                <ProductDetail>
-                  <Image src={product.imgURL} />
-                  <Details>
-                    <ProductName>
-                      <b>Product:</b> {product.title}
-                    </ProductName>
-                    <ProductId>
-                      <b>ID:</b> {product._id}
-                    </ProductId>
-                    <ProductColor />
-                    <ProductSize>
-                      <b>Size:</b>M
-                    </ProductSize>
-                  </Details>
-                </ProductDetail>
-                <PriceDetail>
-                  <ProductAmountContainer>
-                    {/*<Add />*/}
-                    <ProductAmount>Quantity: {product.quantity}</ProductAmount>
-                    {/*<Remove />*/}
-                  </ProductAmountContainer>
-                  <ProductPrice>
-                    ₹ {product.price * product.quantity}
-                  </ProductPrice>
-                </PriceDetail>
-              </Product>
-            ))}
-            <Hr />
-          </Info>
-          <Summary>
-            <SummaryTitle>ORDER SUMMARY</SummaryTitle>
-            <SummaryItem>
-              <SummaryItemText>Subtotal</SummaryItemText>
-              <SummaryItemPrice>₹ {cart.total}</SummaryItemPrice>
-            </SummaryItem>
-            <SummaryItem>
-              <SummaryItemText>Estimated Shipping</SummaryItemText>
-              <SummaryItemPrice>₹ 590</SummaryItemPrice>
-            </SummaryItem>
-            <SummaryItem>
-              <SummaryItemText>Shipping Discount</SummaryItemText>
-              <SummaryItemPrice>₹ -590</SummaryItemPrice>
-            </SummaryItem>
-            <SummaryItem type="total">
-              <SummaryItemText>Total</SummaryItemText>
-              <SummaryItemPrice>₹ {cart.total}</SummaryItemPrice>
-            </SummaryItem>
-            <StripeCheckout
-              name="Shop Side"
-              image=""
-              billingAddress
-              shippingAddress
-              description={`Your total is ₹${cart.total}`}
-              amount={cart.total * 100}
-              token={onToken}
-              stripeKey={KEY}
-            >
-              <Button>checkout</Button>
-            </StripeCheckout>
-          </Summary>
-        </Bottom>
-      </Wrapper>
       <Footer />
-    </Container>
+    </>
   );
 };
 
-export default Cart;
+export default CheckoutPage;
