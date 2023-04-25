@@ -7,32 +7,21 @@ import {
   useNavigate,
 } from "react-router-dom";
 import Cart from "./pages/Cart";
+
 import Home from "./pages/Homepage";
 import Login from "./pages/Login";
 import Product from "./pages/Product";
 import ProductList from "./pages/ProductList";
 import Register from "./pages/Register";
-import AddProduct from "./components/AddProduct";
 import Cards from "./components/Cards";
 import Contact from "./pages/Contact";
 import About from "./pages/About";
 import Testing from "./components/testing";
 import { Success } from "./pages/Success";
-import { useSelector } from "react-redux";
-
-const LoginOrLink = () => {
-  const navigate = useNavigate();
-  const user = useSelector((state) => state.user.currentUser);
-
-  return user ? navigate("/") : <Login />;
-};
-
-const RegisterOrLink = () => {
-  const navigate = useNavigate();
-  const user = useSelector((state) => state.user.currentUser);
-
-  return user ? navigate("/") : <Register />;
-};
+import Shipping from "./components/Shipping";
+import { Payment } from "./components/Payment";
+import { PlaceOrder } from "./components/PlaceOrder";
+import { Order } from "./pages/Order";
 
 const router = createBrowserRouter([
   {
@@ -48,34 +37,22 @@ const router = createBrowserRouter([
     element: <Testing />,
   },
   {
-    path: "/addproduct",
-    element: <AddProduct />,
-  },
-  {
     path: "/",
     element: <Home />,
   },
   {
-    path: "/products",
+    exact: true,
+    path: "/products/:category",
     element: <ProductList />,
   },
+  { exact: true, 
+    path: "/product/:id", 
+    element: <Product /> },
   {
-    path: "/product/:id",
-    element: <Product />,
-  },
-  {
-    path: "/cart",
+    path: "/cart/:id?",
     element: <Cart />,
   },
-  {
-    path: "/login",
 
-    element: <LoginOrLink />,
-  },
-  {
-    path: "/register",
-    element: <RegisterOrLink />,
-  },
   {
     path: "/categories",
     element: <Categories />,
@@ -87,6 +64,30 @@ const router = createBrowserRouter([
   {
     path: "/contact",
     element: <Contact />,
+  },
+  {
+    path: "/login",
+    element: <Login />,
+  },
+  {
+    path: "/register",
+    element: <Register />,
+  },
+  {
+    path: "/shipping",
+    element: <Shipping />,
+  },
+  {
+    path: "/payment",
+    element: <Payment />,
+  },
+  {
+    path: "/placeorder",
+    element: <PlaceOrder />,
+  },
+  {
+    path: "/order/:id",
+    element: <Order />,
   },
 ]);
 

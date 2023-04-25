@@ -1,8 +1,11 @@
 import styled from "styled-components";
-
-import { useEffect, useState } from "react";
+import { popularProducts } from "../data";
+import Product from "./Product";
 import axios from "axios";
-import Cards from "./Cards";
+import { useState } from "react";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { listProduct } from "../Redux/Actions/ProductActions.js";
 
 const Container = styled.div`
   border: 1px solid red;
@@ -13,38 +16,37 @@ const Container = styled.div`
 `;
 
 const Products = ({ cat, filters, sort }) => {
-  const [products, setProducts] = useState([]);
-  const [filteredProducts, setFilteredProducts] = useState([]);
+  const dispatch = useDispatch();
+
+  const productList = useSelector((state) => state.productList);
+  console.log(productList)
+  const { loading, error, products } = productList;
+
+
 
   useEffect(() => {
-    const getProducts = async () => {
-      try {
-        const res = await axios.get(
-          `http://localhost:8000/api/products?category=${cat}`
-        );
-        setProducts(res.data);
-        console.log(res);
-      } catch (err) {
-        console.log(err);
-      }
-    };
-    getProducts();
-  }, [cat]);
+    dispatch(listProduct());
+  }, [dispatch]);
 
+  
   useEffect(() => {
-    console.log("products", products);
-  }, [products, cat, filters]);
+    dispatch(listProduct());
+  }, [dispatch]);
+
+  if (loading) {
+    return <p>Loading...</p>;
+  }
+
+  if (error) {
+    return <p>Error: {error}</p>;
+  }
+
 
   return (
     <Container>
-      <Cards />
-      {/*Array.isArray(products) && products.map((item) => (
-      <Product
-        item={item}
-        key={item._id}
-        img={item.img}  // add this line to fetch the img property
-      />
-    ))*/}
+     {Array.isArray(products) && products.map((item) => (
+        <Product item={item} key={item._id} />
+      ))}
     </Container>
   );
 };

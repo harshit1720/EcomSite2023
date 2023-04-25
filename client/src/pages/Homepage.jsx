@@ -1,24 +1,17 @@
 import React from "react";
 
-import Categories from "../components/Categories";
 import Footer from "../components/Footer";
-import LandingPage from "../components/LandingPage";
-import Newsletter from "../components/Newsletter";
+import Navbar from "../components/Navbar";
 
-import Cards from "../components/Cards";
+import { Slider } from "../components/Slider";
+import Card from "../components/Card";
 
-import Serives from "../components/Serives";
-import Testing from "../components/testing";
-
-export const Homepage = () => {
+const Homepage = () => {
   return (
     <div>
-      <LandingPage />
-      <Serives />
-      <Categories />
-      <Cards />
-      <Testing />
-      <Newsletter />
+      <Navbar />
+      <Slider />
+      <Card />
       <Footer />
     </div>
   );

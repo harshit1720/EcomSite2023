@@ -1,85 +1,93 @@
-import ShoppingCart from "@material-ui/icons/ShoppingCartOutlined";
-import Search from "@material-ui/icons/SearchOutlined";
-import Favorite from "@material-ui/icons/FavoriteBorderOutlined";
 import styled from "styled-components";
+import { Link } from "react-router-dom";
 
-const Info = styled.div`
-  opacity: 0;
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  background-color: rgba(0, 0, 0, 0.2);
-  z-index: 3;
+const CardContainer = styled.div``;
+const Container = styled.div``;
+const StyledCard = styled.div`
+  -webkit-box-shadow: 0px 0px 8px -1px rgba(162, 154, 154, 0.7);
+  width: 250px;
+  height: 370px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.5s ease;
+  flex-direction: column;
+  margin: 1rem;
+  border-radius: 0%;
   cursor: pointer;
+
+  :hover {
+    scale: 1.05;
+  }
 `;
 
-const Container = styled.div`
-  flex: 1;
+const StyledImage = styled.img`
+  height: 240px;
   margin: 5px;
-  min-width: 280px;
-  height: 350px;
+  object-fit: contain;
+`;
+
+const StyledHeading = styled.h2`
+  padding-left: 30px;
+  padding-right: 30px;
+  height: 20px;
+  font-size: 0.9rem;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #dfa67b;
+`;
+
+const StyledText = styled.p`
+  color: #dfa67b;
+  text-align: center;
+  height: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 5px;
+  margin-top: 10px;
+  font-weight: 700;
+`;
+
+const StyledRating = styled.div`
+  margin: 5px;
+  height: 30px;
   display: flex;
-  align-items: center;
   justify-content: center;
-  background-color: #f5fbfd;
-  position: relative;
-
-  &:hover ${Info} {
-    opacity: 1;
-  }
+  align-items: center;
 `;
 
-const Circle = styled.div`
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  background-color: white;
-  position: absolute;
-`;
-
-const Image = styled.img`
-  height: 75%;
-  z-index: 2;
-`;
-
-const Icon = styled.div`
-  width: 40px;
+const StyledButton = styled.button`
   height: 40px;
-  border-radius: 50%;
-  background-color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 10px;
-  transition: all 0.5s ease;
-  &:hover {
-    background-color: #e9f5f5;
-    transform: scale(1.1);
+  font-weight: bold;
+  background-color: #dfa67b;
+  border: 0;
+  cursor: pointer;
+  color: white;
+  :hover {
+    background: #ffacac;
   }
 `;
+
 
 const Product = ({ item }) => {
   return (
     <Container>
-      <Circle />
-      <Image src={item.img} />
-      <Info>
-        <Icon>
-          <ShoppingCart />
-        </Icon>
-        <Icon>
-          <Search />
-        </Icon>
-        <Icon>
-          <Favorite />
-        </Icon>
-      </Info>
+      
+      <CardContainer>
+      <Link to={`/product/${item._id}`}>
+
+        <StyledCard>
+          <StyledImage src={item.image} alt="Shoes" />
+
+          <StyledHeading>{item.name}</StyledHeading>
+
+          <StyledText>{item.price}</StyledText>
+          <StyledRating></StyledRating>
+          <StyledButton>ADD TO CART</StyledButton>
+        </StyledCard>
+      </Link>
+      </CardContainer>
+      
     </Container>
     
   );
