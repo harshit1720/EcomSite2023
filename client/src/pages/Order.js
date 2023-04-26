@@ -3,11 +3,11 @@ import Navbar from "./../components/Navbar";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import { getOrderDetails, payOrder } from "../Redux/Actions/OrderActions";
+import { getOrderDetails, payOrder } from "../redux/Actions/OrderActions";
 import moment from "moment";
 import { PayPalButton } from "react-paypal-button-v2";
 import { useState } from "react";
-import { ORDER_PAY_RESET } from "../Redux/Constants/OrderConstants";
+import { ORDER_PAY_RESET } from "../redux/Constants/OrderConstants.js";
 import axios from "axios";
 const Container = styled.div``;
 
@@ -109,7 +109,7 @@ export const Order = () => {
 
   const orderDetails = useSelector((state) => state.orderDetails);
   const { order, loading, error } = orderDetails;
-  
+
   const orderPay = useSelector((state) => state.orderPay);
   const { loading: loadingPay, success: successPay } = orderPay;
 
@@ -148,9 +148,9 @@ export const Order = () => {
   }, [dispatch, id, successPay, order]);
 
   const successPaymentHandler = (paymentResult) => {
-    console.log(paymentResult)
-    dispatch(payOrder(id , paymentResult))
-  }
+    console.log(paymentResult);
+    dispatch(payOrder(id, paymentResult));
+  };
   return (
     <>
       <Navbar />

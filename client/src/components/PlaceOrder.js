@@ -4,8 +4,8 @@ import Navbar from "./Navbar";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
-import { ORDER_CREATE_RESET } from "../Redux/Constants/OrderConstants";
-import { createOrder } from "../Redux/Actions/OrderActions";
+import { ORDER_CREATE_RESET } from "../redux/Constants/OrderConstants";
+import { createOrder } from "../redux/Actions/OrderActions.js";
 
 const Container = styled.div``;
 

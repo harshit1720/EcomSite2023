@@ -9,7 +9,7 @@ import { useLocation } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { addtoCart, removefromcart } from "../Redux/Actions/cartActions";
+import { addtoCart, removefromcart } from "../redux/Actions/cartActions";
 
 const Container = styled.div`
   display: flex;
@@ -272,7 +272,6 @@ const CheckoutPage = () => {
                       </DeleteButton>
                     </BagIcon>
                   </ProductContainer>
-                  
                 </Card>
               ))}
             </LeftContainer>

@@ -2,8 +2,8 @@ import styled from "styled-components";
 import Product from "./Product";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { listProduct } from "../Redux/Actions/ProductActions";
-import axios from "axios"
+import { listProduct } from "../redux/Actions/ProductActions";
+import axios from "axios";
 const Container = styled.div`
   border: 1px solid red;
   padding: 20px;
@@ -13,18 +13,13 @@ const Container = styled.div`
 `;
 
 const Products = () => {
- 
-
   const dispatch = useDispatch();
 
   const productList = useSelector((state) => state.productList);
-  console.log(productList)
-const { loading, error, products } = productList;
+  console.log(productList);
+  const { loading, error, products } = productList;
 
-
-
-  
-useEffect(() => {
+  useEffect(() => {
     dispatch(listProduct());
   }, [dispatch]);
 
@@ -36,12 +31,10 @@ useEffect(() => {
     return <p>Error: {error}</p>;
   }
 
-
   return (
     <Container>
-     {Array.isArray(products) && products.map((item) => (
-        <Product item={item} key={item._id} />
-      ))}
+      {Array.isArray(products) &&
+        products.map((item) => <Product item={item} key={item._id} />)}
     </Container>
   );
 };

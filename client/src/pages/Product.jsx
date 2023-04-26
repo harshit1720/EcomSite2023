@@ -2,10 +2,10 @@ import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 
 import Navbar from "../components/Navbar";
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { listProductDetails } from "../Redux/Actions/ProductActions.js";
+import { listProductDetails } from "../redux/Actions/ProductActions.js";
 import { Rating } from "../components/Rating";
 
 const StyledImage = styled.img`
@@ -159,7 +159,6 @@ const QuantityLabel = styled.span`
   font-weight: 100;
 `;
 
-
 const ProductDetails = () => {
   const [image, setImage] = useState(1);
   const setImageState = (index) => {
@@ -171,7 +170,6 @@ const ProductDetails = () => {
   const [qty, setQty] = useState(1);
   const location = useLocation();
   const id = location.pathname.split("/")[2];
-  
 
   const dispatch = useDispatch(1);
 
@@ -182,8 +180,7 @@ const ProductDetails = () => {
     dispatch(listProductDetails(id));
   }, [dispatch, id]);
 
- 
-//loading
+  //loading
   useEffect(() => {
     dispatch(listProductDetails(id));
   }, [dispatch]);
@@ -195,11 +192,10 @@ const ProductDetails = () => {
   if (error) {
     return <p>Error: {error}</p>;
   }
-const AddToCartHandle =(e) => {
-  e.preventDefault()
-  navigate(`/cart/${id}?qty=${qty}`)
-
-}
+  const AddToCartHandle = (e) => {
+    e.preventDefault();
+    navigate(`/cart/${id}?qty=${qty}`);
+  };
   return (
     <>
       <Navbar />
@@ -248,55 +244,52 @@ const AddToCartHandle =(e) => {
             <ProductRating></ProductRating>
             <ProductPrice>
               <p>
-                 Price:<span>RS {product.price}</span>
+                Price:<span>RS {product.price}</span>
               </p>
               {product.countInStock > 0 ? (
-              <span>In Stock</span>
-            ) : (
-              <span>Unavailable</span>
-            )}
+                <span>In Stock</span>
+              ) : (
+                <span>Unavailable</span>
+              )}
             </ProductPrice>
             <ProductRating>
-            Reviews{" "}
-            <Rating
-              style={{ marginright: "10px" }}
-              value={product.rating}
-              text={`${product.numReviews} reviews`}
-            />
-          </ProductRating>
+              Reviews{" "}
+              <Rating
+                style={{ marginright: "10px" }}
+                value={product.rating}
+                text={`${product.numReviews} reviews`}
+              />
+            </ProductRating>
             <ProductDetail>
               <h2>About this item: </h2>
-              <p>
-              {product.description}
-              </p>
+              <p>{product.description}</p>
               {product.countInStock > 0 ? (
-            <QantityButtonContainer>
-              <QuantityContainer>
-                <QuantityLabel>Qnt:</QuantityLabel>
-                <select value={qty} onChange={(e) => setQty(e.target.value)}
-                  style={{
-                    marginLeft: "20px",
-                    padding: "10px",
-                    border: "none",
-                    cursor: "pointer"
-                  }}
-                >
-                  {[...Array(product.countInStock).keys()].map((x) => (
-                    <option key={x + 1} value={x + 1}>
-                      {x + 1}
-                    </option>
-                  ))}
-                </select>
-              </QuantityContainer>
-              <PurchaseInfo>
-              <button onClick={AddToCartHandle}>Add To Cart</button>
-            </PurchaseInfo>
-            </QantityButtonContainer>
-          ) : null}
-             
+                <QantityButtonContainer>
+                  <QuantityContainer>
+                    <QuantityLabel>Qnt:</QuantityLabel>
+                    <select
+                      value={qty}
+                      onChange={(e) => setQty(e.target.value)}
+                      style={{
+                        marginLeft: "20px",
+                        padding: "10px",
+                        border: "none",
+                        cursor: "pointer",
+                      }}
+                    >
+                      {[...Array(product.countInStock).keys()].map((x) => (
+                        <option key={x + 1} value={x + 1}>
+                          {x + 1}
+                        </option>
+                      ))}
+                    </select>
+                  </QuantityContainer>
+                  <PurchaseInfo>
+                    <button onClick={AddToCartHandle}>Add To Cart</button>
+                  </PurchaseInfo>
+                </QantityButtonContainer>
+              ) : null}
             </ProductDetail>
-
-            
           </RightContainer>
         </Card>
       </CardWrapper>
