@@ -1,12 +1,9 @@
 import styled from "styled-components";
-import { popularProducts } from "../data";
 import Product from "./Product";
-import axios from "axios";
-import { useState } from "react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { listProduct } from "../Redux/Actions/ProductActions.js";
-
+import { listProduct } from "../Redux/Actions/ProductActions";
+import axios from "axios"
 const Container = styled.div`
   border: 1px solid red;
   padding: 20px;
@@ -15,21 +12,19 @@ const Container = styled.div`
   justify-content: space-between;
 `;
 
-const Products = ({ cat, filters, sort }) => {
+const Products = () => {
+ 
+
   const dispatch = useDispatch();
 
   const productList = useSelector((state) => state.productList);
   console.log(productList)
-  const { loading, error, products } = productList;
+const { loading, error, products } = productList;
 
 
-
-  useEffect(() => {
-    dispatch(listProduct());
-  }, [dispatch]);
 
   
-  useEffect(() => {
+useEffect(() => {
     dispatch(listProduct());
   }, [dispatch]);
 

@@ -19,6 +19,8 @@ const FORM = styled.form`
   align-items: center;
   justify-content: center;
   flex-direction: column;
+  border: 1px solid red;
+
 `;
 
 const Input = styled.input`
@@ -43,7 +45,7 @@ const Button = styled.button`
   }
 `;
 
-export default function Component() {
+const Component = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
@@ -55,24 +57,23 @@ export default function Component() {
   const userLogin = useSelector((state) => state.userLogin);
   const { error, loading, userInfo } = userLogin;
 
-  useEffect(() =>{
-if (userInfo) {
-    navigate(redirect)
-    
-}
-  },[userInfo,navigate,redirect])
+  useEffect(() => {
+    if (userInfo) {
+      navigate(redirect);
+    }
+  }, [userInfo, navigate, redirect]);
 
   const submitHandler = (e) => {
     e.preventDefault();
-    dispatch(login(email,password))
+    dispatch(login(email, password));
   };
 
   return (
     <>
       <Navbar />
       <LoginWrapper>
-      {error}
-      {loading}
+        {error}
+        {loading}
         <FORM onSubmit={submitHandler}>
           <Input
             type="email"
@@ -88,9 +89,7 @@ if (userInfo) {
           />
           <Button>login</Button>
           <p>
-            <Link
-              to={redirect ? `/register?redirect=${redirect}` : "/register"}
-            >
+            <Link to={redirect ? `/register?redirect=${redirect}` : "/register"}>
               Create Account
             </Link>
           </p>
@@ -98,4 +97,6 @@ if (userInfo) {
       </LoginWrapper>
     </>
   );
-}
+};
+
+export default Component;

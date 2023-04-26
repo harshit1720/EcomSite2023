@@ -1,7 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 import { Card, IconButton } from "@material-ui/core";
-import { Delete} from "@material-ui/icons";
+import { Delete } from "@material-ui/icons";
 import Footer from "./../components/Footer";
 import Navbar from "../components/Navbar";
 import { useDispatch, useSelector } from "react-redux";
@@ -174,11 +174,11 @@ const CheckoutPage = () => {
   const location = useLocation();
   const id = location.pathname.split("/")[2];
   const qty = location.search ? Number(location.search.split("=")[1]) : 1;
+  console.log(qty);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const cart = useSelector((state) => state.cart);
   const { cartItems } = cart;
-
 
   const total = cartItems.reduce((a, i) => a + i.qty * i.price, 0).toFixed(2);
 
@@ -222,14 +222,15 @@ const CheckoutPage = () => {
               <Heading>Checkout</Heading>
               <Button>Continue Shopping</Button>
               {cartItems.map((item) => (
-                <Card>
+                <Card style={{ marginBottom: "30px" }}>
                   <ProductContainer key={item._id}>
                     <ProductImage src={item.image} alt={item.name} />
                     <ProductInfo>
                       <ProductTitle>{item.name}</ProductTitle>
                       <div>
-                        <ProductQuantity>Quantity: 
-                        <select
+                        <ProductQuantity>
+                          Quantity:
+                          <select
                             value={item.qty}
                             onChange={(e) =>
                               dispatch(
@@ -238,31 +239,40 @@ const CheckoutPage = () => {
                             }
                             style={{
                               marginLeft: "20px",
-                              padding: "10px",
                               border: "none",
                               cursor: "pointer",
-                              fontSize: "20px"
+                              fontSize: "15px",
                             }}
                           >
-                            {[...Array(item.countInStock).keys()].map(
-                              (x) => (
-                                <option key={x + 1} value={x + 1}>
-                                  {x + 1}
-                                </option>
-                              )
-                            )}
+                            {[...Array(item.countInStock).keys()].map((x) => (
+                              <option
+                                key={x + 1}
+                                value={x + 1}
+                                style={{
+                                  fontSize: "10px",
+                                  width: "20px",
+                                  height: "20px",
+                                }}
+                              >
+                                {x + 1}
+                              </option>
+                            ))}
                           </select>
-                        
                         </ProductQuantity>
                         <ProductSize>Size: M</ProductSize>
                       </div>
                       <ProductPrice>Rs {item.price}</ProductPrice>
                     </ProductInfo>
                     <BagIcon>
-                      <DeleteButton aria-label="Delete" onClick={()=>RemoveFromCartHandle(item.product)}><Delete />
+                      <DeleteButton
+                        aria-label="Delete"
+                        onClick={() => RemoveFromCartHandle(item.product)}
+                      >
+                        <Delete />
                       </DeleteButton>
                     </BagIcon>
                   </ProductContainer>
+                  
                 </Card>
               ))}
             </LeftContainer>
@@ -275,13 +285,15 @@ const CheckoutPage = () => {
                     <span>Bag Total:</span>
                     <span>Rs {total}</span>
                   </TotalListItem>
-                 </TotalList>
+                </TotalList>
                 <HorizontalLine />
                 <OrderTotal>
                   <span>Order Total:</span>
                   <span>Rs {total}</span>
                 </OrderTotal>
-                <ProceedToPayButton onClick={checkOutHandler}>CheckOut</ProceedToPayButton>
+                <ProceedToPayButton onClick={checkOutHandler}>
+                  CheckOut
+                </ProceedToPayButton>
               </TotalContainer>
             </RightContainer>
           </>

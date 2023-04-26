@@ -21,8 +21,8 @@ const reducer = combineReducers({
 });
 
 //Cart
-const cartItemsFromLocalStorage = localStorage.getItem("cartItem")
-  ? JSON.parse(localStorage.getItem("cartItem"))
+const cartItemsFromLocalStorage = localStorage.getItem("cartItems")
+  ? JSON.parse(localStorage.getItem("cartItems"))
   : [];
 
 //LOGIN

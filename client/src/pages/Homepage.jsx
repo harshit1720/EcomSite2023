@@ -5,13 +5,14 @@ import Navbar from "../components/Navbar";
 
 import { Slider } from "../components/Slider";
 import Card from "../components/Card";
+import Products from "../components/Products";
 
 const Homepage = () => {
   return (
     <div>
       <Navbar />
       <Slider />
-      <Card />
+      <Products />
       <Footer />
     </div>
   );

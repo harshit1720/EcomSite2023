@@ -8,7 +8,7 @@ import {
 } from "@mui/icons-material";
 import { useSelector } from "react-redux";
 
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const NavbarWrapper = styled.div`
   display: flex;
@@ -136,11 +136,14 @@ const Navbar = () => {
           <NavIconButton>
             <PersonOutline />
           </NavIconButton>
+          <Link to="/cart">
+
           <NavBadge badgeContent={cartItems.length} color="primary">
             <NavIconButton>
               <ShoppingBagOutlined />
             </NavIconButton>
           </NavBadge>
+          </Link>
           <NavIconButton>
             <MenuOutlined />
           </NavIconButton>
