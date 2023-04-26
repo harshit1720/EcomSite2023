@@ -291,7 +291,7 @@ const CheckoutPage = () => {
                   <span>Rs {total}</span>
                 </OrderTotal>
                 <ProceedToPayButton onClick={checkOutHandler}>
-                  CheckOut
+                  Checkout
                 </ProceedToPayButton>
               </TotalContainer>
             </RightContainer>

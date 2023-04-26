@@ -1,38 +1,70 @@
 import styled from "styled-components";
-import logo from "../images/img_1.webp";
+// import logo from "../images/img_1.webp";
 import Navbar from "./Navbar";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { ORDER_CREATE_RESET } from "../redux/Constants/OrderConstants";
 import { createOrder } from "../redux/Actions/OrderActions.js";
+import { register } from "./../redux/Actions/userActions";
+import Footer from "./Footer";
 
-const Container = styled.div``;
+const Container = styled.div`
+  margin-top: 100px;
+  margin-bottom: 50px;
+`;
 
 const OrderDetails = styled.div`
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  background-color: #d4d4d4;
+  padding-top: 50px;
+  padding-bottom: 40px;
+
+  width: 100%;
+`;
+const OrderBox = styled.div`
+  margin-left: 20px;
+  border-radius: 100%;
+  padding: 20px;
+  border: 1px solid transparent;
+  background-color: #f0f0ff;
 `;
 
-const CustomerSection = styled.div``;
+const CustomerSection = styled.div`
+  padding-left: 40px;
+  padding-right: 20px;
+`;
 
-const OrderBox = styled.div``;
+const OrderInfo = styled.div`
+  padding-left: 40px;
+  padding-right: 20px;
+`;
 
-const OrderInfo = styled.div``;
-
-const DeliverTo = styled.div``;
+const DeliverTo = styled.div`
+  padding-left: 40px;
+  padding-right: 20px;
+`;
 
 const OrderProductRow = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-evenly;
-  margin-top: 30px;
+
+  padding: 10px;
+  background-color: #d4d4d4;
+  width: 60%;
+  margin-left: 20px;
 `;
 
-const Quantity = styled.div``;
+const Quantity = styled.div`
+  text-align: center;
+`;
 
-const Total = styled.div``;
+const Total = styled.div`
+  text-align: center;
+`;
 
 const TableBox = styled.div`
   width: 30%;
@@ -40,21 +72,28 @@ const TableBox = styled.div`
 `;
 
 const Button = styled.button`
-  background-color: #4caf50;
+  background-color: #08a3f4;
   color: white;
-  padding: 12px 20px;
-  border: none;
-  border-radius: 4px;
+  margin-top: 20px;
+  border: 2px solid #08a3f4;
+  height: 40px;
+  width: 70%;
   cursor: pointer;
-  font-size: 1.2rem;
-  margin-top: 1rem;
+  font-family: Poppins, sans-serif;
+  margin-left: 65px;
+  font-size: 16px;
+  font-weight: 500;
+  &:hover {
+    background-color: #ffff;
+    color: black;
+  }
 `;
 
 const Table = styled.table`
   border-collapse: collapse;
-  margin: 0 auto;
+  text-align: center;
   width: 100%;
-
+  float: right;
   td {
     border: 1px solid #ddd;
     padding: 8px;
@@ -63,9 +102,9 @@ const Table = styled.table`
   }
 
   th {
-    background-color: #4caf50;
+    background-color: #08a3f4;
     border: 1px solid #ddd;
-    color: white;
+    color: black;
     padding: 8px;
     text-align: left;
     vertical-align: middle;
@@ -78,6 +117,13 @@ const Table = styled.table`
   tbody tr:hover {
     background-color: #ddd;
   }
+`;
+const SectionContainer = styled.div`
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-bottom: 20px;
+  margin-top: 10px;
 `;
 
 export const PlaceOrder = () => {
@@ -138,100 +184,105 @@ export const PlaceOrder = () => {
       <Navbar />
       <Container>
         <OrderDetails>
+          <OrderBox>
+            <i className="fas fa-user"></i>
+          </OrderBox>
           <CustomerSection>
-            <OrderBox>
-              <i className="fas fa-user"></i>
-            </OrderBox>
-            <h5>
-              <strong>CUSTOMER</strong>
-            </h5>
-            <p>{userInfo.name}</p>
-            <p>{userInfo.email}</p>
+            <h4>
+              <strong>Customer</strong>
+            </h4>
+            <p>Name: {userInfo.name}</p>
+            <p>Email: {userInfo.email}</p>
           </CustomerSection>
           <OrderBox>
             <i className="fas fa-truck-moving"></i>
           </OrderBox>
           <OrderInfo>
-            <h5>
-              <strong>ORDER info</strong>
-            </h5>
+            <h4>
+              <strong>Order Info</strong>
+            </h4>
             <p>Shipping: {cart.shippingAddress.country}</p>
-            <p>Pay MEthod: {cart.paymentMethod}</p>
+            <p>Pay Method: {cart.paymentMethod}</p>
           </OrderInfo>
           <OrderBox>
             <i className="fas fa-map-marker-alt"></i>
           </OrderBox>
           <DeliverTo>
-            <h5>
+            <h4>
               <strong>Deliver to</strong>
-            </h5>
+            </h4>
             <p>
               Address: {cart.shippingAddress.city},{" "}
               {cart.shippingAddress.address}, {cart.shippingAddress.postalCode}
             </p>
           </DeliverTo>
         </OrderDetails>
+        <SectionContainer>
+          {cart.cartItems.length === 0 ? (
+            <p>Your Cart is Empty</p>
+          ) : (
+            <>
+              {cart.cartItems.map((item, index) => (
+                <OrderProductRow key={index}>
+                  <div>
+                    <img
+                      style={{ width: "90px", height: "90px", padding: "10px" }}
+                      src={item.image}
+                      alt={item.name}
+                    ></img>
+                  </div>
+                  <div>
+                    <Link
+                      to={`/products/${item.product}`}
+                      style={{ color: "black", textDecoration: "none" }}
+                    >
+                      <h4>{item.name}</h4>
+                    </Link>
+                  </div>
+                  <Quantity>
+                    <h4>Quntity</h4>
+                    <h5>{item.qty}</h5>
+                  </Quantity>
+                  <Total>
+                    <h4>Sub Total</h4>
+                    <h5> ₹ {item.qty * item.price}</h5>
+                  </Total>
+                </OrderProductRow>
+              ))}
+            </>
+          )}
 
-        {cart.cartItems.length === 0 ? (
-          <p>Your Cart is Empty</p>
-        ) : (
-          <>
-            {cart.cartItems.map((item, index) => (
-              <OrderProductRow key={index}>
-                <div>
-                  <img
-                    style={{ width: "90px", height: "90px" }}
-                    src={item.image}
-                    alt={item.name}
-                  ></img>
-                </div>
-                <div>
-                  <Link to={`/products/${item.product}`}>
-                    <h6>{item.name}</h6>
-                  </Link>
-                </div>
-                <Quantity>
-                  <h4>quntity</h4>
-                  <h6>{item.qty}</h6>
-                </Quantity>
-                <Total>
-                  <h4>SuBTOTAL</h4>
-                  <h6> ₹ {item.qty * item.price}</h6>
-                </Total>
-              </OrderProductRow>
-            ))}
-          </>
-        )}
-
-        <TableBox>
-          <Table>
-            <tbody>
-              <tr>
-                <th>PRODUCT</th>
-                <td>₹ {cart.itemsPrice}</td>
-              </tr>
-              <tr>
-                <th>Shipping</th>
-                <td>₹ {cart.shippingPrice}</td>
-              </tr>
-              <tr>
-                <th>Tax</th>
-                <td>₹ {cart.taxPrice}</td>
-              </tr>
-              <tr>
-                <th>Total</th>
-                <td>₹ {cart.totalPrice}</td>
-              </tr>
-            </tbody>
-          </Table>
-        </TableBox>
-        {cart.cartItems.length === 0 ? null : (
-          <Button type="submit" onClick={placeOrderHandler}>
-            PLACE ORDER
-          </Button>
-        )}
-        {error}
+          <TableBox>
+            <Table>
+              <tbody>
+                <tr>
+                  <th>PRODUCT</th>
+                  <td>₹ {cart.itemsPrice}</td>
+                </tr>
+                <tr>
+                  <th>Shipping</th>
+                  <td>₹ {cart.shippingPrice}</td>
+                </tr>
+                <tr>
+                  <th>Tax</th>
+                  <td>₹ {cart.taxPrice}</td>
+                </tr>
+                <tr>
+                  <th>Total</th>
+                  <td>₹ {cart.totalPrice}</td>
+                </tr>
+              </tbody>
+            </Table>
+            {cart.cartItems.length === 0 ? null : (
+              <Button type="submit" onClick={placeOrderHandler}>
+                Place Order
+              </Button>
+            )}
+            {error}
+          </TableBox>
+        </SectionContainer>
       </Container>
+      <Footer />
     </>
   );
 };
