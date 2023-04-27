@@ -15,6 +15,7 @@ const NavbarWrapper = styled.div`
   align-items: center;
   width: 100%;
   height: 60px;
+  color: white;
   background-color: white;
   color: black;
   position: fixed;
@@ -65,11 +66,11 @@ const Brand = styled.div`
   font-size: 30px;
   font-weight: 700;
   cursor: pointer;
-  color: #08a3f4;
+  color: balck;
 `;
 
 const BrandName = styled.span`
-  color: black;
+  color: balck;
 `;
 
 const NavButtonWrapper = styled.div`
@@ -130,22 +131,40 @@ const Navbar = () => {
               position: "fixed",
               margin: "10px",
               cursor: "pointer",
+              color: "black",
             }}
           />
           <SearchBar type="text" placeholder="Search..." />
 
           <NavIconButton>
-            <PersonOutline />
+            <Link to="/login">
+              <PersonOutline
+                style={{
+                  cursor: "pointer",
+                  color: "black",
+                }}
+              />
+            </Link>
           </NavIconButton>
           <Link to="/cart">
             <NavBadge badgeContent={cartItems.length} color="primary">
               <NavIconButton>
-                <ShoppingBagOutlined />
+                <ShoppingBagOutlined
+                  style={{
+                    cursor: "pointer",
+                    color: "black",
+                  }}
+                />
               </NavIconButton>
             </NavBadge>
           </Link>
           <NavIconButton>
-            <MenuOutlined />
+            <MenuOutlined
+              style={{
+                cursor: "pointer",
+                color: "black",
+              }}
+            />
           </NavIconButton>
         </NavButtonWrapper>
       </div>

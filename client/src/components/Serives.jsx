@@ -4,6 +4,7 @@ import EmojiIcon from "@material-ui/icons/EmojiEmotions";
 import PaymentIcon from "@material-ui/icons/Payment";
 import KeyboardReturnIcon from "@material-ui/icons/KeyboardReturn";
 const Container = styled.div`
+ 
   margin-top: 50px;
   margin-bottom: 50px;
 `;
@@ -17,13 +18,19 @@ const HappyCustomer = styled.div`
   display: flex;
   justify-content: space-evenly;
   width: 15%;
+  border: 2px solid #08a3f4;
+outline: 1px solid blue;
+outline-offset: -9px;
 `;
 const SecurePayment = styled.div`
-  border: 2px solid black;
+  border: 2px solid blue;
   padding: 20px;
   display: flex;
   justify-content: space-evenly;
   width: 15%;
+  border: 2px solid #08a3f4;
+outline: 1px solid blue;
+outline-offset: -9px;
 `;
 const Return = styled.div`
   border: 2px solid black;
@@ -31,6 +38,9 @@ const Return = styled.div`
   display: flex;
   justify-content: space-evenly;
   width: 15%;
+  border: 2px solid #08a3f4;
+outline: 1px solid blue;
+outline-offset: -9px;
 `;
 
 const Desc = styled.div``;

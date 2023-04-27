@@ -3,11 +3,11 @@ import Navbar from "./../components/Navbar";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import { getOrderDetails, payOrder } from "../redux/Actions/OrderActions";
+import { getOrderDetails, payOrder } from "../Redux/Actions/OrderActions";
 import moment from "moment";
 import { PayPalButton } from "react-paypal-button-v2";
 import { useState } from "react";
-import { ORDER_PAY_RESET } from "../redux/Constants/OrderConstants.js";
+import { ORDER_PAY_RESET } from "../Redux/Constants/OrderConstants.js";
 import axios from "axios";
 import Footer from "./../components/Footer";
 
@@ -20,10 +20,19 @@ const OrderDetails = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #d4d4d4;
   padding-top: 50px;
   padding-bottom: 40px;
   width: 100%;
+`;
+
+const OrderDetailsBox = styled.div`
+background-color: #d4d4d4;
+display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80%;
+  height: 150px;
+  border-radius: 5px;
 `;
 
 const CustomerSection = styled.div`
@@ -53,11 +62,12 @@ const OrderProductRow = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-evenly;
-
+  border-radius: 5px;
   padding: 10px;
-  background-color: #d4d4d4;
+  border: thick double #d4d4d4;
   width: 60%;
-  margin-left: 10px;
+  height: 180px;
+  margin-left: 20px;
 `;
 
 const Quantity = styled.div`
@@ -216,6 +226,8 @@ export const Order = () => {
         ) : (
           <>
             <OrderDetails>
+
+                <OrderDetailsBox>
               <OrderBox>
                 <i className="fas fa-user"></i>
               </OrderBox>
@@ -275,6 +287,7 @@ export const Order = () => {
                   </p>
                 </DeliverInfo>
               </DeliverTo>
+            </OrderDetailsBox>
             </OrderDetails>
             {order.orderItems.length === 0 ? (
               <p>Your Cart is Empty</p>

@@ -16,7 +16,6 @@ import Register from "./pages/Register";
 import Cards from "./components/Cards";
 import Contact from "./pages/Contact";
 import About from "./pages/About";
-import Testing from "./components/testing";
 import { Success } from "./pages/Success";
 import Shipping from "./components/Shipping";
 import { Payment } from "./components/Payment";
@@ -31,10 +30,6 @@ const router = createBrowserRouter([
   {
     path: "/success",
     element: <Success />,
-  },
-  {
-    path: "/testing",
-    element: <Testing />,
   },
   {
     path: "/",

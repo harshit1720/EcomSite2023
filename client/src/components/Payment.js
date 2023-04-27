@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   savePaymentMethod,
   saveShippingAddress,
-} from "../redux/Actions/cartActions";
+} from "../Redux/Actions/cartActions";
 import { Navigate, useNavigate } from "react-router-dom";
 import Footer from "./Footer";
 

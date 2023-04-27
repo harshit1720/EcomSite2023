@@ -2,10 +2,9 @@ import styled from "styled-components";
 import Product from "./Product";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { listProduct } from "../redux/Actions/ProductActions";
+import { listProduct } from "../Redux/Actions/ProductActions";
 import axios from "axios";
 const Container = styled.div`
-  border: 1px solid red;
   padding: 20px;
   display: flex;
   flex-wrap: wrap;

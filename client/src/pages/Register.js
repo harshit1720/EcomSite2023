@@ -3,11 +3,13 @@ import Navbar from "../components/Navbar";
 import styled from "styled-components";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { register } from "../redux/Actions/userActions";
+import { register } from "../Redux/Actions/userActions";
 const RegisterWrapper = styled.div`
-  height: 400px;
+  height: 70vh;
   margin: 50px;
-
+  border: 6px solid #08a3f4;
+outline: 5px solid white;
+outline-offset: -9px;
   padding: 50px;
   display: grid;
   align-items: center;

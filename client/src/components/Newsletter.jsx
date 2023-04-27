@@ -1,9 +1,10 @@
 import Send from "@material-ui/icons/Send";
 import styled from "styled-components";
 import { mobile } from "../responsive";
-
+import img from "../images/girl.jpg"
 const Container = styled.div`
-  height: 200px;
+width: 100%;
+  height: 500px;
   margin-top: 100px;
   margin-bottom: 150px;
  
@@ -14,13 +15,32 @@ const Container = styled.div`
   
 `;
 const Wrapper = styled.div`
-  height: 200px;
-  width: 600px;
+  height: 100%;
+  width: 100%;
+  background-color: #D8D8D8;
+  display: flex;
+`;
+const WrapperNewsletter = styled.div`
+  height: 100%;
+  width: 100%;
   background-color: #D8D8D8;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
+  
+ 
+`;
+const WrapperBlog = styled.div`
+ height: 100%;
+  width: 100%;
+  background-color: #D8D8D8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  border-left: 4px solid white;
 `;
 
 
@@ -76,16 +96,47 @@ const Title = styled.h2`
  
 
 `;
+const Image = styled.img`
+position: absolute;
+left: 0;
+  margin-left: 2px;
+ 
+height: 100%;
+`;
+const P = styled.p`
+position: absolute;
+right: 50px;
+top:90px;
+background: linear-gradient(90deg, rgba(255,255,255,1) 50%, rgba(0,0,0,1) 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+font-size:3rem;
+font-weight: bold;
+
+`;
+const P2 = styled.p`
+  position: absolute;
+  right: 50px;
+  top: 150px;
+  font-size: 2rem;
+  font-weight: bold;
+  background: linear-gradient(90deg, rgba(255,255,255,1) 51%, rgba(0,0,0,1) 81%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+`;
 
 const Newsletter = () => {
   return (
     <Container>
     
-    <TitleDiv>
-    <Title>Newsletter</Title>
-
-    </TitleDiv>
+    
       <Wrapper>
+      <WrapperNewsletter>
+
       
         <Desc>Get timely updates from your favorite products.</Desc>
         <InputContainer>
@@ -94,6 +145,15 @@ const Newsletter = () => {
             <Send />
           </Button>
         </InputContainer>
+      </WrapperNewsletter>
+      <WrapperBlog>
+     
+          <Image src={img}></Image>
+          <P>Read Blog</P>
+          <P2>View Products</P2>
+
+     
+      </WrapperBlog>
       </Wrapper>
     </Container>
   );

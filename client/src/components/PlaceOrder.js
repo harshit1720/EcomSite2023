@@ -4,9 +4,9 @@ import Navbar from "./Navbar";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
-import { ORDER_CREATE_RESET } from "../redux/Constants/OrderConstants";
-import { createOrder } from "../redux/Actions/OrderActions.js";
-import { register } from "./../redux/Actions/userActions";
+import { ORDER_CREATE_RESET } from "../Redux/Constants/OrderConstants";
+import { createOrder } from "../Redux/Actions/OrderActions.js";
+import { register } from "./../Redux/Actions/userActions";
 import Footer from "./Footer";
 
 const Container = styled.div`
@@ -18,10 +18,19 @@ const OrderDetails = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #d4d4d4;
+  
   padding-top: 50px;
   padding-bottom: 40px;
   width: 100%;
+`;
+const OrderDetailsBox = styled.div`
+background-color: #d4d4d4;
+display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80%;
+  height: 150px;
+  border-radius: 5px;
 `;
 const OrderBox = styled.div`
   margin-left: 20px;
@@ -50,10 +59,11 @@ const OrderProductRow = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-evenly;
-
+  border-radius: 5px;
   padding: 10px;
-  background-color: #d4d4d4;
+  border: thick double #d4d4d4;
   width: 60%;
+  height: 180px;
   margin-left: 20px;
 `;
 
@@ -63,10 +73,11 @@ const Quantity = styled.div`
 
 const Total = styled.div`
   text-align: center;
+  
 `;
 
 const TableBox = styled.div`
-  width: 30%;
+  width: 20%;
   margin-top: 30px;
 `;
 
@@ -183,6 +194,8 @@ export const PlaceOrder = () => {
       <Navbar />
       <Container>
         <OrderDetails>
+        <OrderDetailsBox>
+
           <OrderBox>
             <i className="fas fa-user"></i>
           </OrderBox>
@@ -215,6 +228,7 @@ export const PlaceOrder = () => {
               {cart.shippingAddress.address}, {cart.shippingAddress.postalCode}
             </p>
           </DeliverTo>
+        </OrderDetailsBox>
         </OrderDetails>
         <SectionContainer>
           {cart.cartItems.length === 0 ? (
@@ -225,7 +239,7 @@ export const PlaceOrder = () => {
                 <OrderProductRow key={index}>
                   <div>
                     <img
-                      style={{ width: "90px", height: "90px", padding: "10px" }}
+                      style={{ width: "100px", height: "140px", padding: "10px" }}
                       src={item.image}
                       alt={item.name}
                     ></img>
