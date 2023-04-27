@@ -237,7 +237,9 @@ const CheckoutPage = () => {
           <>
             <LeftContainer>
               <Heading>Checkout</Heading>
-              <Button>Continue Shopping</Button>
+              <Link to="/">
+                <Button>Continue Shopping</Button>
+              </Link>
               {cartItems.map((item) => (
                 <Card style={{ marginBottom: "30px" }}>
                   <ProductContainer key={item._id}>
