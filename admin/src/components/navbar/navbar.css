@@ -1,0 +1,42 @@
+/* Set background color for navbar */
+nav .nav-wrapper {
+    background-color: #26a69a;
+  }
+  
+  /* Style brand logo */
+  nav .nav-wrapper .brand-logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+  
+  /* Style navbar links */
+  nav .nav-wrapper ul.right li a {
+    color: #fff;
+  }
+  
+  /* Style dropdown trigger */
+  nav .nav-wrapper ul.right li a.dropdown-trigger {
+    color: #fff;
+    font-weight: bold;
+  }
+  
+  /* Style dropdown content */
+  .dropdown-content li a {
+    color: #26a69a;
+  }
+  
+  .dropdown-content li.divider {
+    border-top: 1px solid #26a69a;
+  }
+  
+  .dropdown-content li a:hover {
+    background-color: #26a69a;
+    color: #fff;
+  }
+  
+  /* Hide dropdown content on small screens */
+  @media only screen and (max-width: 600px) {
+    .dropdown-content {
+      display: none;
+    }
+  }
