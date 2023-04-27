@@ -2,79 +2,87 @@ import React, { useState } from "react";
 import styled from "styled-components";
 import Navbar from "./Navbar";
 import { useDispatch, useSelector } from "react-redux";
-import { saveShippingAddress } from "../Redux/Actions/cartActions";
+import { saveShippingAddress } from "../redux/Actions/cartActions";
 import { Navigate, useNavigate } from "react-router-dom";
+import Footer from "./Footer";
 
 const Shipping = () => {
-    const dispatch = useDispatch()
-    const navigate = useNavigate()
-    const cart = useSelector((state)=> state.cart)
-    const {shippingAddress} = cart;
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const cart = useSelector((state) => state.cart);
+  const { shippingAddress } = cart;
 
   const [address, setAddress] = useState(shippingAddress.address);
   const [city, setCity] = useState(shippingAddress.city);
   const [postalCode, setPostalCode] = useState(shippingAddress.postalCode);
   const [country, setCountry] = useState(shippingAddress.country);
 
-  
   const submitHandler = (e) => {
     e.preventDefault();
-    dispatch(saveShippingAddress({address,city,postalCode,country}))
-    navigate("/payment")
+    dispatch(saveShippingAddress({ address, city, postalCode, country }));
+    navigate("/payment");
   };
   return (
     <>
-      <StyledNavbar />
+      <Navbar />
       <StyledContainer>
-        <form onSubmit={submitHandler}>
-          <StyledHeading>DELIVERY ADDRESS</StyledHeading>
-          <StyledInput
-            type="text"
-            placeholder="Enter Address"
-            value={address}
-            onChange={(e) => setAddress(e.target.value)}
-          />
-          <StyledInput
-            type="text"
-            placeholder="Enter City"
-            value={city}
-            onChange={(e) => setCity(e.target.value)}
-          />
-          <StyledInput
-            type="text"
-            placeholder="Enter Postal Code"
-            value={postalCode}
-            onChange={(e) => setPostalCode(e.target.value)}
-          />
-          <StyledInput
-            type="text"
-            placeholder="Enter Country"
-            value={country}
-            onChange={(e) => setCountry(e.target.value)}
-          />
-          <StyledButton type="submit">Continue</StyledButton>
-        </form>
+        <StyledHeading>DELIVERY ADDRESS</StyledHeading>
+        <FormContainer>
+          <form onSubmit={submitHandler}>
+            <StyledInput
+              type="text"
+              placeholder="Enter Address"
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+            />
+            <StyledInput
+              type="text"
+              placeholder="Enter City"
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
+            />
+            <StyledInput
+              type="text"
+              placeholder="Enter Postal Code"
+              value={postalCode}
+              onChange={(e) => setPostalCode(e.target.value)}
+            />
+            <StyledInput
+              type="text"
+              placeholder="Enter Country"
+              value={country}
+              onChange={(e) => setCountry(e.target.value)}
+            />
+            <ButtonContainer>
+              <StyledButton type="submit">Continue</StyledButton>
+            </ButtonContainer>
+          </form>
+        </FormContainer>
       </StyledContainer>
+      <Footer />
     </>
   );
 };
 
 export default Shipping;
 
-const StyledNavbar = styled(Navbar)`
-  /* add any custom styles for Navbar here */
-`;
-
 const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: block;
+  margin-bottom: 50px;
+  margin-top: 100px;
+`;
+const FormContainer = styled.div`
+  display: grid;
   justify-content: center;
-  margin-top: 2rem;
+  align-items: center;
+  margin-left: 250px;
 `;
 
 const StyledHeading = styled.h6`
-  /* add any custom styles for the heading here */
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 50px;
 `;
 
 const StyledInput = styled.input`
@@ -87,10 +95,22 @@ const StyledInput = styled.input`
 `;
 
 const StyledButton = styled.button`
-  background-color: #007bff;
+  background-color: #08a3f4;
   color: #fff;
-  padding: 0.5rem 1rem;
-  border: none;
-  border-radius: 4px;
+  padding: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  width: 150px;
   cursor: pointer;
+  font-size: 16px;
+  display: grid;
+  border: 2px solid #08a3f4;
+  &:hover {
+    background-color: white;
+    color: #08a3f4;
+  }
+`;
+const ButtonContainer = styled.div`
+  margin-left: 140px;
+  margin-top: 20px;
 `;

@@ -30,7 +30,7 @@ const Arrow = styled.div`
   right: ${(props) => props.direction === "right" && "10px"};
   margin: auto;
   opacity: 0.5;
-  z-index: 2;
+  z-index: 1;
   cursor: pointer;
 `;
 

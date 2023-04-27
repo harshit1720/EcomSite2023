@@ -2,11 +2,12 @@ import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 
 import Navbar from "../components/Navbar";
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { listProductDetails } from "../Redux/Actions/ProductActions.js";
+import { listProductDetails } from "../redux/Actions/ProductActions.js";
 import { Rating } from "../components/Rating";
+import Footer from "./../components/Footer";
 
 const StyledImage = styled.img`
   max-height: 400px;
@@ -27,7 +28,7 @@ const ImageItem = styled.img`
 const CardWrapper = styled.div`
   max-width: 1100px;
   padding-top: 50px;
-  margin: 0 auto;
+  margin: 0 auto 40px;
 `;
 
 const Card = styled.div`
@@ -77,11 +78,11 @@ const ProductPrice = styled.div`
   }
 `;
 const ProductDetail = styled.div`
-  margin: 2rem 0;
+  margin: 1rem 0;
   h2 {
-    text-transform: capitalize;
     color: #12263a;
-    padding-bottom: 0.6rem;
+    padding-bottom: 0.2rem;
+    font-weight: 600;
   }
   p {
     font-size: 0.9rem;
@@ -119,12 +120,14 @@ const PurchaseInfo = styled.div`
     cursor: pointer;
     color: #fff;
     border: 2px solid #08a3f4;
-    height: 36px;
+    height: 52px;
+    font-size: 18px;
+
     text-align: center;
     padding: 0.45rem 0.8rem;
     outline: 0;
-    margin-right: 0.2rem;
-    margin-bottom: 1rem;
+    margin-left: 1rem;
+
     &:hover {
       background-color: #fff;
       color: #08a3f4;
@@ -133,7 +136,7 @@ const PurchaseInfo = styled.div`
 `;
 
 const ProductTitle = styled.h2`
-  font-size: 3rem;
+  font-size: 24px;
   text-transform: capitalize;
   font-weight: 700;
   position: relative;
@@ -143,22 +146,22 @@ const ProductTitle = styled.h2`
 
 const QantityButtonContainer = styled.div`
   display: flex;
+  margin-top: 10px;
 `;
 const QuantityContainer = styled.div`
   display: flex;
   align-items: center;
-  margin-bottom: 20px;
+
   border: 1px solid gray;
-  width: 120px;
+  width: 60px;
   padding-left: 10px;
   height: 50px;
 `;
 
 const QuantityLabel = styled.span`
-  font-size: 20px;
-  font-weight: 100;
+  font-size: 16px;
+  font-weight: 300;
 `;
-
 
 const ProductDetails = () => {
   const [image, setImage] = useState(1);
@@ -171,7 +174,6 @@ const ProductDetails = () => {
   const [qty, setQty] = useState(1);
   const location = useLocation();
   const id = location.pathname.split("/")[2];
-  
 
   const dispatch = useDispatch(1);
 
@@ -182,8 +184,7 @@ const ProductDetails = () => {
     dispatch(listProductDetails(id));
   }, [dispatch, id]);
 
- 
-//loading
+  //loading
   useEffect(() => {
     dispatch(listProductDetails(id));
   }, [dispatch]);
@@ -195,11 +196,10 @@ const ProductDetails = () => {
   if (error) {
     return <p>Error: {error}</p>;
   }
-const AddToCartHandle =(e) => {
-  e.preventDefault()
-  navigate(`/cart/${id}?qty=${qty}`)
-
-}
+  const AddToCartHandle = (e) => {
+    e.preventDefault();
+    navigate(`/cart/${id}?qty=${qty}`);
+  };
   return (
     <>
       <Navbar />
@@ -248,58 +248,56 @@ const AddToCartHandle =(e) => {
             <ProductRating></ProductRating>
             <ProductPrice>
               <p>
-                 Price:<span>RS {product.price}</span>
+                Price:<span>RS {product.price}</span>
               </p>
               {product.countInStock > 0 ? (
-              <span>In Stock</span>
-            ) : (
-              <span>Unavailable</span>
-            )}
+                <span>In Stock</span>
+              ) : (
+                <span>Unavailable</span>
+              )}
             </ProductPrice>
             <ProductRating>
-            Reviews{" "}
-            <Rating
-              style={{ marginright: "10px" }}
-              value={product.rating}
-              text={`${product.numReviews} reviews`}
-            />
-          </ProductRating>
+              Reviews{" "}
+              <Rating
+                style={{ marginright: "10px" }}
+                value={product.rating}
+                text={`${product.numReviews} reviews`}
+              />
+            </ProductRating>
             <ProductDetail>
               <h2>About this item: </h2>
-              <p>
-              {product.description}
-              </p>
+              <p>{product.description}</p>
               {product.countInStock > 0 ? (
-            <QantityButtonContainer>
-              <QuantityContainer>
-                <QuantityLabel>Qnt:</QuantityLabel>
-                <select value={qty} onChange={(e) => setQty(e.target.value)}
-                  style={{
-                    marginLeft: "20px",
-                    padding: "10px",
-                    border: "none",
-                    cursor: "pointer"
-                  }}
-                >
-                  {[...Array(product.countInStock).keys()].map((x) => (
-                    <option key={x + 1} value={x + 1}>
-                      {x + 1}
-                    </option>
-                  ))}
-                </select>
-              </QuantityContainer>
-              <PurchaseInfo>
-              <button onClick={AddToCartHandle}>Add To Cart</button>
-            </PurchaseInfo>
-            </QantityButtonContainer>
-          ) : null}
-             
+                <QantityButtonContainer>
+                  <QuantityContainer>
+                    <QuantityLabel>Qnt:</QuantityLabel>
+                    <select
+                      value={qty}
+                      onChange={(e) => setQty(e.target.value)}
+                      style={{
+                        // marginLeft: "20px",
+                        padding: "0px",
+                        border: "none",
+                        cursor: "pointer",
+                      }}
+                    >
+                      {[...Array(product.countInStock).keys()].map((x) => (
+                        <option key={x + 1} value={x + 1}>
+                          {x + 1}
+                        </option>
+                      ))}
+                    </select>
+                  </QuantityContainer>
+                  <PurchaseInfo>
+                    <button onClick={AddToCartHandle}>Add To Cart</button>
+                  </PurchaseInfo>
+                </QantityButtonContainer>
+              ) : null}
             </ProductDetail>
-
-            
           </RightContainer>
         </Card>
       </CardWrapper>
+      <Footer />
     </>
   );
 };

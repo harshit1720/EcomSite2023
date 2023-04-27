@@ -9,7 +9,8 @@ import { useLocation } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { addtoCart, removefromcart } from "../Redux/Actions/cartActions";
+import { addtoCart, removefromcart } from "../redux/Actions/cartActions";
+import img from "../images/emptycart.png";
 
 const Container = styled.div`
   display: flex;
@@ -166,8 +167,19 @@ const ProceedToPayButton = styled.button`
 const Emptycart = styled.div`
   display: flex;
   align-items: center;
+  text-align: center;
+  margin: 50px;
   justify-content: center;
-  flex-direction: column;
+`;
+
+const ImageConatiner = styled.div`
+  margin-left: 100px;
+
+  img {
+    height: 300px;
+    width: 300px;
+    border: none;
+  }
 `;
 
 const CheckoutPage = () => {
@@ -202,25 +214,32 @@ const CheckoutPage = () => {
         {cartItems.length === 0 ? (
           <>
             <Emptycart>
-              <p style={{ fontSize: "30px" }}>Your cart is empty</p>
-              <Link to="/">
-                <h2
+              <p style={{ fontSize: "25px", fontFamily: "sans-serif" }}>
+                Your cart is empty click here
+                <Link
+                  to="/"
                   style={{
-                    fontSize: "30px",
-                    color: "Green",
+                    fontSize: "18px",
+                    color: "#08a3f4",
                     textDecoration: "none",
+                    fontFamily: "sans-serif",
                   }}
                 >
-                  Shop Now
-                </h2>
-              </Link>
+                  <h2>Shop Now</h2>
+                </Link>
+              </p>
+              <ImageConatiner>
+                <img src={img} alt="" />
+              </ImageConatiner>
             </Emptycart>
           </>
         ) : (
           <>
             <LeftContainer>
               <Heading>Checkout</Heading>
-              <Button>Continue Shopping</Button>
+              <Link to="/">
+                <Button>Continue Shopping</Button>
+              </Link>
               {cartItems.map((item) => (
                 <Card style={{ marginBottom: "30px" }}>
                   <ProductContainer key={item._id}>
@@ -272,7 +291,6 @@ const CheckoutPage = () => {
                       </DeleteButton>
                     </BagIcon>
                   </ProductContainer>
-                  
                 </Card>
               ))}
             </LeftContainer>
@@ -292,7 +310,7 @@ const CheckoutPage = () => {
                   <span>Rs {total}</span>
                 </OrderTotal>
                 <ProceedToPayButton onClick={checkOutHandler}>
-                  CheckOut
+                  Checkout
                 </ProceedToPayButton>
               </TotalContainer>
             </RightContainer>

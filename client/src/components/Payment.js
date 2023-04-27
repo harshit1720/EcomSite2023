@@ -5,14 +5,21 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   savePaymentMethod,
   saveShippingAddress,
-} from "../Redux/Actions/cartActions";
+} from "../redux/Actions/cartActions";
 import { Navigate, useNavigate } from "react-router-dom";
+import Footer from "./Footer";
 
 const Container = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 20px;
+  margin-top: 160px;
+  margin-bottom: 100px;
+  h6 {
+    font-size: 24px;
+    font-weight: 700;
+    font-family: sans-serif;
+  }
 `;
 const PaymentContainer = styled.div`
   display: flex;
@@ -25,6 +32,12 @@ const RadioContainer = styled.div`
   display: flex;
   align-items: center;
   margin: 10px 0;
+
+  label {
+    font-size: 18px;
+    font-weight: 500;
+    font-family: sans-serif;
+  }
 `;
 
 const RadioInput = styled.input`
@@ -33,15 +46,17 @@ const RadioInput = styled.input`
 
 const SubmitButton = styled.button`
   margin-top: 20px;
-  background-color: #007bff;
-  color: #fff;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 4px;
-  cursor: pointer;
 
+  background-color: #08a3f4;
+  color: #fff;
+  border: 2px solid #08a3f4;
+  padding: 5px 20px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
   &:hover {
-    background-color: #0062cc;
+    background-color: #fff;
+    color: #08a3f4;
   }
 `;
 
@@ -79,10 +94,11 @@ export const Payment = () => {
               ></RadioInput>
               <label>PayPal OR Credit Card</label>
             </RadioContainer>
+            <SubmitButton type="submit">Continue</SubmitButton>
           </PaymentContainer>
-          <SubmitButton type="submit">Continue</SubmitButton>
         </form>
       </Container>
+      <Footer />
     </>
   );
 };

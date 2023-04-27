@@ -31,13 +31,14 @@ const SearchBar = styled.input`
   padding: 10px;
   transition-duration: 500ms;
   background-repeat: no-repeat;
+  margin-top: 2px;
   font-size: 15px;
   cursor: "pointer";
   color: white;
   border: 1px solid gray;
   overflow: hidden;
   background-size: 22px;
-  background: black no-repeat transparent;
+  /* background: black no-repeat transparent; */
   background-position: 45% 50%;
 
   &:hover {
@@ -106,7 +107,7 @@ const NavBadge = styled(Badge)`
 const Navbar = () => {
   const navigate = useNavigate();
   const cart = useSelector((state) => state.cart);
-  const { cartItems} = cart;
+  const { cartItems } = cart;
   return (
     <NavbarWrapper>
       <div
@@ -127,7 +128,7 @@ const Navbar = () => {
           <SearchOutlined
             style={{
               position: "fixed",
-              margin: "8px",
+              margin: "10px",
               cursor: "pointer",
             }}
           />
@@ -137,12 +138,11 @@ const Navbar = () => {
             <PersonOutline />
           </NavIconButton>
           <Link to="/cart">
-
-          <NavBadge badgeContent={cartItems.length} color="primary">
-            <NavIconButton>
-              <ShoppingBagOutlined />
-            </NavIconButton>
-          </NavBadge>
+            <NavBadge badgeContent={cartItems.length} color="primary">
+              <NavIconButton>
+                <ShoppingBagOutlined />
+              </NavIconButton>
+            </NavBadge>
           </Link>
           <NavIconButton>
             <MenuOutlined />
