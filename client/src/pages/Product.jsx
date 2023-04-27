@@ -7,6 +7,7 @@ import { useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { listProductDetails } from "../redux/Actions/ProductActions.js";
 import { Rating } from "../components/Rating";
+import Footer from "./../components/Footer";
 
 const StyledImage = styled.img`
   max-height: 400px;
@@ -27,7 +28,7 @@ const ImageItem = styled.img`
 const CardWrapper = styled.div`
   max-width: 1100px;
   padding-top: 50px;
-  margin: 0 auto;
+  margin: 0 auto 40px;
 `;
 
 const Card = styled.div`
@@ -77,11 +78,11 @@ const ProductPrice = styled.div`
   }
 `;
 const ProductDetail = styled.div`
-  margin: 2rem 0;
+  margin: 1rem 0;
   h2 {
-    text-transform: capitalize;
     color: #12263a;
-    padding-bottom: 0.6rem;
+    padding-bottom: 0.2rem;
+    font-weight: 600;
   }
   p {
     font-size: 0.9rem;
@@ -119,12 +120,14 @@ const PurchaseInfo = styled.div`
     cursor: pointer;
     color: #fff;
     border: 2px solid #08a3f4;
-    height: 36px;
+    height: 52px;
+    font-size: 18px;
+
     text-align: center;
     padding: 0.45rem 0.8rem;
     outline: 0;
-    margin-right: 0.2rem;
-    margin-bottom: 1rem;
+    margin-left: 1rem;
+
     &:hover {
       background-color: #fff;
       color: #08a3f4;
@@ -133,7 +136,7 @@ const PurchaseInfo = styled.div`
 `;
 
 const ProductTitle = styled.h2`
-  font-size: 3rem;
+  font-size: 24px;
   text-transform: capitalize;
   font-weight: 700;
   position: relative;
@@ -143,20 +146,21 @@ const ProductTitle = styled.h2`
 
 const QantityButtonContainer = styled.div`
   display: flex;
+  margin-top: 10px;
 `;
 const QuantityContainer = styled.div`
   display: flex;
   align-items: center;
-  margin-bottom: 20px;
+
   border: 1px solid gray;
-  width: 120px;
+  width: 60px;
   padding-left: 10px;
   height: 50px;
 `;
 
 const QuantityLabel = styled.span`
-  font-size: 20px;
-  font-weight: 100;
+  font-size: 16px;
+  font-weight: 300;
 `;
 
 const ProductDetails = () => {
@@ -271,8 +275,8 @@ const ProductDetails = () => {
                       value={qty}
                       onChange={(e) => setQty(e.target.value)}
                       style={{
-                        marginLeft: "20px",
-                        padding: "10px",
+                        // marginLeft: "20px",
+                        padding: "0px",
                         border: "none",
                         cursor: "pointer",
                       }}
@@ -293,6 +297,7 @@ const ProductDetails = () => {
           </RightContainer>
         </Card>
       </CardWrapper>
+      <Footer />
     </>
   );
 };
