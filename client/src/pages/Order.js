@@ -9,43 +9,82 @@ import { PayPalButton } from "react-paypal-button-v2";
 import { useState } from "react";
 import { ORDER_PAY_RESET } from "../redux/Constants/OrderConstants.js";
 import axios from "axios";
-const Container = styled.div``;
+import Footer from "./../components/Footer";
+
+const Container = styled.div`
+  margin-top: 100px;
+  margin-bottom: 50px;
+`;
 
 const OrderDetails = styled.div`
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  background-color: #d4d4d4;
+  padding-top: 50px;
+  padding-bottom: 40px;
+  width: 100%;
 `;
 
-const CustomerSection = styled.div``;
+const CustomerSection = styled.div`
+  padding-left: 40px;
+  padding-right: 20px;
+`;
 
-const OrderBox = styled.div``;
+const OrderBox = styled.div`
+  margin-left: 20px;
+  border-radius: 100%;
+  padding: 20px;
+  border: 1px solid transparent;
+  background-color: #f0f0ff;
+`;
 
-const OrderInfo = styled.div``;
+const OrderInfo = styled.div`
+  padding-left: 40px;
+  padding-right: 20px;
+`;
 
-const DeliverTo = styled.div``;
+const DeliverTo = styled.div`
+  padding-left: 40px;
+  padding-right: 20px;
+`;
 
 const OrderProductRow = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-evenly;
-  margin-top: 30px;
+
+  padding: 10px;
+  background-color: #d4d4d4;
+  width: 60%;
+  margin-left: 10px;
 `;
 
-const Quantity = styled.div``;
-
-const Total = styled.div``;
-
-const Button = styled.button`
-  background-color: #4caf50;
-  color: white;
-  padding: 12px 20px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 1.2rem;
-  margin-top: 1rem;
+const Quantity = styled.div`
+  text-align: center;
 `;
+
+const Total = styled.div`
+  text-align: center;
+`;
+
+// const Button = styled.button`
+//   background-color: #08a3f4;
+//   color: white;
+//   margin-top: 20px;
+//   border: 2px solid #08a3f4;
+//   height: 40px;
+//   width: 70%;
+//   cursor: pointer;
+//   font-family: Poppins, sans-serif;
+//   margin-left: 65px;
+//   font-size: 16px;
+//   font-weight: 500;
+//   &:hover {
+//     background-color: #ffff;
+//     color: black;
+//   }
+// `;
 
 const TableBox = styled.div`
   width: 30%;
@@ -54,8 +93,10 @@ const TableBox = styled.div`
 
 const Table = styled.table`
   border-collapse: collapse;
-  margin: 0 auto;
+  text-align: center;
   width: 100%;
+  float: right;
+  margin-bottom: 1rem;
 
   td {
     border: 1px solid #ddd;
@@ -65,7 +106,7 @@ const Table = styled.table`
   }
 
   th {
-    background-color: #4caf50;
+    background-color: #08a3f4;
     border: 1px solid #ddd;
     color: white;
     padding: 8px;
@@ -83,8 +124,11 @@ const Table = styled.table`
 `;
 
 const PaidInfo = styled.div`
-  width: 200px;
-  height: 40px;
+  width: 150px;
+  height: 32px;
+  font-size: 16px;
+  font-weight: 300;
+  padding: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -92,13 +136,23 @@ const PaidInfo = styled.div`
   color: white;
 `;
 const DeliverInfo = styled.div`
-  width: 200px;
-  height: 40px;
+  width: 150px;
+  height: 32px;
+  font-size: 16px;
+  font-weight: 300;
+  padding: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: #eb5353;
   color: white;
+`;
+const SectionContainer = styled.div`
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-bottom: 20px;
+  margin-top: 10px;
 `;
 
 export const Order = () => {
@@ -162,13 +216,13 @@ export const Order = () => {
         ) : (
           <>
             <OrderDetails>
+              <OrderBox>
+                <i className="fas fa-user"></i>
+              </OrderBox>
               <CustomerSection>
-                <OrderBox>
-                  <i className="fas fa-user"></i>
-                </OrderBox>
-                <h5>
-                  <strong>CUSTOMER</strong>
-                </h5>
+                <h4>
+                  <strong>Customer</strong>
+                </h4>
                 <p>{order.user.name}</p>
                 <p>
                   <a href={`mailto:${order.user.email}`}>{order.user.email}</a>
@@ -178,18 +232,18 @@ export const Order = () => {
                 <i className="fas fa-truck-moving"></i>
               </OrderBox>
               <OrderInfo>
-                <h5>
-                  <strong>ORDER info</strong>
-                </h5>
+                <h4>
+                  <strong>Order Info</strong>
+                </h4>
                 <p>Shipping: {order.shippingAddress.country}</p>
-                <p>Pay MEthod: {order.paymentMethod}</p>
+                <p>Pay Method: {order.paymentMethod}</p>
                 {order.isPaid ? (
                   <PaidInfo>
                     <p>Paid on {moment(order.paidAt).calendar()}</p>
                   </PaidInfo>
                 ) : (
                   <DeliverInfo>
-                    <p>Not paid</p>
+                    <p>Not Paid</p>
                   </DeliverInfo>
                 )}
               </OrderInfo>
@@ -197,9 +251,9 @@ export const Order = () => {
                 <i className="fas fa-map-marker-alt"></i>
               </OrderBox>
               <DeliverTo>
-                <h5>
+                <h4>
                   <strong>Deliver to</strong>
-                </h5>
+                </h4>
                 <p>
                   Address: {order.shippingAddress.city},{" "}
                   {order.shippingAddress.address},{" "}
@@ -225,28 +279,35 @@ export const Order = () => {
             {order.orderItems.length === 0 ? (
               <p>Your Cart is Empty</p>
             ) : (
-              <>
+              <SectionContainer>
                 {order.orderItems.map((item, index) => (
                   <OrderProductRow key={index}>
                     <div>
                       <img
-                        style={{ width: "90px", height: "90px" }}
+                        style={{
+                          width: "90px",
+                          height: "90px",
+                          padding: "10px",
+                        }}
                         src={item.image}
                         alt={item.name}
                       ></img>
                     </div>
                     <div>
-                      <Link to={`/products/${item.product}`}>
-                        <h6>{item.name}</h6>
+                      <Link
+                        to={`/products/${item.product}`}
+                        style={{ color: "black", textDecoration: "none" }}
+                      >
+                        <h4>{item.name}</h4>
                       </Link>
                     </div>
                     <Quantity>
-                      <h4>quntity</h4>
-                      <h6>{item.qty}</h6>
+                      <h4>Quntity</h4>
+                      <h5>{item.qty}</h5>
                     </Quantity>
                     <Total>
-                      <h4>SuBTOTAL</h4>
-                      <h6> ₹ {item.qty * item.price}</h6>
+                      <h4>Sub Total</h4>
+                      <h5> ₹ {item.qty * item.price}</h5>
                     </Total>
                   </OrderProductRow>
                 ))}
@@ -271,25 +332,26 @@ export const Order = () => {
                       </tr>
                     </tbody>
                   </Table>
+                  {!order.isPaid && (
+                    <div>
+                      {loadingPay}
+                      {!sdkReady ? (
+                        loading
+                      ) : (
+                        <PayPalButton
+                          amount={order.totalPrice}
+                          onSuccess={successPaymentHandler}
+                        />
+                      )}
+                    </div>
+                  )}
                 </TableBox>
-                {!order.isPaid && (
-                  <div>
-                    {loadingPay}
-                    {!sdkReady ? (
-                      loading
-                    ) : (
-                      <PayPalButton
-                        amount={order.totalPrice}
-                        onSuccess={successPaymentHandler}
-                      />
-                    )}
-                  </div>
-                )}
-              </>
+              </SectionContainer>
             )}
           </>
         )}
       </Container>
+      <Footer />
     </>
   );
 };

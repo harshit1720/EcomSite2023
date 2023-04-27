@@ -21,7 +21,6 @@ const OrderDetails = styled.div`
   background-color: #d4d4d4;
   padding-top: 50px;
   padding-bottom: 40px;
-
   width: 100%;
 `;
 const OrderBox = styled.div`
