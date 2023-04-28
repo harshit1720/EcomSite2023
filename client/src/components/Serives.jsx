@@ -4,9 +4,8 @@ import EmojiIcon from "@material-ui/icons/EmojiEmotions";
 import PaymentIcon from "@material-ui/icons/Payment";
 import KeyboardReturnIcon from "@material-ui/icons/KeyboardReturn";
 const Container = styled.div`
- 
   margin-top: 50px;
-  margin-bottom: 50px;
+  margin-bottom: 5px;
 `;
 const Wrapper = styled.div`
   display: flex;
@@ -19,8 +18,8 @@ const HappyCustomer = styled.div`
   justify-content: space-evenly;
   width: 15%;
   border: 2px solid #08a3f4;
-outline: 1px solid blue;
-outline-offset: -9px;
+  outline: 1px solid blue;
+  outline-offset: -9px;
 `;
 const SecurePayment = styled.div`
   border: 2px solid blue;
@@ -29,8 +28,8 @@ const SecurePayment = styled.div`
   justify-content: space-evenly;
   width: 15%;
   border: 2px solid #08a3f4;
-outline: 1px solid blue;
-outline-offset: -9px;
+  outline: 1px solid blue;
+  outline-offset: -9px;
 `;
 const Return = styled.div`
   border: 2px solid black;
@@ -39,8 +38,8 @@ const Return = styled.div`
   justify-content: space-evenly;
   width: 15%;
   border: 2px solid #08a3f4;
-outline: 1px solid blue;
-outline-offset: -9px;
+  outline: 1px solid blue;
+  outline-offset: -9px;
 `;
 
 const Desc = styled.div``;

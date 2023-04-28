@@ -3,11 +3,11 @@ import Navbar from "./../components/Navbar";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import { getOrderDetails, payOrder } from "../Redux/Actions/OrderActions";
+import { getOrderDetails, payOrder } from "../redux/Actions/OrderActions";
 import moment from "moment";
 import { PayPalButton } from "react-paypal-button-v2";
 import { useState } from "react";
-import { ORDER_PAY_RESET } from "../Redux/Constants/OrderConstants.js";
+import { ORDER_PAY_RESET } from "../redux/Constants/OrderConstants.js";
 import axios from "axios";
 import Footer from "./../components/Footer";
 
@@ -26,8 +26,8 @@ const OrderDetails = styled.div`
 `;
 
 const OrderDetailsBox = styled.div`
-background-color: #d4d4d4;
-display: flex;
+  background-color: #d4d4d4;
+  display: flex;
   align-items: center;
   justify-content: center;
   width: 80%;
@@ -226,68 +226,69 @@ export const Order = () => {
         ) : (
           <>
             <OrderDetails>
-
-                <OrderDetailsBox>
-              <OrderBox>
-                <i className="fas fa-user"></i>
-              </OrderBox>
-              <CustomerSection>
-                <h4>
-                  <strong>Customer</strong>
-                </h4>
-                <p>{order.user.name}</p>
-                <p>
-                  <a href={`mailto:${order.user.email}`}>{order.user.email}</a>
-                </p>
-              </CustomerSection>
-              <OrderBox>
-                <i className="fas fa-truck-moving"></i>
-              </OrderBox>
-              <OrderInfo>
-                <h4>
-                  <strong>Order Info</strong>
-                </h4>
-                <p>Shipping: {order.shippingAddress.country}</p>
-                <p>Pay Method: {order.paymentMethod}</p>
-                {order.isPaid ? (
-                  <PaidInfo>
-                    <p>Paid on {moment(order.paidAt).calendar()}</p>
-                  </PaidInfo>
-                ) : (
-                  <DeliverInfo>
-                    <p>Not Paid</p>
-                  </DeliverInfo>
-                )}
-              </OrderInfo>
-              <OrderBox>
-                <i className="fas fa-map-marker-alt"></i>
-              </OrderBox>
-              <DeliverTo>
-                <h4>
-                  <strong>Deliver to</strong>
-                </h4>
-                <p>
-                  Address: {order.shippingAddress.city},{" "}
-                  {order.shippingAddress.address},{" "}
-                  {order.shippingAddress.postalCode}
-                </p>
-                <DeliverInfo>
+              <OrderDetailsBox>
+                <OrderBox>
+                  <i className="fas fa-user"></i>
+                </OrderBox>
+                <CustomerSection>
+                  <h4>
+                    <strong>Customer</strong>
+                  </h4>
+                  <p>{order.user.name}</p>
                   <p>
-                    {order.isDelivered ? (
-                      <PaidInfo>
-                        <p>
-                          Delivered on {moment(order.deliveredAt).calendar()}
-                        </p>
-                      </PaidInfo>
-                    ) : (
-                      <DeliverInfo>
-                        <p>Not Delivered</p>
-                      </DeliverInfo>
-                    )}
+                    <a href={`mailto:${order.user.email}`}>
+                      {order.user.email}
+                    </a>
                   </p>
-                </DeliverInfo>
-              </DeliverTo>
-            </OrderDetailsBox>
+                </CustomerSection>
+                <OrderBox>
+                  <i className="fas fa-truck-moving"></i>
+                </OrderBox>
+                <OrderInfo>
+                  <h4>
+                    <strong>Order Info</strong>
+                  </h4>
+                  <p>Shipping: {order.shippingAddress.country}</p>
+                  <p>Pay Method: {order.paymentMethod}</p>
+                  {order.isPaid ? (
+                    <PaidInfo>
+                      <p>Paid on {moment(order.paidAt).calendar()}</p>
+                    </PaidInfo>
+                  ) : (
+                    <DeliverInfo>
+                      <p>Not Paid</p>
+                    </DeliverInfo>
+                  )}
+                </OrderInfo>
+                <OrderBox>
+                  <i className="fas fa-map-marker-alt"></i>
+                </OrderBox>
+                <DeliverTo>
+                  <h4>
+                    <strong>Deliver to</strong>
+                  </h4>
+                  <p>
+                    Address: {order.shippingAddress.city},{" "}
+                    {order.shippingAddress.address},{" "}
+                    {order.shippingAddress.postalCode}
+                  </p>
+                  <DeliverInfo>
+                    <p>
+                      {order.isDelivered ? (
+                        <PaidInfo>
+                          <p>
+                            Delivered on {moment(order.deliveredAt).calendar()}
+                          </p>
+                        </PaidInfo>
+                      ) : (
+                        <DeliverInfo>
+                          <p>Not Delivered</p>
+                        </DeliverInfo>
+                      )}
+                    </p>
+                  </DeliverInfo>
+                </DeliverTo>
+              </OrderDetailsBox>
             </OrderDetails>
             {order.orderItems.length === 0 ? (
               <p>Your Cart is Empty</p>

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import styled from "styled-components";
 import Navbar from "./Navbar";
 import { useDispatch, useSelector } from "react-redux";
-import { saveShippingAddress } from "../Redux/Actions/cartActions";
+import { saveShippingAddress } from "../redux/Actions/cartActions.js";
 import { Navigate, useNavigate } from "react-router-dom";
 import Footer from "./Footer";
 

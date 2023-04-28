@@ -9,7 +9,7 @@ import { useLocation } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { addtoCart, removefromcart } from "../Redux/Actions/cartActions";
+import { addtoCart, removefromcart } from "../redux/Actions/cartActions.js";
 import img from "../images/emptycart.png";
 
 const Container = styled.div`
@@ -165,8 +165,8 @@ const ProceedToPayButton = styled.button`
 `;
 
 const Emptycart = styled.div`
-width: 100vw;
-height: 100vh;
+  width: 100vw;
+  height: 100vh;
   display: flex;
   align-items: center;
   text-align: center;

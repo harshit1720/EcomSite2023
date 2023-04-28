@@ -1,235 +1,215 @@
 import React from "react";
-import styled from "styled-components";
-import { categories } from "../data";
-import { mobile } from "../responsive";
-import CategoryItem from "./CategoryItem";
-import { Link } from "react-router-dom";
+import styled, { createGlobalStyle } from "styled-components";
+import img from "../images/img-1.jpg";
 
-const Container = styled.div`
-  height: 60%;
-  ${mobile({ padding: "0px", flexDirection: "column" })}
+const GlobalStyle = createGlobalStyle`
+*{
+    margin: 0;
+    padding:0;
+    box-sizing: border-box;
+}
 `;
-const Wrapper = styled.div`
-  display: flex;
-  flexdirection: column;
-  justify-content: center;
-  height: 600px;
-`;
-const Card = styled.div`
+
+const CategorySmallBox = styled.div`
+  height: 200px;
+  width: 200px;
+  background-color: red;
+  margin: 14px;
+  border-radius: 13px;
+  overflow-y: hidden;
   position: relative;
-  width: 350px;
-  height: 250px;
-
-  background-color: #000;
-  overflow: hidden;
-
-  display: flex;
-
-  &:hover .card_image {
-    opacity: 0.5;
-    transform: scale(1);
-  }
-
-  &:hover .card_body::before {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  &:hover .card_description {
-    opacity: 1;
-    transform: translate(0);
+  &:hover {
+    opacity: 0.8;
   }
 `;
-const Women_card = styled.div`
+
+const CategoryLargeBox = styled.div`
+  height: 200px;
+  width: 100%;
+  background-color: red;
+  margin: 14px;
+  border-radius: 13px;
+  overflow-y: hidden;
   position: relative;
-  width: 100%;
-  height: 350px;
+  &:hover {
+    opacity: 0.8;
+  }
+`;
 
-  background-color: #000;
-  overflow: hidden;
-  cursor: pointer;
+const CategoryContainer = styled.div`
+  height: auto;
   display: flex;
-
-  &:hover .card_image {
-    opacity: 0.5;
-    transform: scale(1);
-  }
-
-  &:hover .card_body::before {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  &:hover .card_description {
-    opacity: 1;
-    transform: translate(0);
+  @media screen and (max-width: 1134px) {
+    flex-direction: column;
   }
 `;
 
-const Card_men = styled.div`
-  display: flex;
-  height: 100%;
-  width: 700px;
-  cursor: pointer;
-  &:hover .card_image {
-    opacity: 0.5;
-    transform: scale(1);
-  }
-
-  &:hover .card_body::before {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  &:hover .card_description {
-    opacity: 1;
-    transform: translate(0);
-  }
-`;
-const Card_innermen = styled.div`
-  position: relative;
-  width: 100%;
-  height: 100%;
-
-  background-color: #000;
-  overflow: hidden;
-
-  display: flex;
-`;
-
-const Image = styled.img`
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  transform: scale(1.15);
-  transition: opacity 0.25s, transform 0.35s;
-`;
-const Image_women = styled.img`
-  width: 100%;
-  object-fit: cover;
-  transform: scale(1.15);
-  transition: opacity 0.25s, transform 0.35s;
-`;
-
-const CardBody = styled.div`
-  position: absolute;
-  inset: 0;
-  padding: 50px;
-  color: #fff;
-  text-align: center;
+const CategoryLeftConatiner = styled.div`
+  width: 50%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  row-gap: 15px;
-  justify-content: center;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 20px;
-    border: 2px solid #fff;
-    opacity: 0;
-    transform: scale(1.2);
-    transition: opacity 0.25s, transform 0.25s;
+  padding: 15px;
+  padding-right: 0;
+  @media screen and (max-width: 1134px) {
+    width: 100%;
+    padding: 15px;
   }
 `;
 
-const CardTitle = styled.h2`
-  letter-spacing: 5px;
-  text-align: center;
-  text-shadow: 1px 1px 10px rgba(0, 0, 0, 0.5);
-`;
-
-const CardDescription = styled.p`
-  font-size: 20px;
-  opacity: 0;
-  transform: translateX(-25px);
-  transition: opacity 0.25s, transform 0.25s;
-`;
-
-const TwoCards = styled.div`
+const CategoryRightContainer = styled.div`
+  width: 50%;
   display: flex;
+  flex-direction: column;
+  padding: 15px;
+  padding-left: 0;
+  @media screen and (max-width: 1134px) {
+    width: 100%;
+    padding: 15px;
+  }
 `;
-const ThreeCards = styled.div`
-  width: 700px;
+
+const SmallContainer = styled.div`
+  display: flex;
+  justify-content: center;
+  @media screen and (max-width: 440px) {
+    flex-direction: column;
+    align-items: center;
+  }
 `;
+
+const LargeConatiner = styled.div`
+  padding: 0 70px;
+  display: flex;
+  justify-content: center;
+  @media screen and (min-width: 668px) and (max-width: 1134px) {
+    padding: 0px 170px;
+  }
+`;
+
+const BackgroundImage = styled.img`
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 1;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0.9;
+`;
+
+const StyledButton = styled.button`
+  display: block;
+  background-color: ${(props) => "props.bg-color"};
+  color: ${(props) => "props.color"};
+  font-size: 0.9rem;
+  height: 40px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 20px;
+  box-sizing: border-box;
+  cursor: pointer;
+  position: absolute;
+  top: 150px;
+  z-index: 2;
+  left: 95px;
+`;
+
+const StartText = styled.h4`
+  color: white;
+  position: absolute;
+  z-index: 2;
+  top: 45px;
+  left: 80px;
+`;
+const MiddleText = styled.h2`
+  color: white;
+  position: absolute;
+  z-index: 2;
+  top: 65px;
+  left: 80px;
+`;
+const LastText = styled.h1`
+  opacity: 0.7;
+  position: absolute;
+  z-index: 2;
+  top: 95px;
+  left: 80px;
+  text-transform: uppercase;
+`;
+
 const Categories = () => {
   return (
     <>
-      <Container>
-        <Wrapper>
-            <Link to="/products">
-          <Card_men>
-            <Card_innermen>
-
-              <Image
-                src="https://images.pexels.com/photos/6616676/pexels-photo-6616676.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                alt=""
-                className="card_image"
-              />
-              <CardBody>
-                <CardTitle className="card_title">Men Categories</CardTitle>
-                <CardDescription className="card_description">
-                  Fashion For Men
-                </CardDescription>
-              </CardBody>
-            </Card_innermen>
-          </Card_men>
-            </Link>
-          <ThreeCards>
-            <TwoCards>
-            <Link to="/products">
-
-              <Card style={{ cursor: "pointer" }}>
-                <Image
-                  src="https://images.pexels.com/photos/62689/pexels-photo-62689.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                  alt=""
-                  className="card_image"
-                />
-                <CardBody>
-                  <CardTitle className="card_title">Accessories</CardTitle>
-                  <CardDescription className="card_description">
-                    For Men and Women
-                  </CardDescription>
-                </CardBody>
-              </Card>
-            </Link>
-            <Link >
-
-              <Card style={{ cursor: "pointer" }}>
-                <Image
-                  src="https://images.pexels.com/photos/609771/pexels-photo-609771.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                  alt=""
-                  className="card_image"
-                />
-                <CardBody>
-                  <CardTitle className="card_title">Shoes Categories</CardTitle>
-                  <CardDescription className="card_description">
-                    Footwears For Men And Women
-                  </CardDescription>
-                </CardBody>
-              </Card>
-            </Link>
-            </TwoCards>
-            <Link to="/products">
-
-            <Women_card>
-              <Image_women
-                src="https://images.pexels.com/photos/2043590/pexels-photo-2043590.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                alt=""
-                className="card_image"
-              />
-              <CardBody>
-                <CardTitle className="card_title">Women Categories</CardTitle>
-                <CardDescription className="card_description">
-                  Fashion For Women
-                </CardDescription>
-              </CardBody>
-            </Women_card>
-            </Link>            
-          </ThreeCards>
-        </Wrapper>
-      </Container>
+      <GlobalStyle />
+      <CategoryContainer>
+        <CategoryLeftConatiner>
+          <SmallContainer>
+            <CategorySmallBox>
+              <StartText>Shop</StartText>
+              <MiddleText>For</MiddleText>
+              <LastText>Shoes</LastText>
+              <BackgroundImage src={img} alt="" />
+              <StyledButton bg-color="black" color="white">
+                Explore
+              </StyledButton>
+            </CategorySmallBox>
+            <CategorySmallBox>
+              <StartText>Shop</StartText>
+              <MiddleText>For</MiddleText>
+              <LastText>Shoes</LastText>
+              <BackgroundImage src={img} alt="" />
+              <StyledButton bg-color="black" color="white">
+                Explore
+              </StyledButton>
+            </CategorySmallBox>
+          </SmallContainer>
+          <LargeConatiner>
+            <CategoryLargeBox>
+              <StartText>Shop</StartText>
+              <MiddleText>For</MiddleText>
+              <LastText>Shoes</LastText>
+              <BackgroundImage src={img} alt="" />
+              <StyledButton bg-color="black" color="white">
+                Explore
+              </StyledButton>
+            </CategoryLargeBox>
+          </LargeConatiner>
+        </CategoryLeftConatiner>
+        <CategoryRightContainer>
+          <LargeConatiner>
+            <CategoryLargeBox>
+              <StartText>Shop</StartText>
+              <MiddleText>For</MiddleText>
+              <LastText>Shoes</LastText>
+              <BackgroundImage src={img} alt="" />
+              <StyledButton bg-color="black" color="white">
+                Explore
+              </StyledButton>
+            </CategoryLargeBox>
+          </LargeConatiner>
+          <SmallContainer>
+            <CategorySmallBox>
+              <StartText>Shop</StartText>
+              <MiddleText>For</MiddleText>
+              <LastText>Shoes</LastText>
+              <BackgroundImage src={img} alt="" />
+              <StyledButton bg-color="black" color="white">
+                Explore
+              </StyledButton>
+            </CategorySmallBox>
+            <CategorySmallBox>
+              <StartText>Shop</StartText>
+              <MiddleText>For</MiddleText>
+              <LastText>Shoes</LastText>
+              <BackgroundImage src={img} alt="" />
+              <StyledButton bg-color="black" color="white">
+                Explore
+              </StyledButton>
+            </CategorySmallBox>
+          </SmallContainer>
+        </CategoryRightContainer>
+      </CategoryContainer>
     </>
   );
 };
