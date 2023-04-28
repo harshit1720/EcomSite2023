@@ -21,24 +21,18 @@ export default function ProductList() {
   }, [dispatch]);
 
   return (
-    <div className="product-div">
-      <Topbar />
+    <>
       <Sidebar />
-      <div className="product-items-container">
-        <div className="card-list">
-          {loading ? (
-            <div>{loading}</div>
-          ) : error ? (
-            <div>{error}</div>
-          ) : (
-            products.map((product) => (
-              <div className="card" key={product._id}>
-                <ProductsItems product={product} />
-              </div>
-            ))
-          )}
-        </div>
+      <div className="product">
+      <h1 className="productTitle">Order Details</h1>
+      {
+        loading ? (loading) : error ? (error) : (
+          <ProductsItems products={products} />
+        )
+      }
+     
       </div>
-    </div>
+    </>
+    
   );
 }

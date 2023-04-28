@@ -1,7 +1,17 @@
 import "./widgetSm.css";
 import { Visibility } from "@material-ui/icons";
-
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { listUser } from "../../Redux/Actions/userActions";
 export default function WidgetSm() {
+  const dispatch = useDispatch();
+  const userList = useSelector((state) => state.userList);
+
+  const { loading, error, users } = userList;
+
+  useEffect(() => {
+    dispatch(listUser());
+  }, [dispatch]);
   return (
     <div className="widgetSm">
       <span className="widgetSmTitle">New Join Members</span>

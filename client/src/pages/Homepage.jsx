@@ -3,7 +3,7 @@ import React from "react";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import styled from "styled-components";
-import { Slider } from "../components/Slider";
+import  Slider  from "../components/Slider";
 import Card from "../components/Card";
 import Products from "../components/Products";
 import NewArrivals from "../components/NewArrivals";

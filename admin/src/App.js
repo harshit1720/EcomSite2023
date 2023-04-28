@@ -9,8 +9,23 @@ import Product from "./pages/product/Product";
 import NewProduct from "./pages/newProduct/NewProduct";
 import Login from "./pages/login/Login"
 import PrivateRouter from "./PrivateRouter"
-
+import Order from "./pages/order/Order";
+import {useDispatch , useSelector} from "react-redux"
+import { useEffect } from "react";
+import { listProducts } from "./Redux/Actions/ProductActions";
+import  { listOrders} from "./Redux/Actions/OrderActions"
 function App() {
+  const dispatch = useDispatch()
+
+  const userLogin = useSelector((state) => state.userLogin)
+  const { userInfo} = userLogin
+
+  useEffect(()=>{
+    if (userInfo && userInfo.isAdmin) {
+      dispatch(listProducts())
+      dispatch(listOrders())
+    }
+  },[dispatch , userInfo])
   return (
     <>
 
@@ -26,6 +41,7 @@ function App() {
           <PrivateRouter path="/products" component={ProductList}></PrivateRouter>
           <PrivateRouter path="/product/:productId" component={Product}></PrivateRouter>
           <PrivateRouter path="/newproduct" component={NewProduct}></PrivateRouter>
+          <PrivateRouter path="/order" component={Order}></PrivateRouter>
           <Route path="/login"><Login /></Route>
         </Switch>
       </div>

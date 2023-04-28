@@ -1,6 +1,6 @@
 import express from "express";
 import asyncHandler from "express-async-handler";
-import {protect} from "../Middleware/AuthMiddleware.js";
+import { protect, admin } from "../Middleware/AuthMiddleware.js";
 import Order from "./../Models/OrderModel.js";
 const orderRouter = express.Router();
 
@@ -39,6 +39,27 @@ orderRouter.post(
   })
 );
 
+
+// ADMIN GET ALL ORDERS
+
+orderRouter.get(
+  "/all",
+  protect,
+  admin,
+  async (req, res) => {
+    try {
+      const orders = await Order.find({})
+        .sort({ _id: -1 })
+        .populate("user", "id name email");
+      res.json(orders);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ message: "Server error" });
+    }
+  }
+);
+
+
 // GET ORDER BY ID
 orderRouter.get(
   "/:id",
@@ -75,14 +96,25 @@ orderRouter.put(
         email_address: req.body.email_address,
       };
 
-      const updatedOrder = await order.save()
-      res.json(updatedOrder)
-
+      const updatedOrder = await order.save();
+      res.json(updatedOrder);
     } else {
       res.status(404);
       throw new Error("Order Not Found");
     }
   })
 );
+
+// USER LOGIN ORDERS
+orderRouter.get(
+  "/",
+  protect,
+  asyncHandler(async (req, res) => {
+    const order = await Order.find({ user: req.user._id }).sort({ _id: -1 });
+    res.json(order);
+  })
+);
+
+
 
 export default orderRouter;

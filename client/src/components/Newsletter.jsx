@@ -97,17 +97,17 @@ const Title = styled.h2`
 
 `;
 const Image = styled.img`
-position: absolute;
 left: 0;
+overflow-x: hidden;
   margin-left: 2px;
- 
+ width: 99%;
 height: 100%;
 `;
 const P = styled.p`
 position: absolute;
 right: 50px;
 top:90px;
-background: linear-gradient(90deg, rgba(255,255,255,1) 50%, rgba(0,0,0,1) 50%);
+background: gray;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -120,9 +120,9 @@ const P2 = styled.p`
   position: absolute;
   right: 50px;
   top: 150px;
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: bold;
-  background: linear-gradient(90deg, rgba(255,255,255,1) 51%, rgba(0,0,0,1) 81%);
+  background: gray;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
