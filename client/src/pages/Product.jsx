@@ -5,7 +5,7 @@ import Navbar from "../components/Navbar";
 import { useNavigate } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { listProductDetails } from "../Redux/Actions/ProductActions.js";
+import { listProductDetails } from "../redux/Actions/ProductActions.js";
 import { Rating } from "../components/Rating";
 import Footer from "./../components/Footer";
 

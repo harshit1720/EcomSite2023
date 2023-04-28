@@ -4,9 +4,9 @@ import Navbar from "./Navbar";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
-import { ORDER_CREATE_RESET } from "../Redux/Constants/OrderConstants";
-import { createOrder } from "../Redux/Actions/OrderActions.js";
-import { register } from "./../Redux/Actions/userActions";
+import { ORDER_CREATE_RESET } from "../redux/Constants/OrderConstants";
+import { createOrder } from "../redux/Actions/OrderActions.js";
+import { register } from "../redux/Actions/userActions.js";
 import Footer from "./Footer";
 
 const Container = styled.div`
@@ -18,14 +18,14 @@ const OrderDetails = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  
+
   padding-top: 50px;
   padding-bottom: 40px;
   width: 100%;
 `;
 const OrderDetailsBox = styled.div`
-background-color: #d4d4d4;
-display: flex;
+  background-color: #d4d4d4;
+  display: flex;
   align-items: center;
   justify-content: center;
   width: 80%;
@@ -73,7 +73,6 @@ const Quantity = styled.div`
 
 const Total = styled.div`
   text-align: center;
-  
 `;
 
 const TableBox = styled.div`
@@ -194,41 +193,41 @@ export const PlaceOrder = () => {
       <Navbar />
       <Container>
         <OrderDetails>
-        <OrderDetailsBox>
-
-          <OrderBox>
-            <i className="fas fa-user"></i>
-          </OrderBox>
-          <CustomerSection>
-            <h4>
-              <strong>Customer</strong>
-            </h4>
-            <p>Name: {userInfo.name}</p>
-            <p>Email: {userInfo.email}</p>
-          </CustomerSection>
-          <OrderBox>
-            <i className="fas fa-truck-moving"></i>
-          </OrderBox>
-          <OrderInfo>
-            <h4>
-              <strong>Order Info</strong>
-            </h4>
-            <p>Shipping: {cart.shippingAddress.country}</p>
-            <p>Pay Method: {cart.paymentMethod}</p>
-          </OrderInfo>
-          <OrderBox>
-            <i className="fas fa-map-marker-alt"></i>
-          </OrderBox>
-          <DeliverTo>
-            <h4>
-              <strong>Deliver to</strong>
-            </h4>
-            <p>
-              Address: {cart.shippingAddress.city},{" "}
-              {cart.shippingAddress.address}, {cart.shippingAddress.postalCode}
-            </p>
-          </DeliverTo>
-        </OrderDetailsBox>
+          <OrderDetailsBox>
+            <OrderBox>
+              <i className="fas fa-user"></i>
+            </OrderBox>
+            <CustomerSection>
+              <h4>
+                <strong>Customer</strong>
+              </h4>
+              <p>Name: {userInfo.name}</p>
+              <p>Email: {userInfo.email}</p>
+            </CustomerSection>
+            <OrderBox>
+              <i className="fas fa-truck-moving"></i>
+            </OrderBox>
+            <OrderInfo>
+              <h4>
+                <strong>Order Info</strong>
+              </h4>
+              <p>Shipping: {cart.shippingAddress.country}</p>
+              <p>Pay Method: {cart.paymentMethod}</p>
+            </OrderInfo>
+            <OrderBox>
+              <i className="fas fa-map-marker-alt"></i>
+            </OrderBox>
+            <DeliverTo>
+              <h4>
+                <strong>Deliver to</strong>
+              </h4>
+              <p>
+                Address: {cart.shippingAddress.city},{" "}
+                {cart.shippingAddress.address},{" "}
+                {cart.shippingAddress.postalCode}
+              </p>
+            </DeliverTo>
+          </OrderDetailsBox>
         </OrderDetails>
         <SectionContainer>
           {cart.cartItems.length === 0 ? (
@@ -239,7 +238,11 @@ export const PlaceOrder = () => {
                 <OrderProductRow key={index}>
                   <div>
                     <img
-                      style={{ width: "100px", height: "140px", padding: "10px" }}
+                      style={{
+                        width: "100px",
+                        height: "140px",
+                        padding: "10px",
+                      }}
                       src={item.image}
                       alt={item.name}
                     ></img>
