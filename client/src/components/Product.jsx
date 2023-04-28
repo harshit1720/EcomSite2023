@@ -107,24 +107,26 @@ const Image = styled.img`
 
 const Product = ({ item }) => {
   return (
-    <Container>
-      <CardContainer>
-        <Link to={`/product/${item._id}`} style={{ textDecoration: "none" }}>
-          <ImgBox>
-            <Image src={item.image} alt="mouse corsair" />
-          </ImgBox>
-          <ContentBox>
-            <Title>{item.name}</Title>
-            <Price>
-              Rs
-              {item.price}
-              <span className="small">.00</span>
-            </Price>
-            <Buy>Add To Cart</Buy>
-          </ContentBox>
-        </Link>
-      </CardContainer>
-    </Container>
+    <>
+      <Container>
+        <CardContainer>
+          <Link to={`/product/${item._id}`} style={{ textDecoration: "none" }}>
+            <ImgBox>
+              <Image src={item.image} alt="mouse corsair" />
+            </ImgBox>
+            <ContentBox>
+              <Title>{item.name}</Title>
+              <Price>
+                Rs
+                {item.price}
+                <span className="small">.00</span>
+              </Price>
+              <Buy>Add To Cart</Buy>
+            </ContentBox>
+          </Link>
+        </CardContainer>
+      </Container>
+    </>
   );
 };
 

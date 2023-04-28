@@ -6,21 +6,17 @@ import { sliderItems } from "../data";
 import { mobile } from "../responsive";
 
 const Container = styled.div`
-
-padding: 100px;
-margin-bottom: 100px;
+  margin-top: 4rem;
+  width: 100%;
   height: 70vh;
   display: flex;
-  align-item: center;
-  justify-content: center;
   position: relative;
   overflow: hidden;
-  ${mobile({ display: "none" })}
+  ${mobile({ display: "flex" })}
 `;
 const SliderBox = styled.div`
-border-radius: 30px;
-width: 80vw;
-  margin-top: 4rem;
+  width: 100%;
+  margin-top: 0.4rem;
   object-fit: contain;
   display: flex;
   position: relative;
@@ -29,6 +25,9 @@ width: 80vw;
 `;
 
 const Arrow = styled.div`
+  width: 50px;
+  height: 50px;
+  background-color: #fff7f7;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -36,11 +35,11 @@ const Arrow = styled.div`
   position: absolute;
   top: 0;
   bottom: 0;
-  left: ${(props) => props.direction === "left" && "20px"};
-  right: ${(props) => props.direction === "right" && "20px"};
+  left: ${(props) => props.direction === "left" && "10px"};
+  right: ${(props) => props.direction === "right" && "10px"};
   margin: auto;
   opacity: 0.5;
-  z-index: 3;
+  z-index: 2;
   cursor: pointer;
 `;
 
@@ -80,23 +79,22 @@ export const Slider = () => {
   };
 
   return (
-    <Container><Arrow direction="left" onClick={() => handleClick("left")}>
+    <Container>
+      <Arrow direction="left" onClick={() => handleClick("left")}>
         <ArrowLeft style={{ width: "40px", height: "100px" }}></ArrowLeft>
       </Arrow>
-    <SliderBox>
-
-      
-      <Wrapper slideIndex={slideIndex}>
-        {sliderItems.map((item) => (
-          <Slide bg={item.bg}>
-            <ImgContainer>
-              <Image src={item.img} />
-            </ImgContainer>
-          </Slide>
-        ))}
-      </Wrapper>
-      
-    </SliderBox><Arrow direction="right" onClick={() => handleClick("right")}>
+      <SliderBox>
+        <Wrapper slideIndex={slideIndex}>
+          {sliderItems.map((item) => (
+            <Slide bg={item.bg}>
+              <ImgContainer>
+                <Image src={item.img} />
+              </ImgContainer>
+            </Slide>
+          ))}
+        </Wrapper>
+      </SliderBox>
+      <Arrow direction="right" onClick={() => handleClick("right")}>
         <ArrowRight style={{ width: "40px", height: "100px" }}></ArrowRight>
       </Arrow>
     </Container>
