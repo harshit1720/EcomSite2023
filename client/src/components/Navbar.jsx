@@ -9,6 +9,7 @@ import {
 import { useSelector } from "react-redux";
 
 import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 const NavbarWrapper = styled.div`
   display: flex;
@@ -104,11 +105,65 @@ const NavBadge = styled(Badge)`
     min-width: 13px;
   }
 `;
+const DropdownContainer = styled.div`
+  position: relative;
+  display: flex;
+`;
+
+const DropdownButton = styled.button`
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+`;
+
+const DropdownIcon = styled.i`
+  font-size: 12px;
+  margin-left: 0.2rem;
+  &:hover {
+    transform: scale(1.1);
+  }
+`;
+
+const DropdownMenu = styled.ul`
+  position: absolute;
+  top: 80%;
+  right: 0;
+  z-index: 1;
+
+  list-style: none;
+  background-color: #fff;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  min-width: 120px;
+`;
+
+const DropdownMenuItem = styled.li`
+  padding: 0.2rem;
+  text-align: center;
+  cursor: pointer;
+  font-size: 16px;
+  &:hover {
+    background-color: #f2f2f2;
+  }
+`;
+
+const UserName = styled.span`
+  margin-right: 0.5rem;
+  font-size: 14px;
+`;
 
 const Navbar = () => {
   const navigate = useNavigate();
   const cart = useSelector((state) => state.cart);
   const { cartItems } = cart;
+  const [isOpen, setIsOpen] = useState(false);
+
+  const handleToggle = () => {
+    setIsOpen(!isOpen);
+  };
   return (
     <NavbarWrapper>
       <div
@@ -135,7 +190,6 @@ const Navbar = () => {
             }}
           />
           <SearchBar type="text" placeholder="Search..." />
-
           <NavIconButton>
             <Link to="/login">
               <PersonOutline
@@ -146,6 +200,19 @@ const Navbar = () => {
               />
             </Link>
           </NavIconButton>
+
+          <DropdownContainer>
+            <DropdownButton onClick={handleToggle}>
+              <UserName>Hi, Rohan</UserName>
+              <DropdownIcon className="fa fa-chevron-down" />
+            </DropdownButton>
+            {isOpen && (
+              <DropdownMenu>
+                <DropdownMenuItem>Profile</DropdownMenuItem>
+                <DropdownMenuItem>Logout</DropdownMenuItem>
+              </DropdownMenu>
+            )}
+          </DropdownContainer>
           <Link to="/cart">
             <NavBadge badgeContent={cartItems.length} color="primary">
               <NavIconButton>
