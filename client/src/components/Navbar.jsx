@@ -32,7 +32,7 @@ const SearchBar = styled.input`
   padding: 10px;
   transition-duration: 500ms;
   background-repeat: no-repeat;
-  margin-top: 4px;
+  margin-top: 5px;
   font-size: 15px;
   cursor: "pointer";
   color: white;
@@ -129,7 +129,7 @@ const Navbar = () => {
           <SearchOutlined
             style={{
               position: "fixed",
-              margin: "10px",
+              margin: "12px",
               cursor: "pointer",
               color: "black",
             }}
