@@ -3,7 +3,6 @@ import { Badge, IconButton } from "@mui/material";
 import {
   PersonOutline,
   ShoppingBagOutlined,
-  MenuOutlined,
   SearchOutlined,
 } from "@mui/icons-material";
 import { useSelector } from "react-redux";
@@ -203,7 +202,7 @@ const Navbar = () => {
 
           <DropdownContainer>
             <DropdownButton onClick={handleToggle}>
-              <UserName>Hi, Rohan</UserName>
+              <UserName>Hi, Admin</UserName>
               <DropdownIcon className="fa fa-chevron-down" />
             </DropdownButton>
             {isOpen && (

@@ -27,7 +27,7 @@ const ImageItem = styled.img`
 
 const CardWrapper = styled.div`
   max-width: 1100px;
-  padding-top: 50px;
+  padding-top: 40px;
   margin: 0 auto 40px;
 `;
 
@@ -68,21 +68,26 @@ const ProductRating = styled.div`
 const ProductPrice = styled.div`
   margin: 1rem 0;
   font-size: 1rem;
+
   font-weight: 700;
   p {
     margin: 0.5rem 0;
+    font-family: sans-serif;
+    font-size: 24px;
   }
   span {
     color: #f64749;
     margin-left: 5px;
+    font-family: sans-serif;
   }
 `;
 const ProductDetail = styled.div`
   margin: 1rem 0;
-  h2 {
+  h3 {
     color: #12263a;
     padding-bottom: 0.2rem;
-    font-weight: 600;
+    font-weight: 400;
+    font-family: sans-serif;
   }
   p {
     font-size: 0.9rem;
@@ -139,6 +144,7 @@ const ProductTitle = styled.h2`
   font-size: 24px;
   text-transform: capitalize;
   font-weight: 700;
+  font-family: sans-serif;
   position: relative;
   color: #12263a;
   margin: 1rem 0;
@@ -248,7 +254,7 @@ const ProductDetails = () => {
             <ProductRating></ProductRating>
             <ProductPrice>
               <p>
-                Price:<span>RS {product.price}</span>
+                Rs<span style={{ color: "black" }}>{product.price}</span>
               </p>
               {product.countInStock > 0 ? (
                 <span>In Stock</span>
@@ -257,7 +263,7 @@ const ProductDetails = () => {
               )}
             </ProductPrice>
             <ProductRating>
-              Reviews{" "}
+              Reviews
               <Rating
                 style={{ marginright: "10px" }}
                 value={product.rating}
@@ -265,7 +271,7 @@ const ProductDetails = () => {
               />
             </ProductRating>
             <ProductDetail>
-              <h2>About this item: </h2>
+              <h3>Product Detail: </h3>
               <p>{product.description}</p>
               {product.countInStock > 0 ? (
                 <QantityButtonContainer>

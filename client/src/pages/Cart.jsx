@@ -10,7 +10,7 @@ import { Link } from "react-router-dom";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { addtoCart, removefromcart } from "../redux/Actions/cartActions.js";
-import img from "../images/emptycart.png";
+import img from "../images/emptybag.png";
 
 const Container = styled.div`
   display: flex;
@@ -165,12 +165,12 @@ const ProceedToPayButton = styled.button`
 `;
 
 const Emptycart = styled.div`
-  width: 100vw;
-  height: 100vh;
+  width: 90vw;
+  height: 90vh;
   display: flex;
   align-items: center;
   text-align: center;
-  margin: 50px;
+  margin: 0px;
   justify-content: center;
 `;
 
@@ -231,7 +231,7 @@ const CheckoutPage = () => {
                 </Link>
               </p>
               <ImageConatiner>
-                <img src={img} alt="" />
+                <img src={img} alt="empty cart" />
               </ImageConatiner>
             </Emptycart>
           </>

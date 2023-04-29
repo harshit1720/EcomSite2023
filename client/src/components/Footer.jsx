@@ -2,9 +2,9 @@ import React from "react";
 import styled from "styled-components";
 import { FaInstagram, FaFacebook, FaLinkedin, FaTwitter } from "react-icons/fa";
 const FooterContainer = styled.footer`
-  background-color: black;
+  background-color: rgb(235, 235, 235, 1);
   padding: 40px 0;
-  color: white;
+  color: black;
 `;
 const Title = styled.p`
   font-size: 30px;
@@ -13,12 +13,12 @@ const Title = styled.p`
 `;
 const FooterWrapper = styled.div`
   display: flex;
-  justify-content: space-between;
+  justify-content: space-evenly;
   align-items: flex-start;
   flex-wrap: wrap;
   max-width: 1200px;
   margin: 0 auto;
-  color: white;
+  color: black;
 `;
 
 const FooterSection = styled.div`
@@ -29,33 +29,31 @@ const FooterSection = styled.div`
 `;
 
 const SectionHeading = styled.h4`
-  text-align: center;
-  font-size: 20px;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 700;
   margin-bottom: 20px;
-  color: #08a3f4;
+  font-family: sans-serif;
+  color: black;
 `;
 
 const SectionLinkList = styled.ul`
   list-style: none;
   margin: 0;
   padding: 0;
-  color: white;
-  text-align: center;
+  color: black;
 `;
 
 const SectionLink = styled.li`
   margin-bottom: 10px;
-  color: white;
+  color: black;
   font-weight: 300;
   font-stretch: normal;
   font-size: 15px;
-  line-height: 30px;
+  line-height: 20px;
   font-family: Poppins, sans-serif;
   cursor: pointer;
   &:hover {
     color: #08a3f4;
-    transform: scaleX(1.1);
   }
 `;
 
@@ -65,14 +63,13 @@ const LocationSubtitle = styled.p`
   font-size: 16px;
   line-height: 30px;
   font-family: Poppins, sans-serif;
-
-  color: white;
+  color: black;
 `;
 
 const CopyrightText = styled.p`
   font-size: 14px;
   margin: 0;
-  color: white;
+  color: black;
   margin-top: 2rem;
 `;
 
@@ -82,16 +79,16 @@ const SocialIconList = styled.ul`
   margin: 0;
   padding: 0;
   justify-content: center;
-  color: white;
+  color: black;
   margin-top: 2rem;
 `;
 
 const SocialIcon = styled.li`
   margin-right: 10px;
-  color: #08a3f4;
+  color: #868686;
   cursor: pointer;
   &:hover {
-    color: white;
+    color: black;
   }
 `;
 
@@ -100,7 +97,7 @@ const TextLink = styled.a`
   font-family: Poppins, sans-serif;
   margin-top: 2rem;
   margin-left: 20px;
-  color: white;
+  color: black;
   text-decoration: none;
   &:hover {
     color: #08a3f4;
@@ -112,20 +109,21 @@ const Footer = () => {
     <FooterContainer>
       <FooterWrapper>
         <FooterSection>
-          <Title>ShopSide</Title>
+          <Title>
+            Shop<span style={{ color: "black" }}>Side</span>
+          </Title>
           <LocationSubtitle>
             <h2
               style={{
-                color: "#08a3f4",
+                color: "black",
                 marginTop: "2rem",
                 marginBottom: "1rem",
-                fontWeight: 400,
+                fontFamily: "sans-serif",
+                fontWeight: 700,
               }}
             >
-              Location
+              Shop Non-Stop On ShopSide
             </h2>
-            Mumbai Vakola, <br /> Santacruz, Mumbai, MH - 400055 <br /> Indore
-            Scheme No. 71, <br /> Gumasta Nagar, Indore, MP- 452009
           </LocationSubtitle>
         </FooterSection>
         <FooterSection>
@@ -138,15 +136,6 @@ const Footer = () => {
           </SectionLinkList>
         </FooterSection>
         <FooterSection>
-          <SectionHeading>Top Products</SectionHeading>
-          <SectionLinkList>
-            <SectionLink>Men</SectionLink>
-            <SectionLink>Women</SectionLink>
-            <SectionLink>Kids</SectionLink>
-            <SectionLink>All Products</SectionLink>
-          </SectionLinkList>
-        </FooterSection>
-        <FooterSection>
           <SectionHeading>Services</SectionHeading>
           <SectionLinkList>
             <SectionLink>Return Policy</SectionLink>
@@ -155,6 +144,7 @@ const Footer = () => {
             <SectionLink>Safe Payment</SectionLink>
           </SectionLinkList>
         </FooterSection>
+
         <FooterSection>
           <SectionHeading>Contact</SectionHeading>
           <SectionLinkList>

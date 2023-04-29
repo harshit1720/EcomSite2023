@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Navbar from "../components/Navbar";
+
 import styled from "styled-components";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -7,16 +7,19 @@ import { register } from "../redux/Actions/userActions.js";
 const RegisterWrapper = styled.div`
   height: 70vh;
   margin: 50px;
-  border: 6px solid #08a3f4;
-  outline: 5px solid white;
+
   outline-offset: -9px;
   padding: 50px;
   display: grid;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  margin-top: 100px;
-  background: linear-gradient(45deg, #08a3f4, #4ddd);
+  margin-top: 20px;
+
+  h3 {
+    text-align: center;
+    font-size: 24px;
+  }
 `;
 const FORM = styled.form`
   background: white;
@@ -25,9 +28,9 @@ const FORM = styled.form`
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  border: 2px solid transparent;
-  border-radius: 20px;
-  box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.9);
+  border: 1px solid gray;
+  border-radius: 10px;
+
   h2 {
     padding-bottom: 20px;
     font-size: 24px;
@@ -37,10 +40,10 @@ const FORM = styled.form`
 `;
 
 const Input = styled.input`
-  padding: 10px;
+  padding: 8px;
   margin: 0.5rem;
   width: 250px;
-  border-radius: 20px;
+  border-radius: 10px;
   border: 1px solid black;
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.4);
   outline: none;
@@ -50,7 +53,7 @@ const Button = styled.button`
   background-color: #000;
   color: white;
   border: 2px solid #000;
-  width: 100px;
+  width: 260px;
   height: 36px;
   margin-top: 20px;
   margin-bottom: 20px;
@@ -58,7 +61,7 @@ const Button = styled.button`
   font-size: 16px;
   font-weight: 300;
   font-family: Poppins, sans-serif;
-
+  border-radius: 10px;
   &:hover {
     background-color: white;
     color: black;
@@ -66,8 +69,8 @@ const Button = styled.button`
   }
 `;
 const LoginPage = styled.div`
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 14px;
+
   text-align: center;
   font-family: Poppins, sans-serif;
 `;
@@ -98,8 +101,10 @@ export default function Component() {
 
   return (
     <>
-      <Navbar />
       <RegisterWrapper>
+        <h3>
+          <span style={{ color: "#08a3f4" }}>Shop</span>Side
+        </h3>
         {error}
         {loading}
         <FORM onSubmit={submitHandler}>

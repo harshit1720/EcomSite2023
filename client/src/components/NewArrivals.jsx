@@ -7,8 +7,8 @@ const Container = styled.div`
   align-items: center;
   justify-content: center;
   gap: 50px;
-  margin-bottom: 100px;
-  margin-top: 100px;
+  margin-bottom: 50px;
+  margin-top: 40px;
 `;
 
 const Wrapper = styled.div`
@@ -41,7 +41,7 @@ const ImageText2 = styled.p`
 
   font-weight: 600;
   margin-left: 5%;
-  margin-top: 9%;
+  margin-top: 10%;
   letter-spacing: 1em;
 `;
 const Button = styled.button`
@@ -49,11 +49,19 @@ const Button = styled.button`
   font-size: 20px;
   font-weight: 600;
   margin-left: 16%;
-  margin-top: 12%;
+  margin-top: 14%;
+
+  color: black;
   border: none;
-  background: none;
-  text-decoration: underline;
+  padding: 5px 8px 5px 8px;
+
+  background-color: white;
+  text-decoration: none;
   cursor: pointer;
+  &:hover {
+    background-color: black;
+    color: white;
+  }
 `;
 
 const NewArrivals = () => {
@@ -61,9 +69,9 @@ const NewArrivals = () => {
     <Container>
       <Wrapper>
         <ImageText>#newarrivals</ImageText>
-        <ImageText2>Shop Latest trends</ImageText2>
+        <ImageText2>Shop Latest Trends</ImageText2>
         <Link to="/products">
-          <Button>Shop now</Button>
+          <Button>Shop Now</Button>
         </Link>
         <Image src="https://img.freepik.com/free-photo/surprised-happy-girl-pointing-left-recommend-product-advertisement-make-okay-gesture_176420-20191.jpg?w=1060&t=st=1681712042~exp=1681712642~hmac=69d8a671d1167b625225aa4d85c68bbe92a17f6721dc77b9627f9de2f4c1d2ef"></Image>
       </Wrapper>
