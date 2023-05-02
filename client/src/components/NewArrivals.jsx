@@ -22,8 +22,11 @@ const Image = styled.img`
   width: 100%;
   object-fit: cover;
   object-position: 60% 30%;
+  border-radius : 30px;
+
 `;
 const ImageText = styled.p`
+  border-radius : 5px;
   position: absolute;
   background: black;
   color: white;
@@ -45,6 +48,7 @@ const ImageText2 = styled.p`
   letter-spacing: 1em;
 `;
 const Button = styled.button`
+  border-radius : 5px;
   position: absolute;
   font-size: 20px;
   font-weight: 600;

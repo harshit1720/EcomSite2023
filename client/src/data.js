@@ -1,7 +1,8 @@
 export const sliderItems = [
   {
     id: 1,
-    img: "https://static.vecteezy.com/system/resources/previews/004/299/835/original/online-shopping-on-phone-buy-sell-business-digital-web-banner-application-money-advertising-payment-ecommerce-illustration-search-free-vector.jpg",
+    img: "https://s3.amazonaws.com/thumbnails.venngage.com/template/f226734d-cba3-4dd1-a5d0-4670072cfcc2.png",
+    
     title: "Summer Sale",
     desc: "Fresh Styles At Uber-Low Cost  Best of Brand Under Rs 999",
     bg: "EDF1D6",
@@ -15,7 +16,7 @@ export const sliderItems = [
   },
   {
     id: 3,
-    img: "https://s3.amazonaws.com/thumbnails.venngage.com/template/f226734d-cba3-4dd1-a5d0-4670072cfcc2.png",
+    img: "https://static.vecteezy.com/system/resources/previews/004/299/835/original/online-shopping-on-phone-buy-sell-business-digital-web-banner-application-money-advertising-payment-ecommerce-illustration-search-free-vector.jpg",
     title: "Summer Sale",
     desc: "Male Fresh Styles At Uber-Low Cost  Best of Brand Under Rs 999",
     bg: "A77979",

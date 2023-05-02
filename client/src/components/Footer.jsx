@@ -20,6 +20,18 @@ const FooterWrapper = styled.div`
   margin: 0 auto;
   color: black;
 `;
+const FooterWrapper2 = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin: 0 auto;
+  color: black;
+  background-color: white;
+  width: 100%;
+  padding-bottom: 50px;
+  margin-top: 50px;
+`;
 
 const FooterSection = styled.div`
   margin-right: 50px;
@@ -70,7 +82,7 @@ const CopyrightText = styled.p`
   font-size: 14px;
   margin: 0;
   color: black;
-  margin-top: 2rem;
+  margin-top: 10px;
 `;
 
 const SocialIconList = styled.ul`
@@ -84,8 +96,15 @@ const SocialIconList = styled.ul`
 `;
 
 const SocialIcon = styled.li`
+ display: flex;
+  justify-content: center;
+  align-items: center;
   margin-right: 10px;
-  color: #868686;
+  width: 30px;
+  height: 30px;
+  border-radius: 30px;
+  background-color: gray;
+  color: white;
   cursor: pointer;
   &:hover {
     color: black;
@@ -95,7 +114,7 @@ const SocialIcon = styled.li`
 const TextLink = styled.a`
   font-size: 14px;
   font-family: Poppins, sans-serif;
-  margin-top: 2rem;
+  margin-top: 10px;
   margin-left: 20px;
   color: black;
   text-decoration: none;
@@ -155,26 +174,27 @@ const Footer = () => {
           </SectionLinkList>
         </FooterSection>
       </FooterWrapper>
-      <FooterWrapper>
+      <FooterWrapper2>
+       
+        <SocialIconList>
+          <SocialIcon>
+            <FaInstagram style={{ height: "18px", width: "18px" }} />
+          </SocialIcon>
+          <SocialIcon>
+            <FaFacebook style={{ height: "18px", width: "18px" }} />
+          </SocialIcon>
+          <SocialIcon>
+            <FaLinkedin style={{ height: "18px", width: "18px" }} />
+          </SocialIcon>
+          <SocialIcon>
+            <FaTwitter style={{ height: "18px", width: "18px" }} />
+          </SocialIcon>
+        </SocialIconList>
         <CopyrightText>
           Copyright © 2023 ShopSide. All Rights Reserved.
         </CopyrightText>
-        <SocialIconList>
-          <SocialIcon>
-            <FaInstagram style={{ height: "25px", width: "25px" }} />
-          </SocialIcon>
-          <SocialIcon>
-            <FaFacebook style={{ height: "25px", width: "25px" }} />
-          </SocialIcon>
-          <SocialIcon>
-            <FaLinkedin style={{ height: "25px", width: "25px" }} />
-          </SocialIcon>
-          <SocialIcon>
-            <FaTwitter style={{ height: "25px", width: "25px" }} />
-          </SocialIcon>
-        </SocialIconList>
         <TextLink href="#">Terms and Conditions | Privacy and Policy</TextLink>
-      </FooterWrapper>
+      </FooterWrapper2>
     </FooterContainer>
   );
 };

@@ -13,33 +13,21 @@ const Wrapper = styled.div`
 `;
 const HappyCustomer = styled.div`
   padding: 20px;
-  border: 2px solid black;
   display: flex;
   justify-content: space-evenly;
   width: 15%;
-  border: 2px solid #08a3f4;
-  outline: 1px solid blue;
-  outline-offset: -9px;
 `;
 const SecurePayment = styled.div`
-  border: 2px solid blue;
   padding: 20px;
   display: flex;
   justify-content: space-evenly;
   width: 15%;
-  border: 2px solid #08a3f4;
-  outline: 1px solid blue;
-  outline-offset: -9px;
 `;
 const Return = styled.div`
-  border: 2px solid black;
   padding: 20px;
   display: flex;
   justify-content: space-evenly;
   width: 15%;
-  border: 2px solid #08a3f4;
-  outline: 1px solid blue;
-  outline-offset: -9px;
 `;
 
 const Desc = styled.div``;

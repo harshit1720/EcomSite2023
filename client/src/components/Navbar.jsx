@@ -52,7 +52,6 @@ const Navbar = () => {
               justifyContent: "center",
               alignItems: "center",
             }}
-<<<<<<< HEAD
           >
             <Link
               to="/products"
@@ -85,10 +84,6 @@ const Navbar = () => {
               Contact Us
             </Link>
           </div>
-=======
-          />
-          <SearchBar type="text" placeholder="Search..." />
->>>>>>> 8cc3ebc524344505336c80b1ee8566ab7290a8cd
 
           {userInfo ? (
             <DropdownContainer>
