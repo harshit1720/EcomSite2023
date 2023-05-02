@@ -16,30 +16,37 @@ const Container = styled.div`
   background-image: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
 `;
 const ProductDiv = styled.div`
-  margin-top: 30px;
+  margin-top: 50px;
   width: 100%;
-  heigth: 70px;
+  height: 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
 `;
 
 const P = styled.p`
-  font-size: 2rem;
-  font-weight: bold;
-  margin-left: 30px;
+  font-size: 24px;
+  font-weight: 700;
+  margin-left: 50px;
+  font-family: sans-serif;
+  text-align: left;
 `;
 const P2 = styled.p`
-  font-size: 1rem;
-  font-weight: bold;
-  color: #42c2ff;
+  font-size: 18px;
+  font-weight: 700;
+  font-family: sans-serif;
+  color: black;
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-right: 50px;
+  &:hover {
+    color: #08a3f4;
+  }
 `;
 const CardDiv = styled.div`
   width: 100%;
-  border: 1px solid red;
 `;
 
 const Homepage = () => {
@@ -49,23 +56,34 @@ const Homepage = () => {
       <Slider />
       <Serives />
       <ProductDiv>
-        <P>Top Products</P>
-        <Link to="/products">
+        <P>
+          <span style={{ color: "#08a3f4", fontFamily: "sans-serif" }}>
+            Top
+          </span>
+          Products
+        </P>
+        <Link to="/products" style={{ textDecoration: "none" }}>
           <P2>
             View All<ArrowForwardIcon></ArrowForwardIcon>
           </P2>
         </Link>
       </ProductDiv>
       <Products />
-      <NewArrivals /> 
-     
+      <NewArrivals />
+
       <CardDiv>
-       <P>Best Products</P>
-     
-        <P2>
-          View All<ArrowForwardIcon></ArrowForwardIcon>
-        </P2>
-      
+        <P>
+          <span style={{ color: "#08a3f4", fontFamily: "sans-serif" }}>
+            Best
+          </span>
+          Products
+        </P>
+        <Link to="/products" style={{ textDecoration: "none" }}>
+          <P2>
+            View All<ArrowForwardIcon></ArrowForwardIcon>
+          </P2>
+        </Link>
+
         <Cards />
       </CardDiv>
       <Newsletter />

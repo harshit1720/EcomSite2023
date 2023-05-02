@@ -1,10 +1,6 @@
 import styled from "styled-components";
 import { Badge, IconButton } from "@mui/material";
-import {
-  PersonOutline,
-  ShoppingBagOutlined,
-  SearchOutlined,
-} from "@mui/icons-material";
+import { ShoppingBagOutlined } from "@mui/icons-material";
 import { useDispatch, useSelector } from "react-redux";
 
 import { Link, useNavigate } from "react-router-dom";
@@ -48,11 +44,10 @@ const Navbar = () => {
           <div
             style={{
               display: "flex",
-              display: "flex",
+
               justifyContent: "center",
               alignItems: "center",
             }}
-<<<<<<< HEAD
           >
             <Link
               to="/products"
@@ -62,7 +57,7 @@ const Navbar = () => {
                 textDecoration: "none",
               }}
             >
-              Products
+              <p>Products</p>
             </Link>
             <Link
               to="/about"
@@ -72,7 +67,7 @@ const Navbar = () => {
                 textDecoration: "none",
               }}
             >
-              About Us
+              <p>About Us</p>
             </Link>
             <Link
               to="/contact"
@@ -82,13 +77,9 @@ const Navbar = () => {
                 textDecoration: "none",
               }}
             >
-              Contact Us
+              <p>Contact Us</p>
             </Link>
           </div>
-=======
-          />
-          <SearchBar type="text" placeholder="Search..." />
->>>>>>> 8cc3ebc524344505336c80b1ee8566ab7290a8cd
 
           {userInfo ? (
             <DropdownContainer>
@@ -171,43 +162,43 @@ const NavbarWrapper = styled.div`
   z-index: 1;
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
 `;
-const SearchBar = styled.input`
-  position: relative;
-  width: 15px;
-  height: 15px;
-  border-radius: 20px;
-  padding: 10px;
-  transition-duration: 500ms;
-  background-repeat: no-repeat;
-  margin-top: 2px;
-  font-size: 15px;
-  cursor: "pointer";
-  color: white;
-  border: 1px solid gray;
-  overflow: hidden;
-  background-size: 22px;
-  /* background: black no-repeat transparent; */
-  background-position: 45% 50%;
+// const SearchBar = styled.input`
+//   position: relative;
+//   width: 15px;
+//   height: 15px;
+//   border-radius: 20px;
+//   padding: 10px;
+//   transition-duration: 500ms;
+//   background-repeat: no-repeat;
+//   margin-top: 2px;
+//   font-size: 15px;
+//   cursor: "pointer";
+//   color: white;
+//   border: 1px solid gray;
+//   overflow: hidden;
+//   background-size: 22px;
+//   /* background: black no-repeat transparent; */
+//   background-position: 45% 50%;
 
-  &:hover {
-    border: "2px solid #08a3f4";
-    background-size: "22px";
-    background-position: "45% 50%";
-  }
+//   &:hover {
+//     border: "2px solid #08a3f4";
+//     background-size: "22px";
+//     background-position: "45% 50%";
+//   }
 
-  &:focus {
-    width: 200px;
+//   &:focus {
+//     width: 200px;
 
-    padding-left: 40px;
-    color: black;
-    border: 1px solid #08a3f4;
-    outline: none;
-    background-color: #fcf7f7;
-    background-size: 22px;
-    background: no-repeat;
-    background-position: 40% 50%;
-  }
-`;
+//     padding-left: 40px;
+//     color: black;
+//     border: 1px solid #08a3f4;
+//     outline: none;
+//     background-color: #fcf7f7;
+//     background-size: 22px;
+//     background: no-repeat;
+//     background-position: 40% 50%;
+//   }
+// `;
 
 const Brand = styled.div`
   font-size: 30px;
@@ -225,6 +216,17 @@ const NavButtonWrapper = styled.div`
   justify-content: space-between;
   column-gap: 20px;
   z-index: 2;
+  p {
+    color: black;
+
+    font-weight: 500;
+    font-size: 16px;
+    padding-left: 10px;
+    &:hover {
+      color: #08a3f4;
+      transform: scaleX(1.1);
+    }
+  }
 `;
 
 const NavIconButton = styled(IconButton)`
