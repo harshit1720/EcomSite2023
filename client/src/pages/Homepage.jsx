@@ -11,6 +11,7 @@ import Serives from "../components/Serives";
 import Newsletter from "../components/Newsletter";
 import { Link } from "react-router-dom";
 import Cards from "../components/Cards";
+import Category from "../components/Categories";
 
 const Container = styled.div`
   background-image: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
@@ -45,7 +46,9 @@ const P2 = styled.p`
     color: #08a3f4;
   }
 `;
+
 const CardDiv = styled.div`
+  margin-top: 30px;
   width: 100%;
 `;
 
@@ -55,6 +58,7 @@ const Homepage = () => {
       <Navbar />
       <Slider />
       <Serives />
+      <Category />
       <ProductDiv>
         <P>
           <span style={{ color: "#08a3f4", fontFamily: "sans-serif" }}>
@@ -86,6 +90,7 @@ const Homepage = () => {
 
         <Cards />
       </CardDiv>
+      <Cards />
       <Newsletter />
       <Footer />
     </Container>
