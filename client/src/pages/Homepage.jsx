@@ -75,7 +75,7 @@ const Homepage = () => {
       <Products />
       <NewArrivals />
 
-      <CardDiv>
+      <ProductDiv>
         <P>
           <span style={{ color: "#08a3f4", fontFamily: "sans-serif" }}>
             Best
@@ -87,9 +87,7 @@ const Homepage = () => {
             View All<ArrowForwardIcon></ArrowForwardIcon>
           </P2>
         </Link>
-
-        <Cards />
-      </CardDiv>
+      </ProductDiv>
       <Cards />
       <Newsletter />
       <Footer />
