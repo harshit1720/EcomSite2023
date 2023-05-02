@@ -94,7 +94,7 @@ const Price = styled.h2`
 `;
 
 const Review = styled.div`
-  width: 20%;
+  width: 24%;
   display: flex;
   text-align: center;
   font-size: 16px;
@@ -130,7 +130,6 @@ const Image = styled.img`
   height: 200px;
   width: 200px;
   border-radius: 5px;
-
 `;
 const Text = styled.div`
   color: #797878;
