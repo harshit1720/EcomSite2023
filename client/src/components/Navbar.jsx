@@ -11,12 +11,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { logout } from "../redux/Actions/userActions";
 
-
-
 const Navbar = () => {
-
-  const dispatch = useDispatch()
-
+  const dispatch = useDispatch();
 
   const navigate = useNavigate();
   const cart = useSelector((state) => state.cart);
@@ -30,8 +26,8 @@ const Navbar = () => {
   };
 
   const logoutHandler = () => {
-    dispatch(logout())
-  }
+    dispatch(logout());
+  };
   return (
     <NavbarWrapper>
       <div
@@ -58,7 +54,7 @@ const Navbar = () => {
             }}
           />
           <SearchBar type="text" placeholder="Search..." />
-         
+
           {userInfo ? (
             <DropdownContainer>
               <DropdownButton onClick={handleToggle}>
@@ -87,7 +83,7 @@ const Navbar = () => {
               <Link
                 to="/login"
                 style={{
-                  marginRight: "10px",
+                  marginRight: "20px",
                   color: "black",
                   textDecoration: "none",
                 }}
@@ -102,7 +98,7 @@ const Navbar = () => {
                   textDecoration: "none",
                 }}
               >
-                Register
+                <p>Register</p>
               </Link>
             </LoginSection>
           )}
@@ -237,7 +233,15 @@ const LoginSection = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-left: 10px;
+  p {
+    &:hover {
+      color: #08a3f4;
+      transform: scale(1.1);
+    }
+  }
 `;
 
 const DropdownIcon = styled.i`
