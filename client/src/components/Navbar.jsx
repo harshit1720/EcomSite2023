@@ -58,16 +58,7 @@ const Navbar = () => {
             }}
           />
           <SearchBar type="text" placeholder="Search..." />
-          <NavIconButton>
-            <Link to="/login">
-              <PersonOutline
-                style={{
-                  cursor: "pointer",
-                  color: "black",
-                }}
-              />
-            </Link>
-          </NavIconButton>
+         
           {userInfo ? (
             <DropdownContainer>
               <DropdownButton onClick={handleToggle}>
@@ -111,7 +102,7 @@ const Navbar = () => {
                   textDecoration: "none",
                 }}
               >
-                register
+                Register
               </Link>
             </LoginSection>
           )}
