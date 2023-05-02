@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import styled from "styled-components";
 import Navbar from "./Navbar";
 import { useDispatch, useSelector } from "react-redux";
-import { saveShippingAddress } from "../redux/Actions/cartActions.js";
+import { savePaymentMethod, saveShippingAddress } from "../redux/Actions/cartActions.js";
 import { Navigate, useNavigate } from "react-router-dom";
 import Footer from "./Footer";
 
@@ -17,48 +17,81 @@ const Shipping = () => {
   const [postalCode, setPostalCode] = useState(shippingAddress.postalCode);
   const [country, setCountry] = useState(shippingAddress.country);
 
-  const submitHandler = (e) => {
+
+
+  const [paymentMethod, setPaymentMethod] = useState("PayPal");
+
+  if (!shippingAddress) {
+    navigate("/shipping");
+  }
+
+  
+
+const submitHandler = (e) => {
     e.preventDefault();
     dispatch(saveShippingAddress({ address, city, postalCode, country }));
-    navigate("/payment");
+    dispatch(savePaymentMethod(paymentMethod));
+
+    navigate("/placeorder");
   };
+  
   return (
     <>
       <Navbar />
       <StyledContainer>
         <StyledHeading>DELIVERY ADDRESS</StyledHeading>
         <FormContainer>
-          <form onSubmit={submitHandler}>
+          <Form onSubmit={submitHandler}>
             <StyledInput
               type="text"
               placeholder="Enter Address"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
+              required
             />
             <StyledInput
               type="text"
               placeholder="Enter City"
               value={city}
               onChange={(e) => setCity(e.target.value)}
+              required
             />
             <StyledInput
               type="text"
               placeholder="Enter Postal Code"
               value={postalCode}
               onChange={(e) => setPostalCode(e.target.value)}
+              required
             />
             <StyledInput
               type="text"
               placeholder="Enter Country"
               value={country}
               onChange={(e) => setCountry(e.target.value)}
+              required
             />
+            <ContainerPayment>
+        <Form onSubmit={submitHandler}>
+          <h6>SELECT PAYMENT METHOD</h6>
+          <PaymentContainer>
+            <RadioContainer>
+              <RadioInput
+                type="radio"
+                value={paymentMethod}
+                onChange={(e) => setPaymentMethod(e.target.value)}
+              ></RadioInput>
+              <label>PayPal OR Credit Card</label>
+            </RadioContainer>
+          </PaymentContainer>
+        </Form>
+      </ContainerPayment>
             <ButtonContainer>
               <StyledButton type="submit">Continue</StyledButton>
             </ButtonContainer>
-          </form>
+          </Form>
         </FormContainer>
       </StyledContainer>
+      
       <Footer />
     </>
   );
@@ -67,15 +100,24 @@ const Shipping = () => {
 export default Shipping;
 
 const StyledContainer = styled.div`
-  display: block;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
   margin-bottom: 50px;
   margin-top: 100px;
 `;
 const FormContainer = styled.div`
-  display: grid;
+  display: flex;
   justify-content: center;
   align-items: center;
-  margin-left: 250px;
+`;
+const Form = styled.form`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
 `;
 
 const StyledHeading = styled.h6`
@@ -111,6 +153,53 @@ const StyledButton = styled.button`
   }
 `;
 const ButtonContainer = styled.div`
-  margin-left: 140px;
   margin-top: 20px;
+`;
+const ContainerPayment = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  h6 {
+    font-size: 24px;
+    font-weight: 700;
+    font-family: sans-serif;
+  }
+`;
+const PaymentContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+`;
+
+const RadioContainer = styled.div`
+  display: flex;
+  align-items: center;
+  margin: 10px 0;
+
+  label {
+    font-size: 18px;
+    font-weight: 500;
+    font-family: sans-serif;
+  }
+`;
+
+const RadioInput = styled.input`
+  margin-right: 10px;
+`;
+
+const SubmitButton = styled.button`
+  margin-top: 20px;
+
+  background-color: #08a3f4;
+  color: #fff;
+  border: 2px solid #08a3f4;
+  padding: 5px 20px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  &:hover {
+    background-color: #fff;
+    color: #08a3f4;
+  }
 `;

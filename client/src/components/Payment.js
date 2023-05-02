@@ -9,7 +9,7 @@ import {
 import { Navigate, useNavigate } from "react-router-dom";
 import Footer from "./Footer";
 
-const Container = styled.div`
+const ContainerPayment = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -82,7 +82,7 @@ export const Payment = () => {
   return (
     <>
       <Navbar />
-      <Container>
+      <ContainerPayment>
         <form onSubmit={submitHandler}>
           <h6>SELECT PAYMENT METHOD</h6>
           <PaymentContainer>
@@ -97,7 +97,7 @@ export const Payment = () => {
             <SubmitButton type="submit">Continue</SubmitButton>
           </PaymentContainer>
         </form>
-      </Container>
+      </ContainerPayment>
       <Footer />
     </>
   );

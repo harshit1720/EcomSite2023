@@ -1,90 +1,56 @@
 import styled from "styled-components";
-
-import Card from "./Card";
+import Product from "./Product";
 import { useEffect, useState } from "react";
-import { publicRequest } from "../axios.js";
-import { Link } from "react-router-dom";
-
+import { useDispatch, useSelector } from "react-redux";
+import { listProduct } from "../redux/Actions/ProductActions";
+import axios from "axios";
+import Card from "./Card";
 const Container = styled.div`
-  
   padding: 20px;
   display: flex;
-justify-content: center;
   flex-wrap: wrap;
-  
-  margin-top: 30px;
-  margin-bottom: 100px;
- 
-  
-  align-item:center;
-`;
-
-const TitleDiv = styled.div`
-border-top: 2px solid #DFA67B;
-margin-top: 20px;
-display: flex;
-  align-items: center;
   justify-content: center;
-  margin-top: 100px;
-  margin-bottom: 60px;
-  
-`
-const Title = styled.h2`
-  text-align: center;
-  position: absolute;
-  color: white;
-  background: #DFA67B;
-  width: 200px;
-  display: flex;
   align-items: center;
-  justify-content: center;
- 
-
+  flex-direction: column;
 `;
-
+const ProductDiv = styled.div`
+   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row;
+`;
 
 const Cards = () => {
-  const [products, setProducts] = useState("");
+  const dispatch = useDispatch();
+
+  const productList = useSelector((state) => state.productList);
+  console.log(productList);
+  const { loading, error, products } = productList;
+
   useEffect(() => {
-    const fetchdata = async () => {
-      const data = await publicRequest.get("/products/get");
-      setProducts(data);
-    };
-    fetchdata();
-  }, []);
+    dispatch(listProduct());
+  }, [dispatch]);
+
+  if (loading) {
+    return <p>Loading...</p>;
+  }
+
+  if (error) {
+    return <p>Error: {error}</p>;
+  }
 
   return (
-    <>
-      <TitleDiv>
-      
-      <Title>Best Seller</Title>
+    <Container>
+    
+    <ProductDiv>
+      {Array.isArray(products) &&
 
-     
-
-      </TitleDiv>
-      <Container>
-        
-          {products &&
-            products?.data.map((product) => (       //slice(0,8) error
-              <Link
-                to={`/product/${product._id}`}
-                style={{
-                  textDecoration: "none",
-                  outline: "none",
-                  color: "black",
-                }}
-              >
-                <Card
-                  id={product._id}
-                  title={product.title}
-                  imgURL={product.imgURL}
-                  price={`Rs ${product.price}`}
-                />
-              </Link>
-            ))}
-        
-      </Container>
-    </>
+        products.sort(() => Math.random() - 0.5) // Shuffle the array randomly
+  .slice(0, 5) // Get the first 4 items of the shuffled array
+  .map((item) => <Card item={item} key={item._id} />)}
+    </ProductDiv>
+    </Container>
   );
 };
 

@@ -8,6 +8,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { listProductDetails } from "../redux/Actions/ProductActions.js";
 import { Rating } from "../components/Rating";
 import Footer from "./../components/Footer";
+import Cards from "../components/Cards";
+import Serives from "../components/Serives";
 
 const StyledImage = styled.img`
   max-height: 400px;
@@ -195,6 +197,12 @@ const Size = styled.div`
   color: black;
   margin-top: 5px;
 `;
+
+const CardHead = styled.div`
+ display: flex;
+  align-items: center;
+  justify-content: center;
+`;
 const Label = styled.h5`
   font-size: 18px;
   font-weight: 300;
@@ -359,6 +367,22 @@ const ProductDetails = () => {
           </RightContainer>
         </Card>
       </CardWrapper>
+ 
+      <hr
+        style={{
+          border: "none",
+          borderTop: "1px solid black",
+          margin: "1em 0",
+        }}
+      />
+      <CardHead>
+
+      <h1>
+    You May also Like
+
+    </h1>
+      </CardHead>
+      <Cards />
       <Footer />
     </>
   );

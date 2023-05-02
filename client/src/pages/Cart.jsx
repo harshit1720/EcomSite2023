@@ -35,8 +35,10 @@ const Button = styled.button`
 `;
 
 const BagIcon = styled.div`
-  margin-left: 40%;
-  padding-bottom: 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
 `;
 
 const LeftContainer = styled.div`
@@ -61,6 +63,9 @@ const ProductContainer = styled.div`
   display: flex;
   flex-direction: row;
   align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
   background-color: #f7f5f5;
 `;
 
@@ -75,6 +80,14 @@ const ProductInfo = styled.div`
   display: flex;
   flex-direction: column;
 `;
+
+const ProductDet = styled.div`
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+`;
+
 
 const ProductTitle = styled.span`
   font-size: 16px;
@@ -243,8 +256,15 @@ const CheckoutPage = () => {
                 <Button>Continue Shopping</Button>
               </Link>
               {cartItems.map((item) => (
-                <Card style={{ marginBottom: "30px" }}>
+                <Card
+                  style={{
+                    marginBottom: "30px",
+                   
+                  }}
+                >
                   <ProductContainer key={item._id}>
+                  <ProductDet>
+
                     <ProductImage src={item.image} alt={item.name} />
                     <ProductInfo>
                       <ProductTitle>{item.name}</ProductTitle>
@@ -284,6 +304,7 @@ const CheckoutPage = () => {
                       </div>
                       <ProductPrice>Rs {item.price}</ProductPrice>
                     </ProductInfo>
+                  </ProductDet>
                     <BagIcon>
                       <DeleteButton
                         aria-label="Delete"

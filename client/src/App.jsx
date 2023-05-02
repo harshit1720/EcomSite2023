@@ -37,7 +37,7 @@ const router = createBrowserRouter([
   },
   {
     exact: true,
-    path: "/products/:category",
+    path: "/products",
     element: <ProductList />,
   },
   { exact: true, 

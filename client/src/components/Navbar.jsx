@@ -11,12 +11,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { logout } from "../redux/Actions/userActions";
 
-
-
 const Navbar = () => {
-
-  const dispatch = useDispatch()
-
+  const dispatch = useDispatch();
 
   const navigate = useNavigate();
   const cart = useSelector((state) => state.cart);
@@ -30,8 +26,8 @@ const Navbar = () => {
   };
 
   const logoutHandler = () => {
-    dispatch(logout())
-  }
+    dispatch(logout());
+  };
   return (
     <NavbarWrapper>
       <div
@@ -49,16 +45,46 @@ const Navbar = () => {
         </Brand>
 
         <NavButtonWrapper>
-          <SearchOutlined
+          <div
             style={{
-              position: "fixed",
-              margin: "10px",
-              cursor: "pointer",
-              color: "black",
+              display: "flex",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
             }}
-          />
-          <SearchBar type="text" placeholder="Search..." />
-         
+          >
+            <Link
+              to="/products"
+              style={{
+                marginRight: "10px",
+                color: "#08a3f4",
+                textDecoration: "none",
+              }}
+            >
+              Products
+            </Link>
+            <Link
+              to="/about"
+              style={{
+                marginRight: "10px",
+                color: "#08a3f4",
+                textDecoration: "none",
+              }}
+            >
+              About Us
+            </Link>
+            <Link
+              to="/contact"
+              style={{
+                marginRight: "10px",
+                color: "#08a3f4",
+                textDecoration: "none",
+              }}
+            >
+              Contact Us
+            </Link>
+          </div>
+
           {userInfo ? (
             <DropdownContainer>
               <DropdownButton onClick={handleToggle}>
@@ -124,9 +150,7 @@ const Navbar = () => {
     </NavbarWrapper>
   );
 };
-
 export default Navbar;
-
 const NavbarWrapper = styled.div`
   display: flex;
   align-items: center;

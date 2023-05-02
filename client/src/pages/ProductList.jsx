@@ -6,6 +6,7 @@ import Navbar from "../components/Navbar";
 import Products from "../components/Products";
 import { mobile } from "../responsive";
 import { useLocation } from "react-router-dom";
+import Product from "../components/Product";
 
 const Container = styled.div``;
 
@@ -53,7 +54,6 @@ const ProductList = () => {
   return (
     <Container>
       <Navbar />
-
       <Title>Dresses</Title>
       <FilterContainer>
         <Filter>
