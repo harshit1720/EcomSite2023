@@ -10,7 +10,7 @@ import { register } from "../redux/Actions/userActions.js";
 import Footer from "./Footer";
 
 const Container = styled.div`
-  margin-top: 100px;
+  margin-top: 50px;
   margin-bottom: 50px;
 `;
 
@@ -28,9 +28,12 @@ const OrderDetailsBox = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 80%;
+  width: 90%;
   height: 150px;
   border-radius: 5px;
+  h4 {
+    font-family: sans-serif;
+  }
 `;
 const OrderBox = styled.div`
   margin-left: 20px;
@@ -60,11 +63,15 @@ const OrderProductRow = styled.div`
   align-items: center;
   justify-content: space-evenly;
   border-radius: 5px;
-  padding: 10px;
-  border: thick double #d4d4d4;
+  padding: 10px 0 10px 0;
+  border: 1px solid #d4d4d4;
   width: 60%;
-  height: 180px;
-  margin-left: 20px;
+  height: 100px;
+  margin-bottom: 50px;
+  margin-left: 10px;
+  h4 {
+    font-family: sans-serif;
+  }
 `;
 
 const Quantity = styled.div`
@@ -89,7 +96,7 @@ const Button = styled.button`
   width: 70%;
   cursor: pointer;
   font-family: Poppins, sans-serif;
-  margin-left: 65px;
+  margin-left: 50px;
   font-size: 16px;
   font-weight: 500;
   &:hover {
@@ -103,11 +110,13 @@ const Table = styled.table`
   text-align: center;
   width: 100%;
   float: right;
+
   td {
     border: 1px solid #ddd;
     padding: 8px;
     text-align: left;
     vertical-align: middle;
+    font-family: sans-serif;
   }
 
   th {
@@ -117,6 +126,7 @@ const Table = styled.table`
     padding: 8px;
     text-align: left;
     vertical-align: middle;
+    font-family: sans-serif;
   }
 
   tbody tr:nth-child(even) {
@@ -132,7 +142,7 @@ const SectionContainer = styled.div`
   justify-content: space-around;
   align-items: center;
   margin-bottom: 20px;
-  margin-top: 10px;
+  margin-top: 5px;
 `;
 
 export const PlaceOrder = () => {
@@ -198,9 +208,7 @@ export const PlaceOrder = () => {
               <i className="fas fa-user"></i>
             </OrderBox>
             <CustomerSection>
-              <h4>
-                <strong>Customer</strong>
-              </h4>
+              <h4>Customer</h4>
               <p>Name: {userInfo.name}</p>
               <p>Email: {userInfo.email}</p>
             </CustomerSection>
@@ -208,9 +216,7 @@ export const PlaceOrder = () => {
               <i className="fas fa-truck-moving"></i>
             </OrderBox>
             <OrderInfo>
-              <h4>
-                <strong>Order Info</strong>
-              </h4>
+              <h4>Order Info</h4>
               <p>Shipping: {cart.shippingAddress.country}</p>
               <p>Pay Method: {cart.paymentMethod}</p>
             </OrderInfo>
@@ -218,9 +224,7 @@ export const PlaceOrder = () => {
               <i className="fas fa-map-marker-alt"></i>
             </OrderBox>
             <DeliverTo>
-              <h4>
-                <strong>Deliver to</strong>
-              </h4>
+              <h4>Deliver to</h4>
               <p>
                 Address: {cart.shippingAddress.city},{" "}
                 {cart.shippingAddress.address},{" "}
@@ -240,8 +244,8 @@ export const PlaceOrder = () => {
                     <img
                       style={{
                         width: "100px",
-                        height: "140px",
-                        padding: "10px",
+                        height: "100px",
+                        padding: "5px",
                       }}
                       src={item.image}
                       alt={item.name}
@@ -260,7 +264,7 @@ export const PlaceOrder = () => {
                     <h5>{item.qty}</h5>
                   </Quantity>
                   <Total>
-                    <h4>Sub Total</h4>
+                    <h4>Sub-Total</h4>
                     <h5> ₹ {item.qty * item.price}</h5>
                   </Total>
                 </OrderProductRow>

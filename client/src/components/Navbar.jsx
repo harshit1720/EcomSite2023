@@ -52,6 +52,7 @@ const Navbar = () => {
               justifyContent: "center",
               alignItems: "center",
             }}
+<<<<<<< HEAD
           >
             <Link
               to="/products"
@@ -84,6 +85,10 @@ const Navbar = () => {
               Contact Us
             </Link>
           </div>
+=======
+          />
+          <SearchBar type="text" placeholder="Search..." />
+>>>>>>> 8cc3ebc524344505336c80b1ee8566ab7290a8cd
 
           {userInfo ? (
             <DropdownContainer>
@@ -113,13 +118,14 @@ const Navbar = () => {
               <Link
                 to="/login"
                 style={{
-                  marginRight: "10px",
+                  marginRight: "20px",
                   color: "black",
                   textDecoration: "none",
                 }}
               >
                 <p>Login</p>
               </Link>
+
               <Link
                 to="/register"
                 style={{
@@ -128,7 +134,7 @@ const Navbar = () => {
                   textDecoration: "none",
                 }}
               >
-                Register
+                <p>Register</p>
               </Link>
             </LoginSection>
           )}
@@ -261,7 +267,15 @@ const LoginSection = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-left: 10px;
+  p {
+    &:hover {
+      color: #08a3f4;
+      transform: scale(1.1);
+    }
+  }
 `;
 
 const DropdownIcon = styled.i`
