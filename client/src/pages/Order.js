@@ -12,7 +12,7 @@ import axios from "axios";
 import Footer from "./../components/Footer";
 
 const Container = styled.div`
-  margin-top: 100px;
+  margin-top: 50px;
   margin-bottom: 50px;
 `;
 
@@ -30,9 +30,12 @@ const OrderDetailsBox = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 80%;
+  width: 90%;
   height: 150px;
   border-radius: 5px;
+  h4 {
+    font-family: sans-serif;
+  }
 `;
 
 const CustomerSection = styled.div`
@@ -63,11 +66,15 @@ const OrderProductRow = styled.div`
   align-items: center;
   justify-content: space-evenly;
   border-radius: 5px;
-  padding: 10px;
-  border: thick double #d4d4d4;
+  padding: 10px 0 10px 0;
+  margin-bottom: 150px;
+  border: 1px solid #d4d4d4;
   width: 60%;
-  height: 180px;
-  margin-left: 20px;
+  height: 100px;
+  margin-left: 15px;
+  h4 {
+    font-family: sans-serif;
+  }
 `;
 
 const Quantity = styled.div`
@@ -113,6 +120,7 @@ const Table = styled.table`
     padding: 8px;
     text-align: left;
     vertical-align: middle;
+    font-family: sans-serif;
   }
 
   th {
@@ -122,6 +130,7 @@ const Table = styled.table`
     padding: 8px;
     text-align: left;
     vertical-align: middle;
+    font-family: sans-serif;
   }
 
   tbody tr:nth-child(even) {
@@ -162,7 +171,7 @@ const SectionContainer = styled.div`
   justify-content: space-around;
   align-items: center;
   margin-bottom: 20px;
-  margin-top: 10px;
+  margin-top: 5px;
 `;
 
 export const Order = () => {
@@ -231,9 +240,7 @@ export const Order = () => {
                   <i className="fas fa-user"></i>
                 </OrderBox>
                 <CustomerSection>
-                  <h4>
-                    <strong>Customer</strong>
-                  </h4>
+                  <h4>Customer </h4>
                   <p>{order.user.name}</p>
                   <p>
                     <a href={`mailto:${order.user.email}`}>
@@ -245,9 +252,7 @@ export const Order = () => {
                   <i className="fas fa-truck-moving"></i>
                 </OrderBox>
                 <OrderInfo>
-                  <h4>
-                    <strong>Order Info</strong>
-                  </h4>
+                  <h4>Order In</h4>
                   <p>Shipping: {order.shippingAddress.country}</p>
                   <p>Pay Method: {order.paymentMethod}</p>
                   {order.isPaid ? (
@@ -264,12 +269,10 @@ export const Order = () => {
                   <i className="fas fa-map-marker-alt"></i>
                 </OrderBox>
                 <DeliverTo>
-                  <h4>
-                    <strong>Deliver to</strong>
-                  </h4>
+                  <h4>Deliver to</h4>
                   <p>
-                    Address: {order.shippingAddress.city},{" "}
-                    {order.shippingAddress.address},{" "}
+                    Address: {order.shippingAddress.city},
+                    {order.shippingAddress.address},
                     {order.shippingAddress.postalCode}
                   </p>
                   <DeliverInfo>
@@ -299,9 +302,9 @@ export const Order = () => {
                     <div>
                       <img
                         style={{
-                          width: "90px",
-                          height: "90px",
-                          padding: "10px",
+                          width: "100px",
+                          height: "100px",
+                          padding: "0px",
                         }}
                         src={item.image}
                         alt={item.name}

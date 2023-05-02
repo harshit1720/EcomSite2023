@@ -46,13 +46,13 @@ const RadioInput = styled.input`
 
 const SubmitButton = styled.button`
   margin-top: 20px;
-
+  letter-spacing: 1px;
   background-color: #08a3f4;
   color: #fff;
   border: 2px solid #08a3f4;
   padding: 5px 20px;
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
   &:hover {
     background-color: #fff;

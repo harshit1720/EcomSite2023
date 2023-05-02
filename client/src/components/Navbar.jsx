@@ -90,6 +90,7 @@ const Navbar = () => {
               >
                 <p>Login</p>
               </Link>
+
               <Link
                 to="/register"
                 style={{
