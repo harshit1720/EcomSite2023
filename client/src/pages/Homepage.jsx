@@ -61,11 +61,11 @@ const Homepage = () => {
      
       <CardDiv>
        <P>Best Products</P>
-      <Link to="/products">
+     
         <P2>
           View All<ArrowForwardIcon></ArrowForwardIcon>
         </P2>
-      </Link>
+      
         <Cards />
       </CardDiv>
       <Newsletter />
