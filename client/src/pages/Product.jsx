@@ -62,7 +62,7 @@ const ImageSelect = styled.div`
 `;
 
 const ProductRating = styled.div`
-  color: #ffc107;
+  color: rgb(35, 187, 117);
 `;
 
 const ProductPrice = styled.div`
@@ -125,11 +125,12 @@ const PurchaseInfo = styled.div`
     cursor: pointer;
     color: #fff;
     border: 2px solid #08a3f4;
-    height: 52px;
-    font-size: 18px;
-
+    height: 42px;
+    font-size: 16px;
+    font-family: sans-serif;
+    font-weight: 700;
     text-align: center;
-    padding: 0.45rem 0.8rem;
+    padding: 0 1rem 0 1rem;
     outline: 0;
     margin-left: 1rem;
 
@@ -153,6 +154,7 @@ const ProductTitle = styled.h2`
 const QantityButtonContainer = styled.div`
   display: flex;
   margin-top: 10px;
+  margin-bottom: 15px;
 `;
 const QuantityContainer = styled.div`
   display: flex;
@@ -161,12 +163,57 @@ const QuantityContainer = styled.div`
   border: 1px solid gray;
   width: 60px;
   padding-left: 10px;
-  height: 50px;
+  height: 40px;
 `;
 
 const QuantityLabel = styled.span`
   font-size: 16px;
   font-weight: 300;
+`;
+
+const Review = styled.div`
+  width: 10%;
+  display: flex;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 2px 0px 2px 8px;
+
+  border-radius: 20px;
+  border: 1px solid;
+  background-color: rgb(35, 187, 117);
+
+  color: white;
+  i {
+    padding: 5px 0 2px 5px;
+    font-size: 12px;
+  }
+`;
+
+const Size = styled.div`
+  height: 40px;
+  color: black;
+  margin-top: 5px;
+`;
+const Label = styled.h5`
+  font-size: 18px;
+  font-weight: 300;
+  font-family: sans-serif;
+  margin-bottom: 5px;
+`;
+const Text = styled.div`
+  color: #797878;
+  font-size: 12px;
+  font-weight: 300;
+  margin-bottom: 10px;
+  font-family: sans-serif;
+  width: 100px;
+  text-align: center;
+  padding: 5px 2px 5px 2px;
+  border-radius: 20px;
+  background-color: #eeeaea;
+  border: 2px solid #dfdfdf;
+  letter-spacing: 1px;
 `;
 
 const ProductDetails = () => {
@@ -263,16 +310,22 @@ const ProductDetails = () => {
               )}
             </ProductPrice>
             <ProductRating>
+              <Review>
+                {product.rating}.0
+                <i className="fa fa-star" aria-hidden="true"></i>
+              </Review>
               Reviews
-              <Rating
+              {/* <Rating
                 style={{ marginright: "10px" }}
                 value={product.rating}
                 text={`${product.numReviews} reviews`}
-              />
+              /> */}
+              <Size>
+                <Label for="size">Select Size: 32</Label>
+                <input type="range" id="size" name="size" min="0" max="100" />
+              </Size>
             </ProductRating>
             <ProductDetail>
-              <h3>Product Detail: </h3>
-              <p>{product.description}</p>
               {product.countInStock > 0 ? (
                 <QantityButtonContainer>
                   <QuantityContainer>
@@ -295,10 +348,13 @@ const ProductDetails = () => {
                     </select>
                   </QuantityContainer>
                   <PurchaseInfo>
-                    <button onClick={AddToCartHandle}>Add To Cart</button>
+                    <button onClick={AddToCartHandle}> Add To Cart</button>
                   </PurchaseInfo>
                 </QantityButtonContainer>
               ) : null}
+              <Text>Free Delivery</Text>
+              <h3>Product Detail: </h3>
+              <p>{product.description}</p>
             </ProductDetail>
           </RightContainer>
         </Card>
