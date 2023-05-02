@@ -5,10 +5,136 @@ import {
   ShoppingBagOutlined,
   SearchOutlined,
 } from "@mui/icons-material";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { logout } from "../redux/Actions/userActions";
+
+
+
+const Navbar = () => {
+
+  const dispatch = useDispatch()
+
+
+  const navigate = useNavigate();
+  const cart = useSelector((state) => state.cart);
+  const { cartItems } = cart;
+  const [isOpen, setIsOpen] = useState(false);
+  const userLogin = useSelector((state) => state.userLogin);
+  const { userInfo } = userLogin;
+
+  const handleToggle = () => {
+    setIsOpen(!isOpen);
+  };
+
+  const logoutHandler = () => {
+    dispatch(logout())
+  }
+  return (
+    <NavbarWrapper>
+      <div
+        style={{
+          width: "80%",
+          margin: "auto",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
+        <Brand onClick={() => navigate("/")}>
+          Shop
+          <BrandName>Side</BrandName>
+        </Brand>
+
+        <NavButtonWrapper>
+          <SearchOutlined
+            style={{
+              position: "fixed",
+              margin: "10px",
+              cursor: "pointer",
+              color: "black",
+            }}
+          />
+          <SearchBar type="text" placeholder="Search..." />
+          <NavIconButton>
+            <Link to="/login">
+              <PersonOutline
+                style={{
+                  cursor: "pointer",
+                  color: "black",
+                }}
+              />
+            </Link>
+          </NavIconButton>
+          {userInfo ? (
+            <DropdownContainer>
+              <DropdownButton onClick={handleToggle}>
+                <UserName>Hi, {userInfo.name}</UserName>
+                <DropdownIcon className="fa fa-chevron-down" />
+              </DropdownButton>
+              {isOpen && (
+                <DropdownMenu>
+                  <DropdownMenuItem>Profile</DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <Link
+                      style={{
+                        color: "black",
+                        textDecoration: "none",
+                      }}
+                      onClick={logoutHandler}
+                    >
+                      Logout
+                    </Link>
+                  </DropdownMenuItem>
+                </DropdownMenu>
+              )}
+            </DropdownContainer>
+          ) : (
+            <LoginSection>
+              <Link
+                to="/login"
+                style={{
+                  marginRight: "10px",
+                  color: "black",
+                  textDecoration: "none",
+                }}
+              >
+                <p>Login</p>
+              </Link>
+              <Link
+                to="/register"
+                style={{
+                  marginRight: "10px",
+                  color: "black",
+                  textDecoration: "none",
+                }}
+              >
+                register
+              </Link>
+            </LoginSection>
+          )}
+
+          <Link to="/cart">
+            <NavBadge badgeContent={cartItems.length} color="primary">
+              <NavIconButton>
+                <ShoppingBagOutlined
+                  style={{
+                    cursor: "pointer",
+                    color: "black",
+                  }}
+                />
+              </NavIconButton>
+            </NavBadge>
+          </Link>
+        </NavButtonWrapper>
+      </div>
+    </NavbarWrapper>
+  );
+};
+
+export default Navbar;
 
 const NavbarWrapper = styled.div`
   display: flex;
@@ -116,6 +242,12 @@ const DropdownButton = styled.button`
   border: none;
   cursor: pointer;
 `;
+const LoginSection = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+`;
 
 const DropdownIcon = styled.i`
   font-size: 12px;
@@ -153,81 +285,3 @@ const UserName = styled.span`
   margin-right: 0.5rem;
   font-size: 14px;
 `;
-
-const Navbar = () => {
-  const navigate = useNavigate();
-  const cart = useSelector((state) => state.cart);
-  const { cartItems } = cart;
-  const [isOpen, setIsOpen] = useState(false);
-
-  const handleToggle = () => {
-    setIsOpen(!isOpen);
-  };
-  return (
-    <NavbarWrapper>
-      <div
-        style={{
-          width: "80%",
-          margin: "auto",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
-        <Brand onClick={() => navigate("/")}>
-          Shop
-          <BrandName>Side</BrandName>
-        </Brand>
-
-        <NavButtonWrapper>
-          <SearchOutlined
-            style={{
-              position: "fixed",
-              margin: "10px",
-              cursor: "pointer",
-              color: "black",
-            }}
-          />
-          <SearchBar type="text" placeholder="Search..." />
-          <NavIconButton>
-            <Link to="/login">
-              <PersonOutline
-                style={{
-                  cursor: "pointer",
-                  color: "black",
-                }}
-              />
-            </Link>
-          </NavIconButton>
-
-          <DropdownContainer>
-            <DropdownButton onClick={handleToggle}>
-              <UserName>Hi, Admin</UserName>
-              <DropdownIcon className="fa fa-chevron-down" />
-            </DropdownButton>
-            {isOpen && (
-              <DropdownMenu>
-                <DropdownMenuItem>Profile</DropdownMenuItem>
-                <DropdownMenuItem>Logout</DropdownMenuItem>
-              </DropdownMenu>
-            )}
-          </DropdownContainer>
-          <Link to="/cart">
-            <NavBadge badgeContent={cartItems.length} color="primary">
-              <NavIconButton>
-                <ShoppingBagOutlined
-                  style={{
-                    cursor: "pointer",
-                    color: "black",
-                  }}
-                />
-              </NavIconButton>
-            </NavBadge>
-          </Link>
-        </NavButtonWrapper>
-      </div>
-    </NavbarWrapper>
-  );
-};
-
-export default Navbar;

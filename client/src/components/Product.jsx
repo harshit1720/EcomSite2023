@@ -9,6 +9,7 @@ const CardContainer = styled.div`
   /* border-radius: 20px; */
   overflow: hidden;
   border: 0.1px solid #e6e5e5;
+  border-radius: 5px;
   box-sizing: border-box;
   margin-top: 40px;
   margin-left: 10px;
@@ -42,6 +43,8 @@ const CardContainer = styled.div`
 `;
 
 const ImgBox = styled.div`
+  border-radius: 5px;
+
   position: relative;
   width: 100%;
   display: flex;
@@ -126,6 +129,8 @@ const CardFooter = styled.div`
 const Image = styled.img`
   height: 200px;
   width: 200px;
+  border-radius: 5px;
+
 `;
 const Text = styled.div`
   color: #797878;
