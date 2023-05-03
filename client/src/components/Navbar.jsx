@@ -89,7 +89,10 @@ const Navbar = () => {
               </DropdownButton>
               {isOpen && (
                 <DropdownMenu>
+                <Link to="/profile">
+
                   <DropdownMenuItem>Profile</DropdownMenuItem>
+                </Link>
                   <DropdownMenuItem>
                     <Link
                       style={{

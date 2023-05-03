@@ -117,20 +117,20 @@ const StyledButton = styled.button`
 const StartText = styled.h4`
   color: white;
   position: absolute;
-  z-index: 0;
+  z-index: 2;
   top: 45px;
   left: 30px;
 `;
 const MiddleText = styled.h2`
   color: white;
   position: absolute;
-  z-index: 0;
+  z-index: 2;
   top: 65px;
   left: 30px;
 `;
 const LastText = styled.h1`
   position: absolute;
-  z-index: 0;
+  z-index: 2;
   top: 95px;
   left: 30px;
   text-transform: uppercase;

@@ -21,6 +21,7 @@ import Shipping from "./components/Shipping";
 import { Payment } from "./components/Payment";
 import { PlaceOrder } from "./components/PlaceOrder";
 import { Order } from "./pages/Order";
+import Profile from "./pages/Profile";
 
 const router = createBrowserRouter([
   {
@@ -83,6 +84,10 @@ const router = createBrowserRouter([
   {
     path: "/order/:id",
     element: <Order />,
+  },
+  {
+    path: "/profile",
+    element: <Profile />,
   },
 ]);
 

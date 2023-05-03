@@ -3,10 +3,10 @@ import React from "react";
 import { Email, Phone, Home, Schedule } from "@material-ui/icons";
 import Navbar from "../components/Navbar"
 import styled, { createGlobalStyle, css } from "styled-components";
+import Footer from "../components/Footer";
 const GlobalStyle = createGlobalStyle`
   html{
     height: 100%;
-    overflow-y: hidden;
     overflow-x: hidden;
   }  
   body{
@@ -204,6 +204,7 @@ const Contact = () => {
         </InfoCard>
       </CardContainer>
     </Container>
+    <Footer />
       </>
   );
 };
