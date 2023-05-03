@@ -1,9 +1,13 @@
 import React from "react";
 
 import { Email, Phone, Home, Schedule } from "@material-ui/icons";
-import Navbar from "../components/Navbar"
+import Navbar from "../components/Navbar";
 import styled, { createGlobalStyle, css } from "styled-components";
+<<<<<<< HEAD
 import Footer from "../components/Footer";
+=======
+
+>>>>>>> 74b282c1532f12db0fbab19a7b85e963303d55c5
 const GlobalStyle = createGlobalStyle`
   html{
     height: 100%;
@@ -24,9 +28,7 @@ const Container = styled.div`
   align-items: center;
   height: 100vh;
   overflow-y: hidden;
-    overflow-x: hidden;
-
-  
+  overflow-x: hidden;
 `;
 
 const CardContainer = styled.div`
@@ -34,15 +36,16 @@ const CardContainer = styled.div`
   flex-direction: column;
   width: 60%;
   max-width: 90%;
-  background-color: #F4EEFF;
-  
+  background-color: #f4eeff;
+
   color: #424874;
   padding: 40px;
 `;
 
 const ContactUsHeading = styled.h2`
   font-size: 30px;
-  font-weight: bold;
+  font-weight: 600;
+  font-family: sans-serif;
   margin-bottom: 20px;
   margin-left: 80px;
 `;
@@ -95,7 +98,7 @@ const InfoCard = styled.div`
   width: 20%;
   display: flex;
   flex-direction: column;
-  background-color: #DCD6F7;
+  background-color: #dcd6f7;
   color: #424874;
   box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.5);
 
@@ -104,7 +107,8 @@ const InfoCard = styled.div`
 
 const InfoHeading = styled.h3`
   font-size: 20px;
-  font-weight: bold;
+  font-weight: 600;
+  font-family: sans-serif;
   margin-bottom: 10px;
   padding-top: 5px;
 `;
@@ -128,29 +132,30 @@ const Info = styled.p`
   font-size: 15px;
 `;
 const CircleDiv = styled.div`
-position: absolute;
-background-color: #EEE3CB;
-width: 630px;
-height: 630px;
-border-radius: 50%;
-bottom: -300px;
-left: 20px;
-z-index: -1;
-`
+  position: absolute;
+  background-color: #eee3cb;
+  width: 630px;
+  height: 630px;
+  border-radius: 50%;
+  bottom: -300px;
+  left: 20px;
+  z-index: -1;
+`;
 const CircleDiv2 = styled.div`
-position: absolute;
-background-color: #D7C0AE;
-width: 800px;
-height: 800px;
-border-radius: 50%;
-top: -100px;
-right: -200px;
+  position: absolute;
+  background-color: #d7c0ae;
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  top: -100px;
+  right: -200px;
 
-z-index: -1;
-`
+  z-index: -1;
+`;
 
 const Contact = () => {
   return (
+<<<<<<< HEAD
     
       <>
         <GlobalStyle />
@@ -206,6 +211,56 @@ const Contact = () => {
     </Container>
     <Footer />
       </>
+=======
+    <>
+      <GlobalStyle />
+      <Navbar />
+      <Container>
+        <CircleDiv></CircleDiv>
+        <CircleDiv2></CircleDiv2>
+
+        <CardContainer>
+          <ContactUsHeading>Contact Us</ContactUsHeading>
+          <Text>
+            Feel Free to contact us any time. We will get <br /> back to you as
+            soon as we can!
+          </Text>
+          <Form>
+            <Input type="text" placeholder="Name" />
+
+            <Input type="email" placeholder="Email " />
+
+            <Input type="textarea" placeholder="Message" />
+            <Button>SEND</Button>
+          </Form>
+          <InfoCard>
+            <InfoHeading>Info</InfoHeading>
+            <IconContainer>
+              <Icon>
+                <Email></Email>
+                <Info>shopside@gmail.com</Info>
+              </Icon>
+
+              <Icon>
+                <Phone></Phone>
+                <Info>+91 1234567890</Info>
+              </Icon>
+
+              <Icon>
+                <Home></Home>
+                <Info>Location </Info>
+              </Icon>
+
+              <Icon>
+                <Schedule></Schedule>
+                <Info>Open 9:00-AM To 9:00-PM </Info>
+              </Icon>
+            </IconContainer>
+          </InfoCard>
+        </CardContainer>
+      </Container>
+    </>
+>>>>>>> 74b282c1532f12db0fbab19a7b85e963303d55c5
   );
 };
 

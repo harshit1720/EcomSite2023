@@ -88,7 +88,6 @@ const ProductDet = styled.div`
   align-items: center;
 `;
 
-
 const ProductTitle = styled.span`
   font-size: 16px;
   font-weight: bold;
@@ -115,9 +114,9 @@ const ProductPrice = styled.span`
   margin-top: 20px;
 `;
 
-const WishlistButton = styled(IconButton)`
-  margin-right: 10px;
-`;
+// const WishlistButton = styled(IconButton)`
+//   margin-right: 10px;
+// `;
 
 const DeleteButton = styled(IconButton)`
   margin-right: 10px;
@@ -259,52 +258,53 @@ const CheckoutPage = () => {
                 <Card
                   style={{
                     marginBottom: "30px",
-                   
                   }}
                 >
                   <ProductContainer key={item._id}>
-                  <ProductDet>
-
-                    <ProductImage src={item.image} alt={item.name} />
-                    <ProductInfo>
-                      <ProductTitle>{item.name}</ProductTitle>
-                      <div>
-                        <ProductQuantity>
-                          Quantity:
-                          <select
-                            value={item.qty}
-                            onChange={(e) =>
-                              dispatch(
-                                addtoCart(item.product, Number(e.target.value))
-                              )
-                            }
-                            style={{
-                              marginLeft: "20px",
-                              border: "none",
-                              cursor: "pointer",
-                              fontSize: "15px",
-                            }}
-                          >
-                            {[...Array(item.countInStock).keys()].map((x) => (
-                              <option
-                                key={x + 1}
-                                value={x + 1}
-                                style={{
-                                  fontSize: "10px",
-                                  width: "20px",
-                                  height: "20px",
-                                }}
-                              >
-                                {x + 1}
-                              </option>
-                            ))}
-                          </select>
-                        </ProductQuantity>
-                        <ProductSize>Size: M</ProductSize>
-                      </div>
-                      <ProductPrice>Rs {item.price}</ProductPrice>
-                    </ProductInfo>
-                  </ProductDet>
+                    <ProductDet>
+                      <ProductImage src={item.image} alt={item.name} />
+                      <ProductInfo>
+                        <ProductTitle>{item.name}</ProductTitle>
+                        <div>
+                          <ProductQuantity>
+                            Quantity:
+                            <select
+                              value={item.qty}
+                              onChange={(e) =>
+                                dispatch(
+                                  addtoCart(
+                                    item.product,
+                                    Number(e.target.value)
+                                  )
+                                )
+                              }
+                              style={{
+                                marginLeft: "20px",
+                                border: "none",
+                                cursor: "pointer",
+                                fontSize: "15px",
+                              }}
+                            >
+                              {[...Array(item.countInStock).keys()].map((x) => (
+                                <option
+                                  key={x + 1}
+                                  value={x + 1}
+                                  style={{
+                                    fontSize: "10px",
+                                    width: "20px",
+                                    height: "20px",
+                                  }}
+                                >
+                                  {x + 1}
+                                </option>
+                              ))}
+                            </select>
+                          </ProductQuantity>
+                          <ProductSize>Size: M</ProductSize>
+                        </div>
+                        <ProductPrice>Rs {item.price}</ProductPrice>
+                      </ProductInfo>
+                    </ProductDet>
                     <BagIcon>
                       <DeleteButton
                         aria-label="Delete"
