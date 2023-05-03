@@ -3,11 +3,7 @@ import React from "react";
 import { Email, Phone, Home, Schedule } from "@material-ui/icons";
 import Navbar from "../components/Navbar";
 import styled, { createGlobalStyle, css } from "styled-components";
-<<<<<<< HEAD
 import Footer from "../components/Footer";
-=======
-
->>>>>>> 74b282c1532f12db0fbab19a7b85e963303d55c5
 const GlobalStyle = createGlobalStyle`
   html{
     height: 100%;
@@ -155,7 +151,6 @@ const CircleDiv2 = styled.div`
 
 const Contact = () => {
   return (
-<<<<<<< HEAD
     
       <>
         <GlobalStyle />
@@ -211,56 +206,6 @@ const Contact = () => {
     </Container>
     <Footer />
       </>
-=======
-    <>
-      <GlobalStyle />
-      <Navbar />
-      <Container>
-        <CircleDiv></CircleDiv>
-        <CircleDiv2></CircleDiv2>
-
-        <CardContainer>
-          <ContactUsHeading>Contact Us</ContactUsHeading>
-          <Text>
-            Feel Free to contact us any time. We will get <br /> back to you as
-            soon as we can!
-          </Text>
-          <Form>
-            <Input type="text" placeholder="Name" />
-
-            <Input type="email" placeholder="Email " />
-
-            <Input type="textarea" placeholder="Message" />
-            <Button>SEND</Button>
-          </Form>
-          <InfoCard>
-            <InfoHeading>Info</InfoHeading>
-            <IconContainer>
-              <Icon>
-                <Email></Email>
-                <Info>shopside@gmail.com</Info>
-              </Icon>
-
-              <Icon>
-                <Phone></Phone>
-                <Info>+91 1234567890</Info>
-              </Icon>
-
-              <Icon>
-                <Home></Home>
-                <Info>Location </Info>
-              </Icon>
-
-              <Icon>
-                <Schedule></Schedule>
-                <Info>Open 9:00-AM To 9:00-PM </Info>
-              </Icon>
-            </IconContainer>
-          </InfoCard>
-        </CardContainer>
-      </Container>
-    </>
->>>>>>> 74b282c1532f12db0fbab19a7b85e963303d55c5
   );
 };
 
