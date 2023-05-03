@@ -62,7 +62,7 @@ const Homepage = () => {
       <ProductDiv>
         <P>
           <span style={{ color: "#08a3f4", fontFamily: "sans-serif" }}>
-            Top
+            Top{" "}
           </span>
           Products
         </P>
@@ -78,7 +78,7 @@ const Homepage = () => {
       <ProductDiv>
         <P>
           <span style={{ color: "#08a3f4", fontFamily: "sans-serif" }}>
-            Best
+            Best{" "}
           </span>
           Products
         </P>

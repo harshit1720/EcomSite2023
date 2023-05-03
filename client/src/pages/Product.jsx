@@ -199,9 +199,14 @@ const Size = styled.div`
 `;
 
 const CardHead = styled.div`
- display: flex;
+  display: flex;
   align-items: center;
   justify-content: center;
+  h2 {
+    font-size: 24px;
+    font-weight: 600;
+    font-family: sans-serif;
+  }
 `;
 const Label = styled.h5`
   font-size: 18px;
@@ -367,20 +372,16 @@ const ProductDetails = () => {
           </RightContainer>
         </Card>
       </CardWrapper>
- 
-      <hr
+
+      {/* <hr
         style={{
           border: "none",
           borderTop: "1px solid black",
           margin: "1em 0",
         }}
-      />
+      /> */}
       <CardHead>
-
-      <h1>
-    You May also Like
-
-    </h1>
+        <h2>You May also Like</h2>
       </CardHead>
       <Cards />
       <Footer />
