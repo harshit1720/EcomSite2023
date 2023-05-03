@@ -4,7 +4,7 @@ import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import styled from "styled-components";
 import Slider from "../components/Slider";
-import Card from "../components/Card";
+// import Card from "../components/Card";
 import Products from "../components/Products";
 import NewArrivals from "../components/NewArrivals";
 import Serives from "../components/Serives";
@@ -47,10 +47,10 @@ const P2 = styled.p`
   }
 `;
 
-const CardDiv = styled.div`
-  margin-top: 30px;
-  width: 100%;
-`;
+// const CardDiv = styled.div`
+//   margin-top: 30px;
+//   width: 100%;
+// `;
 
 const Homepage = () => {
   return (

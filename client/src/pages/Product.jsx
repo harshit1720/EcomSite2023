@@ -6,10 +6,10 @@ import { useNavigate } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { listProductDetails } from "../redux/Actions/ProductActions.js";
-import { Rating } from "../components/Rating";
+// import { Rating } from "../components/Rating";
 import Footer from "./../components/Footer";
 import Cards from "../components/Cards";
-import Serives from "../components/Serives";
+// import Serives from "../components/Serives";
 
 const StyledImage = styled.img`
   max-height: 400px;
