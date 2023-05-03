@@ -2,7 +2,10 @@ import React, { useState } from "react";
 import styled from "styled-components";
 import Navbar from "./Navbar";
 import { useDispatch, useSelector } from "react-redux";
-import { savePaymentMethod, saveShippingAddress } from "../redux/Actions/cartActions.js";
+import {
+  savePaymentMethod,
+  saveShippingAddress,
+} from "../redux/Actions/cartActions.js";
 import { Navigate, useNavigate } from "react-router-dom";
 import Footer from "./Footer";
 
@@ -17,24 +20,20 @@ const Shipping = () => {
   const [postalCode, setPostalCode] = useState(shippingAddress.postalCode);
   const [country, setCountry] = useState(shippingAddress.country);
 
-
-
   const [paymentMethod, setPaymentMethod] = useState("PayPal");
 
   if (!shippingAddress) {
     navigate("/shipping");
   }
 
-  
-
-const submitHandler = (e) => {
+  const submitHandler = (e) => {
     e.preventDefault();
     dispatch(saveShippingAddress({ address, city, postalCode, country }));
     dispatch(savePaymentMethod(paymentMethod));
 
     navigate("/placeorder");
   };
-  
+
   return (
     <>
       <Navbar />
@@ -71,27 +70,27 @@ const submitHandler = (e) => {
               required
             />
             <ContainerPayment>
-        <Form onSubmit={submitHandler}>
-          <h6>SELECT PAYMENT METHOD</h6>
-          <PaymentContainer>
-            <RadioContainer>
-              <RadioInput
-                type="radio"
-                value={paymentMethod}
-                onChange={(e) => setPaymentMethod(e.target.value)}
-              ></RadioInput>
-              <label>PayPal OR Credit Card</label>
-            </RadioContainer>
-          </PaymentContainer>
-        </Form>
-      </ContainerPayment>
+              <Form onSubmit={submitHandler}>
+                <h6>SELECT PAYMENT METHOD</h6>
+                <PaymentContainer>
+                  <RadioContainer>
+                    <RadioInput
+                      type="radio"
+                      value={paymentMethod}
+                      onChange={(e) => setPaymentMethod(e.target.value)}
+                    ></RadioInput>
+                    <label>PayPal OR Credit Card</label>
+                  </RadioContainer>
+                </PaymentContainer>
+              </Form>
+            </ContainerPayment>
             <ButtonContainer>
               <StyledButton type="submit">Continue</StyledButton>
             </ButtonContainer>
           </Form>
         </FormContainer>
       </StyledContainer>
-      
+
       <Footer />
     </>
   );
@@ -117,14 +116,14 @@ const Form = styled.form`
   justify-content: center;
   align-items: center;
   flex-direction: column;
-
 `;
 
 const StyledHeading = styled.h6`
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 700;
+  font-family: sans-serif;
   text-align: center;
-  margin-bottom: 50px;
+  margin-bottom: 30px;
 `;
 
 const StyledInput = styled.input`
@@ -163,6 +162,7 @@ const ContainerPayment = styled.div`
     font-size: 24px;
     font-weight: 700;
     font-family: sans-serif;
+    margin-top: 20px;
   }
 `;
 const PaymentContainer = styled.div`
