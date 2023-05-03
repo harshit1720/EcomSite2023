@@ -94,7 +94,7 @@ const Price = styled.h2`
 `;
 
 const Review = styled.div`
-  width: 20%;
+  width: 25%;
   display: flex;
   text-align: center;
   font-size: 16px;
@@ -130,7 +130,6 @@ const Image = styled.img`
   height: 200px;
   width: 200px;
   border-radius: 5px;
-
 `;
 const Text = styled.div`
   color: #797878;
@@ -147,7 +146,6 @@ const Text = styled.div`
 const Card = ({ item }) => {
   return (
     <>
-    
       <Container>
         <CardContainer>
           <Link to={`/product/${item._id}`} style={{ textDecoration: "none" }}>
