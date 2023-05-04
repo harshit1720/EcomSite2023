@@ -64,7 +64,7 @@ const OrderProductRow = styled.div`
   border-radius: 5px;
   padding: 10px 0 10px 0;
   border: 1px solid #d4d4d4;
-  width: 60%;
+  width: 100%;
   height: 100px;
   margin-bottom: 50px;
   h4 {
@@ -128,45 +128,36 @@ const Table = styled.table`
   text-align: center;
   width: 100%;
   float: right;
-
+  border-bottom: 1px solid gray;
   td {
-    border: 1px solid #ddd;
+   
     padding: 8px;
-    text-align: left;
+    text-align: right;
     vertical-align: middle;
     font-family: sans-serif;
   }
 
   th {
-    background-color: #08a3f4;
-    border: 1px solid #ddd;
-    color: white;
+    font-weight: 400;
+    color: black;
     padding: 8px;
     text-align: left;
     vertical-align: middle;
     font-family: sans-serif;
   }
 
-  tbody tr:nth-child(even) {
-    background-color: #f2f2f2;
-  }
-
-  tbody tr:hover {
-    background-color: #ddd;
-  }
+  
 `;
 const SectionContainer = styled.div`
-  border: thick double #d4d4d4;
   padding-top: 30px;
-  width: 55%;
+  width: 40%;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
   margin-bottom: 20px;
   margin-top: 5px;
-  margin-right: 40px;
-
+  margin-right: 30px;
 `;
 const ProductNdBillSec = styled.div`
   display: flex;
