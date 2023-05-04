@@ -4,6 +4,7 @@ import styled from "styled-components";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { login } from "../redux/Actions/userActions.js";
+import Navbar from "../components/Navbar.jsx";
 
 const LoginWrapper = styled.div`
   height: 70vh;
@@ -103,6 +104,7 @@ const Component = () => {
 
   return (
     <>
+    <Navbar />
       <LoginWrapper>
         <h3>
           <span style={{ color: "#08a3f4" }}>Shop</span>Side

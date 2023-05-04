@@ -41,6 +41,13 @@ const OrderDetailsBox = styled.div`
 const CustomerSection = styled.div`
   padding-left: 40px;
   padding-right: 20px;
+  text-align: center;
+`;
+const CustomerName = styled.div`
+  display: flex;
+  h4{
+    margin-right: 10px;
+  }
 `;
 
 const OrderBox = styled.div`
@@ -67,7 +74,7 @@ const OrderProductRow = styled.div`
   justify-content: space-evenly;
   border-radius: 5px;
   padding: 10px 0 10px 0;
-  margin-bottom: 150px;
+  margin-bottom: 30px;
   border: 1px solid #d4d4d4;
   width: 60%;
   height: 100px;
@@ -77,34 +84,32 @@ const OrderProductRow = styled.div`
   }
 `;
 
+const ProductName = styled.div`
+  text-align: center;
+  margin-bottom: 10px;
+  
+  
+`;
 const Quantity = styled.div`
   text-align: center;
+  margin-bottom: 10px;
+  display: flex;
+  h4{
+    margin-right: 10px
+  }
 `;
 
 const Total = styled.div`
   text-align: center;
+  margin-bottom: 10px;
+  display: flex;
+  h4{
+    margin-right: 10px
+  }
 `;
 
-// const Button = styled.button`
-//   background-color: #08a3f4;
-//   color: white;
-//   margin-top: 20px;
-//   border: 2px solid #08a3f4;
-//   height: 40px;
-//   width: 70%;
-//   cursor: pointer;
-//   font-family: Poppins, sans-serif;
-//   margin-left: 65px;
-//   font-size: 16px;
-//   font-weight: 500;
-//   &:hover {
-//     background-color: #ffff;
-//     color: black;
-//   }
-// `;
-
 const TableBox = styled.div`
-  width: 30%;
+  width: 25%;
   margin-top: 30px;
 `;
 
@@ -173,6 +178,21 @@ const SectionContainer = styled.div`
   margin-bottom: 20px;
   margin-top: 5px;
 `;
+const ProductDetail = styled.div`
+border: thick double #d4d4d4;
+padding-top: 30px;
+  width: 55%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+`;
+const QuantityNdTotalDiv = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: left;
+  flex-direction: column;
+`;
 
 export const Order = () => {
   const [sdkReady, setSdkReady] = useState(false);
@@ -240,8 +260,11 @@ export const Order = () => {
                   <i className="fas fa-user"></i>
                 </OrderBox>
                 <CustomerSection>
-                  <h4>Customer </h4>
+                <CustomerName>
+
+                  <h4>Customer:  </h4>
                   <p>{order.user.name}</p>
+                </CustomerName>
                   <p>
                     <a href={`mailto:${order.user.email}`}>
                       {order.user.email}
@@ -297,42 +320,47 @@ export const Order = () => {
               <p>Your Cart is Empty</p>
             ) : (
               <SectionContainer>
-                {order.orderItems.map((item, index) => (
-                  <OrderProductRow key={index}>
-                    <div>
-                      <img
-                        style={{
-                          width: "100px",
-                          height: "100px",
-                          padding: "0px",
-                        }}
-                        src={item.image}
-                        alt={item.name}
-                      ></img>
-                    </div>
-                    <div>
-                      <Link
-                        to={`/products/${item.product}`}
-                        style={{ color: "black", textDecoration: "none" }}
-                      >
-                        <h4>{item.name}</h4>
-                      </Link>
-                    </div>
-                    <Quantity>
-                      <h4>Quntity</h4>
-                      <h5>{item.qty}</h5>
-                    </Quantity>
-                    <Total>
-                      <h4>Sub Total</h4>
-                      <h5> ₹ {item.qty * item.price}</h5>
-                    </Total>
-                  </OrderProductRow>
-                ))}
+                <ProductDetail>
+                  {order.orderItems.map((item, index) => (
+                    <OrderProductRow key={index}>
+                      <div>
+                        <img
+                          style={{
+                            width: "100px",
+                            height: "100px",
+                            padding: "0px",
+                          }}
+                          src={item.image}
+                          alt={item.name}
+                        ></img>
+                      </div>
+                      <QuantityNdTotalDiv>
+
+                      <ProductName>
+                        <Link
+                          to={`/products/${item.product}`}
+                          style={{ color: "black", textDecoration: "none" }}
+                        >
+                          <h4>{item.name}</h4>
+                        </Link>
+                      </ProductName>
+                      <Quantity>
+                        <h4>Quntity: </h4>
+                        <h5>{item.qty}</h5>
+                      </Quantity>
+                      <Total>
+                        <h4>Sub Total: </h4>
+                        <h5> ₹ {item.qty * item.price}</h5>
+                      </Total>
+                      </QuantityNdTotalDiv>
+                    </OrderProductRow>
+                  ))}
+                </ProductDetail>
                 <TableBox>
                   <Table>
                     <tbody>
                       <tr>
-                        <th>PRODUCT</th>
+                        <th>Product</th>
                         <td>₹ {order.itemsPrice}</td>
                       </tr>
                       <tr>

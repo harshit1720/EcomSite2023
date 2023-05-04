@@ -4,6 +4,7 @@ import styled from "styled-components";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { register } from "../redux/Actions/userActions.js";
+import Navbar from "../components/Navbar.jsx";
 const RegisterWrapper = styled.div`
   height: 70vh;
   margin: 50px;
@@ -101,6 +102,7 @@ export default function Component() {
 
   return (
     <>
+    <Navbar />
       <RegisterWrapper>
         <h3>
           <span style={{ color: "#08a3f4" }}>Shop</span>Side
