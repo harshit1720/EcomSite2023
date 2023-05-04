@@ -10,10 +10,12 @@ import { Navbar } from "../../components/navbar/Navbar";
 
 export default function Home() {
   return (
-    <>
-      <Sidebar />
+   <div className="homeScreen">
 
+
+      <Sidebar />
       <div className="home">
+
       <div>
           <FeaturedInfo />
         </div>
@@ -30,6 +32,7 @@ export default function Home() {
           <WidgetLg />
         </div>
       </div>
-    </>
+      </div>
+    
   );
 }

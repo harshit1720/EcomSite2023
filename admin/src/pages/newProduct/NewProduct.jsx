@@ -38,7 +38,8 @@ export default function NewProduct() {
   };
 
   return (
-    <>
+    <div className="newProductDiv">
+
   <Sidebar />
     <div className="newProduct">
       <h1 className="addProductTitle">New Product</h1>
@@ -103,6 +104,7 @@ export default function NewProduct() {
         </div>
       )}
     </div>
-    </>
+    </div>
+   
   );
 }

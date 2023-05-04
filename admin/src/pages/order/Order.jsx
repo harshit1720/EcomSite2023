@@ -11,8 +11,8 @@ export default function Order() {
 
 
   return (
-    <>
-      <Sidebar />
+  
+      
       <div className="order">
       <h1 className="orderTitle">Order Details</h1>
       {
@@ -22,7 +22,7 @@ export default function Order() {
       }
      
       </div>
-    </>
+   
     
   );
 }

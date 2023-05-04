@@ -25,7 +25,10 @@ export default function User({ name, email }) {
   }, [dispatch]);
 
   return (
-    <>
+    <div className="userDiv">
+      <Sidebar />
+      <div className="cardSec">
+
       {loading ? (
         loading
       ) : error ? (
@@ -51,6 +54,8 @@ export default function User({ name, email }) {
           </div>
         </div>
       )}
-    </>
+      </div>
+      </div>
+    
   );
 }

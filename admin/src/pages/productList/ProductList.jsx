@@ -21,10 +21,10 @@ export default function ProductList() {
   }, [dispatch]);
 
   return (
-    <>
-      <Sidebar />
+    
+      
       <div className="product">
-      <h1 className="productTitle">Order Details</h1>
+      <h1 className="productTitle">Products</h1>
       {
         loading ? (loading) : error ? (error) : (
           <ProductsItems products={products} />
@@ -32,7 +32,7 @@ export default function ProductList() {
       }
      
       </div>
-    </>
+    
     
   );
 }

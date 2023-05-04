@@ -1,168 +1,30 @@
-.order {
-    flex:4;
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
-  }
-  
-  .orderTitle {
-    font-size: 2.5rem;
-    color: #5C7AEA;
-    margin-bottom: 20px;
-  }
-  
-  .orderContainer {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
-    background-color: #fff;
-    border-radius: 10px;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
-    padding: 20px;
-    margin-top: 20px;
-  }
-  
-  .orderInfo {
-    width: 60%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  
-  .orderInfoTop {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-  }
-  
-  .orderInfoBottom {
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .orderItem {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-  
-  .orderItemImg {
-    width: 80px;
-    height: 80px;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-right: 10px;
-  }
-  
-  .orderItemDetails {
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .orderItemName {
-    font-size: 1.2rem;
-    font-weight: bold;
-    margin-bottom: 5px;
-  }
-  
-  .orderItemPrice {
-    font-size: 1rem;
-    margin-bottom: 5px;
-  }
-  
-  .orderItemQuantity {
-    font-size: 1rem;
-  }
-  
-  .orderSummary {
-    width: 30%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-  }
-  
-  .orderSummary h3 {
-    font-size: 1.5rem;
-    margin-bottom: 10px;
-  }
-  .orderSummaryItem span {
-    font-size: 1rem;
-    margin-right: 5px;
-   
-  }
-  .orderSummaryItemnotPaid {
-    border: thick double red;
-    padding-left: 5px;
-    padding-right: 5px;
-    color: red;
-    font-size: 1rem;
-    margin-right: 5px;
-   
-  }
-  .orderSummaryItemPaid {
-    border: thick double rgb(30, 214, 52);
-    padding-left: 5px;
-    padding-right: 5px;
-    color: rgb(30, 214, 52);
-    font-size: 1rem;
-    margin-right: 5px;
-   
-  }
+.ordersDiv{
+  display: flex;
 
-  .orderSummaryItemDeliver {
-    margin-top: 5px;
-    border: 2px solid rgb(12, 240, 38);
-    background-color: rgb(148, 241, 112);
-    padding-left: 5px;
-    padding-right: 5px;
-    color: rgb(12, 240, 38);
-    font-size: 1rem;
-    margin-right: 5px;
-   
-  }
-  .orderSummaryItemnotDeliver {
-    margin-top: 5px;
+}
 
-    border: 2px solid red;
-    background-color: rgb(247, 170, 170);
-    padding-left: 5px;
-    padding-right: 5px;
-    color: rgb(240, 12, 12);
-    font-size: 1rem;
-    margin-right: 5px;
-   
-  }
-  
-  .orderSummaryItem {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 1rem;
-    margin-bottom: 5px;
-  }
-  
-  .orderSummaryTotal {
-    font-weight: bold;
-    margin-top: 20px;
-  }
-  
-  .orderSummaryButton {
-    background-color: #5C7AEA;
-    color: #fff;
-    border: none;
-    border-radius: 5px;
-    padding: 10px;
-    font-size: 1rem;
-    cursor: pointer;
-    margin-top: 20px;
-  }
-  
-  .orderSummaryButton:hover {
-    opacity: 0.9;
-  }
+.ordersTableDiv{
+  display: flex;
+  flex-direction: column;
+  border: 1px solid red;
+  width: 100%;
+}
+
+.ordersTable{
+  text-align: center;
+
+}
+
+.tablesHeads th {
+  border: 1px solid gray;
+  margin: 10px;
+}
+
+.Delivered{
+  border: 1px solid green;
+  padding: 10px;
+}
+.notDelivered{
+  border: 1px solid red;
+  margin-bottom: 10px;
+}

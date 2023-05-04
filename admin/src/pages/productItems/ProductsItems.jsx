@@ -3,14 +3,23 @@ import "./productsitems.css";
 import { useDispatch, useSelector } from "react-redux";
 import { listProducts } from "../../Redux/Actions/ProductActions";
 import { Pagination } from "@material-ui/lab";
+import Sidebar from "../../components/sidebar/Sidebar";
+import VisibilityIcon from '@material-ui/icons/Visibility';
+import EditIcon from '@material-ui/icons/Edit';
+import DeleteIcon from '@material-ui/icons/Delete';
+
+
 
 const ProductsItems = ({ products }) => {
   const [currentPage, setCurrentPage] = useState(1);
-  const [productsPerPage] = useState(5);
+  const [productsPerPage] = useState(6);
 
   const indexOfLastProduct = currentPage * productsPerPage;
   const indexOfFirstProduct = indexOfLastProduct - productsPerPage;
-  const currentProducts = products.slice(indexOfFirstProduct, indexOfLastProduct);
+  const currentProducts = products.slice(
+    indexOfFirstProduct,
+    indexOfLastProduct
+  );
 
   const totalPages = Math.ceil(products.length / productsPerPage);
 
@@ -19,40 +28,55 @@ const ProductsItems = ({ products }) => {
   };
 
   return (
-    <div className="productItems">
-      {currentProducts.map((product) => (
-        <div key={product._id} className="productContainer">
-          <div className="orderInfo">
-            <div className="orderInfoTop">
-              <h3>{product.name}</h3>
-            </div>
-            <div className="orderInfoBottom">
-              <div className="orderItem">
-                <div className="orderItemDetails">
-                  <img className="product-image" src={product.image} alt={product.name} />
-                </div>
+    <div className="productDiv">
+      <Sidebar />
+      <div className="productItems">
+        {currentProducts.map((product) => (
+          <div key={product._id} className="productContainer">
+            
+            <div className="productInfo">
+            <div className="orderItem">
+              <div className="productImgDiv">
+                <img
+                  className="product-image"
+                  src={product.image}
+                  alt={product.name}
+                />
               </div>
             </div>
-          </div>
-          <div className="orderSummary">
-            <div className="orderSummaryItem">
-              <span>CountStock: </span>
-              <span>{product.countInStock}</span>
+              <div className="orderInfoTop">
+                <h3>{product.name}</h3>
+              </div>
             </div>
-            <div className="orderSummaryItem orderSummaryTotal">
-              <span>Price</span>
-              <span>₹ {product.price}</span>
-            </div>
-            <button className="orderSummaryButton">Print Invoice</button>
-          </div>
-        </div>
-      ))}
+            <div className="productSummary">
+              <div className="productSumdiv">
+                <span>CountStock: </span>
+                <span>{product.countInStock}</span>
+              </div>
 
-      {totalPages > 1 && (
-        <div className="pagination">
-          <Pagination count={totalPages} page={currentPage} onChange={handlePageChange} />
-        </div>
-      )}
+              <div className="productSumdiv">
+                <span>Price: </span>
+                <span>₹ {product.price}</span>
+              </div>
+            </div>
+            <div className="buttons"> 
+            <VisibilityIcon style={{  cursor: 'pointer' }}></VisibilityIcon>
+            <EditIcon style={{ color: 'green' , cursor: 'pointer' }}></EditIcon>
+            <DeleteIcon style={{ color: 'red' , cursor: 'pointer' }} />
+            </div>
+          </div>
+        ))}
+
+        {totalPages > 1 && (
+          <div className="pagination">
+            <Pagination
+              count={totalPages}
+              page={currentPage}
+              onChange={handlePageChange}
+            />
+          </div>
+        )}
+      </div>
     </div>
   );
 };

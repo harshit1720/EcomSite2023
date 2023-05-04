@@ -1,14 +1,12 @@
 .product {
-  width: 800px;
-  height: 800px;
-  flex:4;
-  display: flex;
-  flex-direction: column;
-  padding: 20px;
+  width: 100vw;
+  height: 100vh;
+  border: 1px solid red;
 }
 
 .productTitle {
   font-size: 2.5rem;
   color: #5C7AEA;
   margin-bottom: 20px;
+  
 }

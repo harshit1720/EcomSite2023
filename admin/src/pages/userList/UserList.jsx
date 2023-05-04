@@ -7,13 +7,11 @@ import { listUser } from "../../Redux/Actions/userActions";
 import User from "../user/User";
 export default function UserList() {
   return (
-    <>
-      <Topbar />
+    <div className="userDiv">
+
       <Sidebar />
 
-      <div className="card">
-        <User />
       </div>
-    </>
+   
   );
 }

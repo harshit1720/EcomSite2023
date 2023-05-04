@@ -1,5 +1,12 @@
+.newProductDiv{
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  color: rgb(88, 149, 228)
+}
+
 .newProduct {
-  flex: 4;
+width: 100%;
   
 }
 
@@ -7,7 +14,8 @@
   margin-top: 10px;
   display: flex;
   align-items: left;
-  justify-content:left
+  justify-content:left;
+  width: 70vw;
  
 }
 

@@ -1,7 +1,11 @@
-.home{
-    flex: 6;
-    
+.homeScreen{
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
 
+.home{
+width: 80%;
 }
 
 .homeWidgets{

@@ -35,7 +35,7 @@ function App() {
        
         <Switch>
           <PrivateRouter path="/" component={Home} exact />
-          <PrivateRouter path="/users" component={UserList}></PrivateRouter>
+          <PrivateRouter path="/users" component={User}></PrivateRouter>
           <PrivateRouter path="/user/:userId" component={User}></PrivateRouter>
           <PrivateRouter path="/newUser" component={NewUser}></PrivateRouter>
           <PrivateRouter path="/products" component={ProductList}></PrivateRouter>
