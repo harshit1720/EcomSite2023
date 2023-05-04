@@ -13,8 +13,23 @@ import {
 import AddIcon from '@material-ui/icons/Add';
 import ShoppingCartOutlinedIcon from '@material-ui/icons/ShoppingCartOutlined';
 import { Link } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { logout } from "../../Redux/Actions/userActions";
+import ExitToAppIcon from '@material-ui/icons/ExitToApp';
+
 
 export default function Sidebar() {
+
+  const dispatch = useDispatch()
+
+ 
+
+  const logoutHandler = (e) => {
+    dispatch(logout())
+    window.location.reload();
+  };
+
+
   return (
     <div className="sidebar">
     <div className="heading">
@@ -63,7 +78,13 @@ export default function Sidebar() {
             </Link>
           </ul>
         </div>
-        
+        <div className="logout">
+        <Link onClick={logoutHandler}>
+          <ExitToAppIcon ></ExitToAppIcon>
+          
+        Logout
+        </Link>
+        </div>
       </div>
     </div>
   );
