@@ -10,6 +10,7 @@ import { useState } from "react";
 import { ORDER_PAY_RESET } from "../redux/Constants/OrderConstants.js";
 import axios from "axios";
 import Footer from "./../components/Footer";
+import LocalOfferOutlinedIcon from "@material-ui/icons/LocalOfferOutlined";
 
 const Container = styled.div`
   margin-top: 50px;
@@ -45,7 +46,7 @@ const CustomerSection = styled.div`
 `;
 const CustomerName = styled.div`
   display: flex;
-  h4{
+  h4 {
     margin-right: 10px;
   }
 `;
@@ -87,15 +88,13 @@ const OrderProductRow = styled.div`
 const ProductName = styled.div`
   text-align: center;
   margin-bottom: 10px;
-  
-  
 `;
 const Quantity = styled.div`
   text-align: center;
   margin-bottom: 10px;
   display: flex;
-  h4{
-    margin-right: 10px
+  h4 {
+    margin-right: 10px;
   }
 `;
 
@@ -103,13 +102,95 @@ const Total = styled.div`
   text-align: center;
   margin-bottom: 10px;
   display: flex;
-  h4{
-    margin-right: 10px
+  h4 {
+    margin-right: 10px;
+  }
+`;
+
+const Tip = styled.div`
+margin-top: 20px;
+  h7 {
+    font-size: 0.8rem;
+    margin-bottom: 20px;
+    margin-top: 20px;
+  }
+`;
+const TipSection = styled.div`
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  p {
+    margin-left: 10px;
+  }
+`;
+const TipPrice = styled.div`
+margin-bottom: 30px;
+`;
+const TipButton = styled.button`
+border: none;
+padding: 10px;
+margin-right: 20px;
+border: 1px solid black;
+border-radius: 40%;
+background: none;
+
+&:hover{
+  color: white;
+  background-color: gray;
+  border: none;
+}
+`;
+const CouponNdTableDiv = styled.div`
+  width: 23%;
+  display: flex;
+  align-items: Left;
+  justify-content: center;
+  flex-direction: column;
+
+  h7 {
+    color: gray;
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+`;
+const CouponSection = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+`;
+const CouponSec = styled.div`
+  display: flex;
+
+  p {
+    margin-left: 15px;
+    font-weight: 600;
+  }
+`;
+const CouponButton = styled.button`
+  border: none;
+  border: 3px solid #08a3f4;
+  color: #08a3f4;
+  background: none;
+  width: 80px;
+  height: 30px;
+  cursor: pointer;
+  font-weight: 600;
+
+  &:hover {
+    color: white;
+    background-color: #08a3f4;
+    border: none;
   }
 `;
 
 const TableBox = styled.div`
-  width: 25%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: 100%;
   margin-top: 30px;
 `;
 
@@ -118,35 +199,39 @@ const Table = styled.table`
   text-align: center;
   width: 100%;
   float: right;
-  margin-bottom: 1rem;
+  padding-bottom: 20px;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid gray;
+ 
 
   td {
-    border: 1px solid #ddd;
+    border: none;
     padding: 8px;
-    text-align: left;
+    text-align: right;
     vertical-align: middle;
     font-family: sans-serif;
+    font-weight: 200;
   }
 
   th {
-    background-color: #08a3f4;
-    border: 1px solid #ddd;
-    color: white;
+    border: none;
+    color: black;
+    font-weight: 400;
     padding: 8px;
     text-align: left;
     vertical-align: middle;
     font-family: sans-serif;
   }
-
-  tbody tr:nth-child(even) {
-    background-color: #f2f2f2;
-  }
-
-  tbody tr:hover {
-    background-color: #ddd;
-  }
 `;
 
+const PayPalBut = styled.div`
+
+margin-top: 10px;
+  width: 60%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
 const PaidInfo = styled.div`
   width: 150px;
   height: 32px;
@@ -177,10 +262,11 @@ const SectionContainer = styled.div`
   align-items: center;
   margin-bottom: 20px;
   margin-top: 5px;
+  
 `;
 const ProductDetail = styled.div`
-border: thick double #d4d4d4;
-padding-top: 30px;
+  border: thick double #d4d4d4;
+  padding-top: 30px;
   width: 55%;
   display: flex;
   justify-content: center;
@@ -260,11 +346,10 @@ export const Order = () => {
                   <i className="fas fa-user"></i>
                 </OrderBox>
                 <CustomerSection>
-                <CustomerName>
-
-                  <h4>Customer:  </h4>
-                  <p>{order.user.name}</p>
-                </CustomerName>
+                  <CustomerName>
+                    <h4>Customer: </h4>
+                    <p>{order.user.name}</p>
+                  </CustomerName>
                   <p>
                     <a href={`mailto:${order.user.email}`}>
                       {order.user.email}
@@ -328,69 +413,105 @@ export const Order = () => {
                           style={{
                             width: "100px",
                             height: "100px",
-                            padding: "0px",
+                            paddingLeft: "10px",
+                            paddingRight: "10px",
                           }}
                           src={item.image}
                           alt={item.name}
                         ></img>
                       </div>
                       <QuantityNdTotalDiv>
-
-                      <ProductName>
-                        <Link
-                          to={`/products/${item.product}`}
-                          style={{ color: "black", textDecoration: "none" }}
-                        >
-                          <h4>{item.name}</h4>
-                        </Link>
-                      </ProductName>
-                      <Quantity>
-                        <h4>Quntity: </h4>
-                        <h5>{item.qty}</h5>
-                      </Quantity>
-                      <Total>
-                        <h4>Sub Total: </h4>
-                        <h5> ₹ {item.qty * item.price}</h5>
-                      </Total>
+                        <ProductName>
+                          <Link
+                            to={`/products/${item.product}`}
+                            style={{ color: "black", textDecoration: "none" }}
+                          >
+                            <h4>{item.name}</h4>
+                          </Link>
+                        </ProductName>
+                        <Quantity>
+                          <h4>Quntity: </h4>
+                          <h5>{item.qty}</h5>
+                        </Quantity>
+                        <Total>
+                          <h4>Sub Total: </h4>
+                          <h5> ₹ {item.qty * item.price}</h5>
+                        </Total>
                       </QuantityNdTotalDiv>
                     </OrderProductRow>
                   ))}
                 </ProductDetail>
-                <TableBox>
-                  <Table>
-                    <tbody>
-                      <tr>
-                        <th>Product</th>
-                        <td>₹ {order.itemsPrice}</td>
-                      </tr>
-                      <tr>
-                        <th>Shipping</th>
-                        <td>₹ {order.shippingPrice}</td>
-                      </tr>
-                      <tr>
-                        <th>Tax</th>
-                        <td>₹ {order.taxPrice}</td>
-                      </tr>
-                      <tr>
-                        <th>Total</th>
-                        <td>₹ {order.totalPrice}</td>
-                      </tr>
-                    </tbody>
-                  </Table>
-                  {!order.isPaid && (
-                    <div>
-                      {loadingPay}
-                      {!sdkReady ? (
-                        loading
-                      ) : (
-                        <PayPalButton
-                          amount={order.totalPrice}
-                          onSuccess={successPaymentHandler}
-                        />
-                      )}
-                    </div>
-                  )}
-                </TableBox>
+                <CouponNdTableDiv>
+                  <h7>Coupons</h7>
+                  <CouponSection>
+                    <CouponSec>
+                      <LocalOfferOutlinedIcon></LocalOfferOutlinedIcon>
+                      <p>Apply Coupons</p>
+                    </CouponSec>
+                    <CouponButton>Apply</CouponButton>
+                  </CouponSection>
+                  <hr />
+                  <Tip>
+                    <h7>SUPPORT TRANSFORMATIVE SOCIAL WORK IN INDIA</h7>
+                    <TipSection>
+                      <input
+                        type="checkbox"
+                        id="vehicle1"
+                        name="vehicle1"
+                        value="Bike"
+                        style={{ width: "15px", height: "15px" }}
+                      />
+                      <p>Supoort Us</p>
+                    </TipSection>
+                    <TipPrice>
+                      <TipButton>Rs 10</TipButton>
+                      <TipButton>Rs 30</TipButton>
+                      <TipButton>Rs 50</TipButton>
+                      <TipButton>Rs 70</TipButton>
+                    </TipPrice>
+                  </Tip>
+                  <hr />
+                  <TableBox>
+                    <Table>
+                      <tbody>
+                        <tr>
+                          <th>Product</th>
+                          <td>₹ {order.itemsPrice}</td>
+                        </tr>
+                        <tr>
+                          <th>Shipping</th>
+                          <td>₹ {order.shippingPrice}</td>
+                        </tr>
+                        <tr>
+                          <th>Tax</th>
+                          <td>₹ {order.taxPrice}</td>
+                        </tr>
+                        <tr>
+                          <th>Total</th>
+                          <td>₹ {order.totalPrice}</td>
+                        </tr>
+                      </tbody>
+                    </Table>
+                      
+                    <PayPalBut>
+                   
+
+                    {!order.isPaid && (
+                      <div>
+                        {loadingPay}
+                        {!sdkReady ? (
+                          loading
+                        ) : (
+                          <PayPalButton
+                            amount={order.totalPrice}
+                            onSuccess={successPaymentHandler}
+                          />
+                        )}
+                      </div>
+                    )}
+                    </PayPalBut>
+                  </TableBox>
+                </CouponNdTableDiv>
               </SectionContainer>
             )}
           </>
