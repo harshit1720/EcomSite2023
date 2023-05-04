@@ -77,7 +77,7 @@ const OrderProductRow = styled.div`
   padding: 10px 0 10px 0;
   margin-bottom: 30px;
   border: 1px solid #d4d4d4;
-  width: 60%;
+  width: 100%;
   height: 100px;
   margin-left: 15px;
   h4 {
@@ -258,19 +258,17 @@ const DeliverInfo = styled.div`
 `;
 const SectionContainer = styled.div`
   display: flex;
-  justify-content: space-around;
-  align-items: center;
+  justify-content: center;
+  align-items: top;
   margin-bottom: 20px;
-  margin-top: 5px;
   
 `;
 const ProductDetail = styled.div`
-  border: thick double #d4d4d4;
-  padding-top: 30px;
-  width: 55%;
+  margin-right: 90px;
+  width: 40%;
   display: flex;
-  justify-content: center;
-  align-items: center;
+  justify-content: top;
+  align-items: top;
   flex-direction: column;
 `;
 const QuantityNdTotalDiv = styled.div`
