@@ -150,7 +150,7 @@ const Navbar = () => {
       </NavIconButton>
     </NavBadge>
   ) : (
-    <NavBadge badgeContent={0} color="primary">
+    <NavBadge badgeContent={cartItems.length} color="primary">
       <NavIconButton>
         <ShoppingBagOutlined
           style={{
