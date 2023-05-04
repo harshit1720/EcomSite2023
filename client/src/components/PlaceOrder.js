@@ -18,7 +18,6 @@ const OrderDetails = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-
   padding-top: 50px;
   padding-bottom: 40px;
   width: 100%;
@@ -68,18 +67,37 @@ const OrderProductRow = styled.div`
   width: 60%;
   height: 100px;
   margin-bottom: 50px;
-  margin-left: 10px;
   h4 {
     font-family: sans-serif;
   }
 `;
 
 const Quantity = styled.div`
+  display: flex;
+  margin-bottom: 10px;
   text-align: center;
+  h4 {
+    margin-right: 10px;
+  }
 `;
 
+
+
 const Total = styled.div`
+  display: flex;
+  margin-bottom: 10px;
   text-align: center;
+  h4 {
+    margin-right: 10px;
+  }
+`;
+const ProductName = styled.div`
+  display: flex;
+  margin-bottom: 10px;
+  text-align: center;
+  h4 {
+    margin-right: 10px;
+  }
 `;
 
 const TableBox = styled.div`
@@ -122,7 +140,7 @@ const Table = styled.table`
   th {
     background-color: #08a3f4;
     border: 1px solid #ddd;
-    color: black;
+    color: white;
     padding: 8px;
     text-align: left;
     vertical-align: middle;
@@ -138,11 +156,28 @@ const Table = styled.table`
   }
 `;
 const SectionContainer = styled.div`
+  border: thick double #d4d4d4;
+  padding-top: 30px;
+  width: 55%;
   display: flex;
-  justify-content: space-around;
+  justify-content: center;
   align-items: center;
+  flex-direction: column;
   margin-bottom: 20px;
   margin-top: 5px;
+  margin-right: 40px;
+
+`;
+const ProductNdBillSec = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+`;
+const QuantityNdTotalDiv = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: left;
+  flex-direction: column;
 `;
 
 export const PlaceOrder = () => {
@@ -233,50 +268,53 @@ export const PlaceOrder = () => {
             </DeliverTo>
           </OrderDetailsBox>
         </OrderDetails>
-        <SectionContainer>
-          {cart.cartItems.length === 0 ? (
-            <p>Your Cart is Empty</p>
-          ) : (
-            <>
-              {cart.cartItems.map((item, index) => (
-                <OrderProductRow key={index}>
-                  <div>
-                    <img
-                      style={{
-                        width: "100px",
-                        height: "100px",
-                        padding: "5px",
-                      }}
-                      src={item.image}
-                      alt={item.name}
-                    ></img>
-                  </div>
-                  <div>
-                    <Link
-                      to={`/products/${item.product}`}
-                      style={{ color: "black", textDecoration: "none" }}
-                    >
-                      <h4>{item.name}</h4>
-                    </Link>
-                  </div>
-                  <Quantity>
-                    <h4>Quntity</h4>
-                    <h5>{item.qty}</h5>
-                  </Quantity>
-                  <Total>
-                    <h4>Sub-Total</h4>
-                    <h5> ₹ {item.qty * item.price}</h5>
-                  </Total>
-                </OrderProductRow>
-              ))}
-            </>
-          )}
-
+        <ProductNdBillSec>
+          <SectionContainer>
+            {cart.cartItems.length === 0 ? (
+              <p>Your Cart is Empty</p>
+            ) : (
+              <>
+                {cart.cartItems.map((item, index) => (
+                  <OrderProductRow key={index}>
+                    <div>
+                      <img
+                        style={{
+                          width: "100px",
+                          height: "100px",
+                          padding: "5px",
+                        }}
+                        src={item.image}
+                        alt={item.name}
+                      ></img>
+                    </div>
+                    <QuantityNdTotalDiv>
+                      <ProductName>
+                        <Link
+                          to={`/products/${item.product}`}
+                          style={{ color: "black", textDecoration: "none" }}
+                        >
+                          <h4>{item.name}</h4>
+                        </Link>
+                      </ProductName>
+                      <Quantity>
+                        <h4>Quantity: </h4>
+                        <h5>{item.qty}</h5>
+                      </Quantity>
+                      <Total>
+                        <h4>Sub-Total: </h4>
+                        <h5> ₹ {item.qty * item.price}</h5>
+                      </Total>
+                    </QuantityNdTotalDiv>
+                  </OrderProductRow>
+                ))}
+              </>
+            )}
+          </SectionContainer>
           <TableBox>
             <Table>
               <tbody>
                 <tr>
-                  <th>PRODUCT</th>
+                  <th>Product</th>
                   <td>₹ {cart.itemsPrice}</td>
                 </tr>
                 <tr>
@@ -300,7 +338,7 @@ export const PlaceOrder = () => {
             )}
             {error}
           </TableBox>
-        </SectionContainer>
+        </ProductNdBillSec>
       </Container>
       <Footer />
     </>
