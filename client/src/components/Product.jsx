@@ -164,7 +164,7 @@ const Product = ({ item }) => {
           </Link>
           <CardFooter>
             <Review>
-              {item.rating} <i className="fa fa-star" aria-hidden="true"></i>
+              {item.rating}.0 <i className="fa fa-star" aria-hidden="true"></i>
             </Review>
             <Like>
               <i class="fa fa-heart-o" aria-hidden="true"></i>

@@ -89,10 +89,15 @@ const Navbar = () => {
               </DropdownButton>
               {isOpen && (
                 <DropdownMenu>
-                <Link to="/profile">
-
-                  <DropdownMenuItem>Profile</DropdownMenuItem>
-                </Link>
+                  <Link
+                    to="/profile"
+                    style={{
+                      color: "black",
+                      textDecoration: "none",
+                    }}
+                  >
+                    <DropdownMenuItem>Profile</DropdownMenuItem>
+                  </Link>
                   <DropdownMenuItem>
                     <Link
                       style={{
