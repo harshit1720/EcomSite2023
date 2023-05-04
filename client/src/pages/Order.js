@@ -108,7 +108,7 @@ const Total = styled.div`
 `;
 
 const Tip = styled.div`
-margin-top: 20px;
+  margin-top: 20px;
   h7 {
     font-size: 0.8rem;
     margin-bottom: 20px;
@@ -125,21 +125,21 @@ const TipSection = styled.div`
   }
 `;
 const TipPrice = styled.div`
-margin-bottom: 30px;
+  margin-bottom: 30px;
 `;
 const TipButton = styled.button`
-border: none;
-padding: 10px;
-margin-right: 20px;
-border: 1px solid black;
-border-radius: 40%;
-background: none;
-
-&:hover{
-  color: white;
-  background-color: gray;
   border: none;
-}
+  padding: 10px;
+  margin-right: 20px;
+  border: 1px solid black;
+  border-radius: 40%;
+  background: none;
+
+  &:hover {
+    color: white;
+    background-color: gray;
+    border: none;
+  }
 `;
 const CouponNdTableDiv = styled.div`
   width: 23%;
@@ -202,7 +202,6 @@ const Table = styled.table`
   padding-bottom: 20px;
   margin-bottom: 1.5rem;
   border-bottom: 1px solid gray;
- 
 
   td {
     border: none;
@@ -225,12 +224,12 @@ const Table = styled.table`
 `;
 
 const PayPalBut = styled.div`
-
-margin-top: 10px;
+  margin-top: 10px;
   width: 60%;
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 0;
 `;
 const PaidInfo = styled.div`
   width: 150px;
@@ -261,7 +260,6 @@ const SectionContainer = styled.div`
   justify-content: center;
   align-items: top;
   margin-bottom: 20px;
-  
 `;
 const ProductDetail = styled.div`
   margin-right: 90px;
@@ -490,23 +488,21 @@ export const Order = () => {
                         </tr>
                       </tbody>
                     </Table>
-                      
-                    <PayPalBut>
-                   
 
-                    {!order.isPaid && (
-                      <div>
-                        {loadingPay}
-                        {!sdkReady ? (
-                          loading
-                        ) : (
-                          <PayPalButton
-                            amount={order.totalPrice}
-                            onSuccess={successPaymentHandler}
-                          />
-                        )}
-                      </div>
-                    )}
+                    <PayPalBut>
+                      {!order.isPaid && (
+                        <div>
+                          {loadingPay}
+                          {!sdkReady ? (
+                            loading
+                          ) : (
+                            <PayPalButton
+                              amount={order.totalPrice}
+                              onSuccess={successPaymentHandler}
+                            />
+                          )}
+                        </div>
+                      )}
                     </PayPalBut>
                   </TableBox>
                 </CouponNdTableDiv>
