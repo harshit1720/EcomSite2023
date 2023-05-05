@@ -19,60 +19,62 @@ export const OrderMain = ({ orders }) => {
   };
 
   return (
-    <div className="ordersDiv">
-      <Sidebar />
-      <div className="ordersTableDiv">
+    <>
+      <div className="ordersDiv">
+        <Sidebar />
+        <div className="ordersTableDiv">
+          <table className="ordersTable">
+            <thead className="tablesHeads">
+              <tr>
+                <th>Order ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Paid At</th>
+                <th>Delivered</th>
+                <th>Date</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {currentProducts.map((order) => (
+                <tr key={order._id} className="tableRow">
+                  <td className="tableData">{order._id}</td>
+                  <td className="tableData">{order.user.name}</td>
+                  <td className="tableData">{order.user.email}</td>
+                  <td className="tableData">
+                    {order.isPaid ? (
+                      moment(order.paidAt).format("MMM DD YY")
+                    ) : (
+                      <span>Not Paid</span>
+                    )}
+                  </td>
+                  <td className="tableData">
+                    {order.isDelivered ? (
+                      <span className="Delivered">Delivered</span>
+                    ) : (
+                      <span className="notDelivered">Not Delivered</span>
+                    )}
+                  </td>
+                  <td className="tableData">
+                    {moment(order.createdAt).format("MMM Do YY")}
+                  </td>
+                  <td className="tableData">₹ {order.totalPrice}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
 
-      <table className="ordersTable">
-  <thead className="tablesHeads">
-    <tr>
-      <th>Order ID</th>
-      <th>Name</th>
-      <th>Email</th>
-      <th>Paid At</th>
-      <th>Delivered</th>
-      <th>Date</th>
-      <th>Total</th>
-    </tr>
-  </thead>
-  <tbody >
-    {currentProducts.map((order) => (
-      <tr key={order._id}>
-        <td style={{border: "1px solid red", marginBottom:"20px"}}>{order._id}</td>
-        <td>{order.user.name}</td>
-        <td>{order.user.email}</td>
-        <td>
-          {order.isPaid ? (
-            moment(order.paidAt).format("MMM DD YY")
-          ) : (
-            <span>Not Paid</span>
+          {totalPages > 1 && (
+            <div className="pagination">
+              <Pagination
+                count={totalPages}
+                page={currentPage}
+                onChange={handlePageChange}
+              />
+            </div>
           )}
-        </td>
-        <td>
-          {order.isDelivered ? (
-            <span className="Delivered">Delivered</span>
-          ) : (
-            <span className="notDelivered">Not Delivered</span>
-          )}
-        </td>
-        <td>{moment(order.createdAt).format("MMM Do YY")}</td>
-        <td>₹ {order.totalPrice}</td>
-      </tr>
-    ))}
-  </tbody>
-</table>
-
-        {totalPages > 1 && (
-          <div className="pagination">
-            <Pagination
-              count={totalPages}
-              page={currentPage}
-              onChange={handlePageChange}
-            />
-          </div>
-        )}
+        </div>
       </div>
-      
-    </div>
+    </>
   );
 };
