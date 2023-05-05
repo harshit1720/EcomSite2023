@@ -1,14 +1,14 @@
-.homeScreen{
-    display: flex;
-    height: 100vh;
-    width: 100vw;
+.homeScreen {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
 }
 
-.home{
-width: 80%;
+.home {
+  width: 80%;
 }
 
-.homeWidgets{
-    display: flex;
-    margin: 20px;
+.homeWidgets {
+  display: flex;
+  margin: 20px;
 }
