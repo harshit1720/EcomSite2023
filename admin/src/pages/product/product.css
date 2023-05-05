@@ -1,18 +1,10 @@
-<<<<<<< HEAD
 .updateProductDiv {
-=======
-.updateProductDiv{
->>>>>>> 041c0dcc8506fbb7a0ccf6e68dc6b0d523a71335
   display: flex;
   width: 100vw;
 }
 
 .product {
-<<<<<<< HEAD
   border: 1px solid rgb(199, 199, 199);
-=======
-
->>>>>>> 041c0dcc8506fbb7a0ccf6e68dc6b0d523a71335
   width: 100%;
   height: 100%;
   padding-top: 50px;
@@ -29,14 +21,10 @@
 }
 
 .productBottom {
-<<<<<<< HEAD
   width: 500px;
   margin-left: 280px;
   margin-top: 30px;
   margin-bottom: 50px;
-=======
-
->>>>>>> 041c0dcc8506fbb7a0ccf6e68dc6b0d523a71335
 }
 
 .productForm {
@@ -95,20 +83,7 @@
   cursor: pointer;
 }
 
-<<<<<<< HEAD
 .productButton:hover {
   background-color: white;
   color: #08a3f4;
 }
-=======
-.notification {
-  background-color: green;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  padding: 10px;
-  margin-top: 20px;
-  border-radius: 5px;
-  text-align: center;
-}
->>>>>>> 812f1ed96a566cea6fba62e5a583b5bb23df4d78
