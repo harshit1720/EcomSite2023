@@ -26,14 +26,17 @@
 
 .widgetSmListItem{
     display: flex;
-    align-items: center;
+    align-items: left;
     justify-content: space-between;
     margin: 20px 0px;
 }
 
 .widgetSmUser{
     display: flex;
+    align-items: left;
+    justify-content: left;
     flex-direction: column;
+
 }
 
 .widgetSmUsername{

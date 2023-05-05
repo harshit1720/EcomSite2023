@@ -359,6 +359,8 @@ export const Order = () => {
                   <h4>Order In</h4>
                   <p>Shipping: {order.shippingAddress.country}</p>
                   <p>Pay Method: {order.paymentMethod}</p>
+                  
+
                   {order.isPaid ? (
                     <PaidInfo>
                       <p>Paid on {moment(order.paidAt).calendar()}</p>

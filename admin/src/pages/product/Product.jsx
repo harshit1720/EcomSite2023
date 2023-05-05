@@ -32,6 +32,9 @@ export default function Product() {
     success: successUpdate,
   } = productUpdate;
 
+  const totalProductsCount = product.length;
+  console.log(totalProductsCount)
+  
   useEffect(() => {
     if (successUpdate) {
       dispatch({ type: PRODUCT_UPDATE_RESET });
