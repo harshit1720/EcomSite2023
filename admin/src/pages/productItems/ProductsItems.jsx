@@ -1,16 +1,28 @@
 import React, { useEffect, useState } from "react";
 import "./productsitems.css";
 import { useDispatch, useSelector } from "react-redux";
-import { listProducts } from "../../Redux/Actions/ProductActions";
+import { deleteProduct, listProducts } from "../../Redux/Actions/ProductActions";
 import { Pagination } from "@material-ui/lab";
 import Sidebar from "../../components/sidebar/Sidebar";
 import VisibilityIcon from '@material-ui/icons/Visibility';
 import EditIcon from '@material-ui/icons/Edit';
 import DeleteIcon from '@material-ui/icons/Delete';
+import { Link } from "react-router-dom";
 
 
 
 const ProductsItems = ({ products }) => {
+
+  //delete product
+  const dispatch = useDispatch()
+  const deleteHandler = (id) =>{
+    if(window.confirm("Are you sure??")){
+      dispatch(deleteProduct(id));
+    }
+  }
+
+
+
   const [currentPage, setCurrentPage] = useState(1);
   const [productsPerPage] = useState(6);
 
@@ -61,8 +73,11 @@ const ProductsItems = ({ products }) => {
             </div>
             <div className="buttons"> 
             <VisibilityIcon style={{  cursor: 'pointer' }}></VisibilityIcon>
+            <Link to={`/product/${product._id}`}>
+
             <EditIcon style={{ color: 'green' , cursor: 'pointer' }}></EditIcon>
-            <DeleteIcon style={{ color: 'red' , cursor: 'pointer' }} />
+            </Link>
+            <DeleteIcon onClick={() => deleteHandler(product._id)} style={{ color: 'red' , cursor: 'pointer' }} />
             </div>
           </div>
         ))}

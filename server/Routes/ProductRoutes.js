@@ -46,7 +46,7 @@ productRoute.delete(
   asyncHandler(async (req, res) => {
     const product = await Product.findById(req.params.id);
     if (product) {
-      await product.remove();
+      await product.deleteOne();
       res.json({ message: "Product deleted" });
     } else {
       res.status(404);
@@ -87,7 +87,7 @@ productRoute.post(
 );
 
 
-// EDIT PRODUCT
+// UPDATE PRODUCT
 productRoute.put(
   "/:id",
   protect,
