@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 const CardContainer = styled.div`
   position: relative;
   width: 250px;
-  height: 370px;
+  height: 420px;
   background: #ffffff;
   /* border-radius: 20px; */
   overflow: hidden;
@@ -127,7 +127,7 @@ const CardFooter = styled.div`
 `;
 
 const Image = styled.img`
-  height: 200px;
+  height: 250px;
   width: 200px;
   border-radius: 5px;
 `;
