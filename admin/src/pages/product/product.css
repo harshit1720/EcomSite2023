@@ -1,26 +1,34 @@
-.updateProductDiv{
-  border: 1px solid red;
+.updateProductDiv {
   display: flex;
   width: 100vw;
 }
 
 .product {
-  border: 1px solid green;
-
+  border: 1px solid rgb(199, 199, 199);
   width: 100%;
+  height: 100%;
+  padding-top: 50px;
   margin-left: 30px;
-  
+}
+.productTitleContainer {
+  padding-top: -40px;
+}
+.productTitle {
+  font-size: 24px;
+  font-weight: 700;
+  font-family: sans-serif;
+  color: black;
 }
 
-
 .productBottom {
-border: 1px solid green;
-
+  width: 500px;
+  margin-left: 280px;
+  margin-top: 30px;
+  margin-bottom: 50px;
 }
 
 .productForm {
   display: flex;
-  justify-content: space-between;
 }
 
 .productFormLeft {
@@ -40,11 +48,11 @@ border: 1px solid green;
   border-bottom: 1px solid gray;
 }
 
-.productFormLeft >select{
+.productFormLeft > select {
   margin-bottom: 10px;
 }
 
-.productUploadImg{
+.productUploadImg {
   width: 100px;
   height: 100px;
   border-radius: 10px;
@@ -52,23 +60,30 @@ border: 1px solid green;
   margin-right: 20px;
 }
 
-.productFormRight{
+.productFormRight {
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
+  justify-content: center;
 }
 
-.productUpload{
+.productUpload {
   display: flex;
   align-items: center;
 }
 
-.productButton{
-  border: none;
+.productButton {
+  border: 2px solid #08a3f4;
+  height: 36px;
+  font-size: 18px;
   padding: 5px;
   border-radius: 5px;
-  background-color: darkblue;
-  color:white;
+  background-color: #08a3f4;
+  color: white;
   font-weight: 600;
   cursor: pointer;
+}
+
+.productButton:hover {
+  background-color: white;
+  color: #08a3f4;
 }

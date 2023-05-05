@@ -1,12 +1,10 @@
 .product {
   width: 100vw;
   height: 100vh;
-  border: 1px solid red;
 }
 
 .productTitle {
   font-size: 2.5rem;
-  color: #5C7AEA;
+  color: #5c7aea;
   margin-bottom: 20px;
-  
 }
