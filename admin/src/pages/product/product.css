@@ -83,7 +83,20 @@
   cursor: pointer;
 }
 
+<<<<<<< HEAD
 .productButton:hover {
   background-color: white;
   color: #08a3f4;
 }
+=======
+.notification {
+  background-color: green;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 10px;
+  margin-top: 20px;
+  border-radius: 5px;
+  text-align: center;
+}
+>>>>>>> 812f1ed96a566cea6fba62e5a583b5bb23df4d78
