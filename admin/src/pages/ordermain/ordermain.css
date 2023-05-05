@@ -50,6 +50,5 @@
   margin-bottom: 10px;
 }
 .pagination {
-  margin-top: 10px;
-  padding-bottom: 10px;
+  display: flex;
 }
