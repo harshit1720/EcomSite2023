@@ -16,23 +16,24 @@ export default function ProductList() {
   const productList = useSelector((state) => state.productList);
   const { loading, error, products } = productList;
 
+  const productDelete = useSelector((state) => state.productDelete);
+  const { error: errorDelete, success: successDelete } = productDelete;
+
   useEffect(() => {
     dispatch(listProducts());
-  }, [dispatch]);
+  }, [dispatch, successDelete]);
 
   return (
-    
-      
-      <div className="product">
+    <div className="product">
       <h1 className="productTitle">Products</h1>
-      {
-        loading ? (loading) : error ? (error) : (
-          <ProductsItems products={products} />
-        )
-      }
-     
-      </div>
-    
-    
+      {errorDelete && errorDelete}
+      {loading ? (
+        loading
+      ) : error  ? (
+        error
+      ) : (
+        <ProductsItems products={products} />
+      )}
+    </div>
   );
 }
