@@ -63,10 +63,10 @@ export const OrderMain = ({ orders }) => {
               ))}
             </tbody>
           </table>
-
+                        
           {totalPages > 1 && (
             <div className="pagination">
-              <Pagination
+              <Pagination 
                 count={totalPages}
                 page={currentPage}
                 onChange={handlePageChange}

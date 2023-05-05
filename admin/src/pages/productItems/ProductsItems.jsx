@@ -83,7 +83,7 @@ const ProductsItems = ({ products }) => {
         ))}
 
         {totalPages > 1 && (
-          <div className="pagination">
+          <div className="productPage">
             <Pagination
               count={totalPages}
               page={currentPage}

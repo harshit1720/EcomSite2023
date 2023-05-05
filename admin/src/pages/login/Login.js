@@ -3,7 +3,6 @@ import "./login.css";
 import { useHistory, useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { login } from "../../Redux/Actions/userActions";
-import Toast from "../../components/Toast/Toast";
 const Login = () => {
   const history = useHistory();
 
@@ -28,7 +27,6 @@ const Login = () => {
 
   return (
     <>
-      <Toast />
       <div className="container">
         {error}
         {loading}
