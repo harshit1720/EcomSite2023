@@ -27,7 +27,7 @@
 .widgetSmListItem{
     display: flex;
     align-items: left;
-    justify-content: space-between;
+    justify-content: left;
     margin: 20px 0px;
 }
 
@@ -36,6 +36,7 @@
     align-items: left;
     justify-content: left;
     flex-direction: column;
+    margin-left: 20px;
 
 }
 

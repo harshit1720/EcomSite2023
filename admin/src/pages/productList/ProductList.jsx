@@ -1,11 +1,5 @@
 import "./productList.css";
-import { DataGrid } from "@material-ui/data-grid";
-import { DeleteOutline } from "@material-ui/icons";
-import { productRows } from "../../dummyData";
-import { Link } from "react-router-dom";
-import { useEffect, useState } from "react";
-import Topbar from "../../components/topbar/Topbar";
-import Sidebar from "../../components/sidebar/Sidebar";
+import { useEffect} from "react";
 import ProductsItems from "../productItems/ProductsItems";
 import { listProducts } from "../../Redux/Actions/ProductActions";
 import { useDispatch, useSelector } from "react-redux";

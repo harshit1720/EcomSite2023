@@ -1,19 +1,15 @@
 import "./sidebar.css";
 import {
   LineStyle,
-  Timeline,
+  
   PermIdentity,
   Storefront,
-  MailOutline,
-  DynamicFeed,
-  ChatBubbleOutline,
-  WorkOutline,
-  Report,
+ 
 } from "@material-ui/icons";
 import AddIcon from "@material-ui/icons/Add";
 import ShoppingCartOutlinedIcon from "@material-ui/icons/ShoppingCartOutlined";
 import { Link } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch} from "react-redux";
 import { logout } from "../../Redux/Actions/userActions";
 import ExitToAppIcon from "@material-ui/icons/ExitToApp";
 

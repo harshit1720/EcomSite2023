@@ -70,24 +70,8 @@ const Button = styled.button`
   color: white;
 `;
 
-const TitleDiv = styled.div`
-  width: 99%;
-  border: 2px solid #e49393;
-  margin-top: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`;
-const Title = styled.h2`
-  text-align: center;
-  position: absolute;
-  color: white;
-  background: #e49393;
-  width: 200px;
-  display: flex;
-  align-items: top;
-  justify-content: center;
-`;
+
+
 const Image = styled.img`
   left: 0;
   overflow-x: hidden;

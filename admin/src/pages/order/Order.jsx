@@ -1,7 +1,5 @@
 import "./order.css";
 import React from "react";
-
-import Sidebar from "../../components/sidebar/Sidebar";
 import {useSelector} from "react-redux"
 import { OrderMain } from "../ordermain/OrderMain";
 export default function Order() {

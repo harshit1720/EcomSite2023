@@ -1,4 +1,4 @@
-import FeaturedInfo from "../featuredInfo/FeaturedInfo";
+
 import "./chart.css";
 import {
   LineChart,

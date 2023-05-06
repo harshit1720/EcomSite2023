@@ -2,9 +2,7 @@ import React from "react";
 import Categories from "./components/Categories";
 import {
   createBrowserRouter,
-  Link,
   RouterProvider,
-  useNavigate,
 } from "react-router-dom";
 import Cart from "./pages/Cart";
 

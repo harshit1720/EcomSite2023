@@ -4,11 +4,10 @@ import {
   NotificationsNone,
   Language,
   Settings,
-  ExitToApp,
   PowerSettingsNew,
 } from "@material-ui/icons";
 import { Link } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch} from "react-redux";
 import { logout } from "../../Redux/Actions/userActions";
 
 export default function Topbar() {

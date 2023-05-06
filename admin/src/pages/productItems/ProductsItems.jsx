@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import "./productsitems.css";
-import { useDispatch, useSelector } from "react-redux";
-import { deleteProduct, listProducts } from "../../Redux/Actions/ProductActions";
+import { useDispatch} from "react-redux";
+import { deleteProduct} from "../../Redux/Actions/ProductActions";
 import { Pagination } from "@material-ui/lab";
 import Sidebar from "../../components/sidebar/Sidebar";
 import VisibilityIcon from '@material-ui/icons/Visibility';

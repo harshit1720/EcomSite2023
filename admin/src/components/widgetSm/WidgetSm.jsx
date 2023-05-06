@@ -1,6 +1,5 @@
 import "./widgetSm.css";
-import { Visibility } from "@material-ui/icons";
-import { useEffect, useState } from "react";
+import { useEffect} from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { listUser } from "../../Redux/Actions/userActions";
 import img from "../../images/user.jpg";
@@ -9,7 +8,7 @@ export default function WidgetSm({ name, email }) {
   const dispatch = useDispatch();
   const userList = useSelector((state) => state.userList);
 
-  const { loading, error, users } = userList;
+  const { users } = userList;
 
   useEffect(() => {
     dispatch(listUser());
@@ -29,10 +28,7 @@ export default function WidgetSm({ name, email }) {
               <span className="widgetSmUsername">{user.name}</span>
               <span className="widgetSmUserTitle">{user.email}</span>
             </div>
-            <button className="widgetSmButton">
-              <Visibility className="widgetSmIcon" />
-              Display
-            </button>
+          
           </li>
         </ul>
       ))}

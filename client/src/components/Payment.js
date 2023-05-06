@@ -4,9 +4,8 @@ import styled from "styled-components";
 import { useDispatch, useSelector } from "react-redux";
 import {
   savePaymentMethod,
-  saveShippingAddress,
 } from "../redux/Actions/cartActions";
-import { Navigate, useNavigate } from "react-router-dom";
+import {useNavigate } from "react-router-dom";
 import Footer from "./Footer";
 
 const ContainerPayment = styled.div`

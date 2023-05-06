@@ -1,9 +1,5 @@
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import "./product.css";
-import Chart from "../../components/chart/Chart";
-import { productData } from "../../dummyData";
-import { Publish } from "@material-ui/icons";
-import Topbar from "../../components/topbar/Topbar";
 import Sidebar from "../../components/sidebar/Sidebar";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -23,7 +19,7 @@ export default function Product() {
   const dispatch = useDispatch();
 
   const productEdit = useSelector((state) => state.productEdit);
-  const { loading, error, product } = productEdit;
+  const {product } = productEdit;
 
   const productUpdate = useSelector((state) => state.productUpdate);
   const {

@@ -84,7 +84,7 @@ export const payOrder = (orderId, paymentResult) => async (dispatch, getState) =
         },
       };
       const { data } = await axios.put(
-        `/api/orders/${orderId}`,
+        `/api/orders/${orderId}/pay`,
         paymentResult,
         config
       );

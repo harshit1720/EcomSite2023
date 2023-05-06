@@ -6,7 +6,7 @@ import {
   savePaymentMethod,
   saveShippingAddress,
 } from "../redux/Actions/cartActions.js";
-import { Navigate, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Footer from "./Footer";
 
 const Shipping = () => {
@@ -188,18 +188,3 @@ const RadioInput = styled.input`
   margin-right: 10px;
 `;
 
-const SubmitButton = styled.button`
-  margin-top: 20px;
-
-  background-color: #08a3f4;
-  color: #fff;
-  border: 2px solid #08a3f4;
-  padding: 5px 20px;
-  font-size: 18px;
-  font-weight: 700;
-  cursor: pointer;
-  &:hover {
-    background-color: #fff;
-    color: #08a3f4;
-  }
-`;

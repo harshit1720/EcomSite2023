@@ -232,16 +232,21 @@ const PayPalBut = styled.div`
   z-index: 0;
 `;
 const PaidInfo = styled.div`
+  padding: 20px;
   width: 150px;
   height: 32px;
   font-size: 16px;
   font-weight: 300;
   padding: 2px;
   display: flex;
+  text-align: center;
   align-items: center;
   justify-content: center;
-  background-color: #42c2ff;
+  background-color: #54b435;
   color: white;
+  p {
+    padding: 10px;
+  }
 `;
 const DeliverInfo = styled.div`
   width: 150px;
@@ -274,6 +279,23 @@ const QuantityNdTotalDiv = styled.div`
   justify-content: center;
   align-items: left;
   flex-direction: column;
+`;
+const ButtonHome = styled.button`
+  border: none;
+  width: 80px;
+  height: 40px;
+  background-color: #08a3f4;
+  color: white;
+  font-weight: 500;
+  font-size: 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  &:hover{
+    color: #08a3f4;
+    background:transparent;
+    border: 2px solid #08a3f4;
+  }
+
 `;
 
 export const Order = () => {
@@ -359,11 +381,10 @@ export const Order = () => {
                   <h4>Order In</h4>
                   <p>Shipping: {order.shippingAddress.country}</p>
                   <p>Pay Method: {order.paymentMethod}</p>
-                  
 
                   {order.isPaid ? (
                     <PaidInfo>
-                      <p>Paid on {moment(order.paidAt).calendar()}</p>
+                      <p>Paid {moment(order.paidAt).calendar()}</p>
                     </PaidInfo>
                   ) : (
                     <DeliverInfo>
@@ -492,7 +513,7 @@ export const Order = () => {
                     </Table>
 
                     <PayPalBut>
-                      {!order.isPaid && (
+                      {!order.isPaid ? (
                         <div>
                           {loadingPay}
                           {!sdkReady ? (
@@ -503,6 +524,14 @@ export const Order = () => {
                               onSuccess={successPaymentHandler}
                             />
                           )}
+                        </div>
+                      ) : (
+                        <div>
+                          <Link to="/">
+                          <ButtonHome>
+                          Home
+                          </ButtonHome>
+                          </Link>
                         </div>
                       )}
                     </PayPalBut>

@@ -1,9 +1,8 @@
 import styled from "styled-components";
 import Product from "./Product";
-import { useEffect, useState } from "react";
+import { useEffect} from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { listProduct } from "../redux/Actions/ProductActions";
-import axios from "axios";
 const Container = styled.div`
   padding: 20px;
   display: flex;

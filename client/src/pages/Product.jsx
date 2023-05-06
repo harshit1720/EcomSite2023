@@ -253,7 +253,7 @@ const ProductDetails = () => {
   //loading
   useEffect(() => {
     dispatch(listProductDetails(id));
-  }, [dispatch]);
+  }, [dispatch,id]);
 
   if (loading) {
     return <p>Loading...</p>;

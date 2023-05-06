@@ -6,7 +6,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { ORDER_CREATE_RESET } from "../redux/Constants/OrderConstants";
 import { createOrder } from "../redux/Actions/OrderActions.js";
-import { register } from "../redux/Actions/userActions.js";
 import Footer from "./Footer";
 
 const Container = styled.div`
