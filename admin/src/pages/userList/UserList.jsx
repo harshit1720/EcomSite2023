@@ -4,7 +4,7 @@ export default function UserList() {
   return (
     <div className="userDiv">
   
-      <Sidebar />
+    
 
       </div>
    
